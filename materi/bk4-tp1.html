@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>BK4-TP1 Mengenal Data</title>
+<meta name="description" content="Materi interaktif BK4-TP1 Informatika Kelas VII (Fase D): mengenal data, data kualitatif dan kuantitatif, serta mengumpulkan dan mencatat data. Lengkap dengan diagnostik, simulator, latihan, dan refleksi. Berfungsi tanpa internet.">
+<meta name="theme-color" content="#1F4E79">
+<meta name="author" content="Herman Jaya, S.Pd., SMPN 4 Rantau Panjang">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231F4E79'/%3E%3Crect x='6' y='7' width='20' height='4' rx='1.5' fill='%2378B0F0'/%3E%3Crect x='6' y='14' width='15' height='4' rx='1.5' fill='%2362C885'/%3E%3Crect x='6' y='21' width='9' height='4' rx='1.5' fill='%23F28F52'/%3E%3C/svg%3E">
+<style>
+:root{--fs:11pt;--bg:#F1F5FA;--sf:#fff;--fg:#17222E;--mu:#4F5E6E;--ln:#D1DBE6;--ln2:#B0BFCF;--navy:#1F4E79;--ac:#C9561A;--bl:#1F6FD0;--good:#1D7A3C;--bad:#B8321F;--tn:#E6EFF8;--to:#FDEBDD;--tg:#DDF2E3;--tb:#FBE3DF;--tp:#EDE3F7;--hd:#E5EBF1;--hero:#1F4E79;--hero2:#16395B;--sh:0 2px 12px rgba(20,40,70,.09);--font:Calibri,Carlito,"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F141B;--sf:#171F29;--fg:#E7ECF3;--mu:#9BA8BA;--ln:#2D3846;--ln2:#44536A;--navy:#8EBBE8;--ac:#F28F52;--bl:#74AEF2;--good:#62C885;--bad:#F27D6C;--tn:#1C2938;--to:#3A2A1F;--tg:#1B3426;--tb:#3D2321;--tp:#2E2641;--hd:#212B37;--hero:#173352;--hero2:#0F2338;--sh:none;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0F141B;--sf:#171F29;--fg:#E7ECF3;--mu:#9BA8BA;--ln:#2D3846;--ln2:#44536A;--navy:#8EBBE8;--ac:#F28F52;--bl:#74AEF2;--good:#62C885;--bad:#F27D6C;--tn:#1C2938;--to:#3A2A1F;--tg:#1B3426;--tb:#3D2321;--tp:#2E2641;--hd:#212B37;--hero:#173352;--hero2:#0F2338;--sh:none;color-scheme:dark}
+*{box-sizing:border-box}
+html{font-size:var(--fs);scroll-padding-top:62px;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 1rem/1.62 var(--font);padding:0 14px 60px;overflow-wrap:break-word}
+.wrap{max-width:940px;margin:0 auto}
+h1,h2,h3{margin:0;line-height:1.25;text-wrap:balance}h1{font-size:1.85rem;color:#fff}h2{font-size:1.3rem;color:var(--navy);margin-bottom:.5rem}h3{font-size:1.08rem;color:var(--navy);margin:1rem 0 .4rem}
+p{margin:0 0 .6rem}a{color:var(--bl)}small,.small{font-size:.88rem;color:var(--mu)}ul,ol{margin:.3rem 0 .6rem;padding-left:1.3rem}
+button,textarea{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:3px solid #E8702A;outline-offset:2px}
+.ic{width:1.25em;height:1.25em;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.25em}
+.hero{background:linear-gradient(135deg,var(--hero),var(--hero2));color:#fff;margin:0 -14px;padding:24px 14px 20px;border-bottom:4px solid var(--ac);position:relative;overflow:hidden}
+.hero .in{max-width:940px;margin:0 auto;position:relative}.hero .txt{max-width:600px;position:relative;z-index:2}
+.hart{position:absolute;right:-10px;top:6px;width:min(300px,34%);z-index:0;opacity:.95}
+@media(max-width:700px){.hart{opacity:.2;width:70%}}
+.eb{font-size:.84rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#CFE0F1;margin:0 0 .4rem;padding-right:50px}
+.hero .sub{color:#CFE0F1;margin-top:.5rem;font-size:.94rem}
+.hp{margin-top:14px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);border-radius:10px;padding:10px 12px;max-width:520px}
+.hp .r{display:flex;justify-content:space-between;font-weight:700;font-size:.94rem}
+.bar{height:9px;border-radius:6px;background:rgba(255,255,255,.25);margin-top:6px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:#FFC857;transition:width .4s}
+#thm{position:absolute;right:0;top:0;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.14);color:#fff;display:flex;align-items:center;justify-content:center;z-index:3}
+.fl{animation:fl 6s ease-in-out infinite}@keyframes fl{50%{transform:translateY(-7px)}}
+nav.tabs{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--ln);margin:0 -14px;padding:0 14px}
+nav.tabs .in{max-width:940px;margin:0 auto;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+nav.tabs button{display:inline-flex;align-items:center;gap:6px;padding:0 13px;min-height:50px;background:none;border:0;border-bottom:3px solid transparent;color:var(--mu);font-weight:700;white-space:nowrap}
+nav.tabs button[aria-selected="true"]{color:var(--navy);border-bottom-color:var(--ac)}
+#rbar{position:fixed;left:0;top:0;height:3px;width:0;background:var(--ac);z-index:50}
+main{padding-top:16px}.pane[hidden]{display:none}.pane{animation:pin .35s ease}@keyframes pin{from{opacity:0;transform:translateY(8px)}}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:15px 17px;margin-bottom:15px;box-shadow:var(--sh)}
+.card.itp{border-left:6px solid var(--navy)}.card.lab{border-left:6px solid var(--ac)}
+.ttl{display:flex;gap:10px;align-items:center;margin-bottom:.4rem}.ibub{width:40px;height:40px;border-radius:12px;background:var(--tn);color:var(--navy);display:grid;place-items:center;flex:none}.ibub.o{background:var(--to);color:var(--ac)}.ibub.g{background:var(--tg);color:var(--good)}.ibub.p{background:var(--tp);color:#6B3FA0}
+.pill{display:inline-block;font-size:.8rem;font-weight:700;padding:1px 9px;border-radius:12px;background:var(--tn);color:var(--navy)}
+.btn{min-height:42px;background:var(--navy);color:var(--bg);border:0;border-radius:9px;padding:0 15px;font-weight:700;display:inline-flex;align-items:center;gap:6px}.btn.ghost{background:transparent;color:var(--navy);border:1.5px solid var(--ln2)}.btn.small{min-height:36px;padding:0 11px}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.tb{overflow-x:auto;margin:.4rem 0 .8rem}table{border-collapse:collapse;width:100%;min-width:420px;font-size:.95rem}th,td{border:1px solid var(--ln);padding:6px 9px;text-align:left;vertical-align:top}th{background:var(--hd);color:var(--navy)}
+.co{border-radius:10px;padding:10px 13px;margin:.6rem 0;background:var(--tn);border-left:5px solid var(--navy)}.co.g{background:var(--tg);border-color:var(--good)}.co.o{background:var(--to);border-color:var(--ac)}.co .h{display:block;font-weight:700;margin-bottom:2px}
+.jump{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}.jump a{background:var(--sf);border:1px solid var(--ln2);border-radius:20px;padding:3px 12px;text-decoration:none;font-weight:700;font-size:.9rem;color:var(--navy)}
+.opt{display:block;width:100%;text-align:left;background:var(--sf);border:1.5px solid var(--ln2);border-radius:9px;padding:8px 12px;margin:5px 0;min-height:40px}
+.opt.ok{background:var(--tg);border-color:var(--good)}.opt.no{background:var(--tb);border-color:var(--bad)}
+.q{border:1px solid var(--ln);border-radius:12px;padding:10px 13px;margin:10px 0}.q b.n{color:var(--ac)}
+.fb{margin-top:6px;font-size:.93rem}
+.row2{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;border-bottom:1px dashed var(--ln);padding:6px 0}
+.row2 .bt{display:flex;gap:6px}
+.chip{border:1.5px solid var(--ln2);background:var(--sf);border-radius:18px;padding:3px 13px;font-weight:700;min-height:36px}.chip.ok{background:var(--tg);border-color:var(--good)}.chip.no{background:var(--tb);border-color:var(--bad)}
+.bars .b{display:grid;grid-template-columns:110px 1fr 34px;gap:8px;align-items:center;margin:5px 0;font-size:.93rem}.bars .tr{background:var(--hd);border-radius:6px;height:20px;overflow:hidden}.bars .tr i{display:block;height:100%;background:var(--ac);width:0;transition:width .3s}
+.fcard{display:block;width:100%;min-height:130px;border:2px solid var(--ln2);border-radius:14px;background:var(--tn);padding:16px;text-align:center;font-size:1.1rem}
+textarea{width:100%;min-height:70px;border:1.5px solid var(--ln2);border-radius:9px;background:var(--sf);padding:8px}
+.src .it{border-bottom:1px solid var(--ln);padding:7px 0}.src .it a{font-weight:700}.src small{display:block}
+input[type=search]{width:100%;border:1.5px solid var(--ln2);border-radius:9px;padding:8px;background:var(--sf);color:var(--fg)}
+footer{text-align:center;color:var(--mu);margin-top:24px;padding-top:14px;border-top:1px solid var(--ln)}
+#top{position:fixed;right:14px;bottom:18px;width:44px;height:44px;border-radius:50%;border:0;background:var(--ac);color:#fff;display:none}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--navy);color:var(--bg);padding:8px 16px;border-radius:20px;display:none;z-index:60}
+details{border:1px solid var(--ln);border-radius:10px;padding:4px 12px;margin:8px 0;background:var(--sf)}summary{cursor:pointer;font-weight:700;color:var(--navy);min-height:36px;padding:6px 0}
+.nd{cursor:pointer}.nd rect{stroke-width:2}.nd text{fill:var(--fg);font-weight:700;font-size:13.5px}.nd.c text{fill:var(--bg);font-size:20px}.nd.c rect{fill:var(--navy);stroke:var(--navy)}.nd.b rect{fill:var(--to);stroke:var(--ac)}.nd.l rect{fill:var(--tn);stroke:var(--navy)}.nd.v rect{fill:var(--tg);stroke:var(--good)}.nd:focus-visible rect,.nd.on rect{stroke-width:4}
+select{max-width:100%;padding:6px;border-radius:8px;border:1.5px solid var(--ln2);background:var(--sf);color:var(--fg)}input[type=text]{border:1.5px solid var(--ln2);border-radius:8px;padding:6px 9px;background:var(--sf);color:var(--fg);width:150px}
+@media print{nav.tabs,#top,#thm,.btnrow,.hart{display:none!important}.pane[hidden]{display:block!important}.card{break-inside:avoid;box-shadow:none}}
+</style>
+<script>try{var t=localStorage.getItem("bk4tp1.theme");if(t)document.documentElement.setAttribute("data-theme",JSON.parse(t))}catch(e){}</script>
+<style>
+#faWrap{position:fixed;left:14px;top:0;z-index:55;width:56px;height:56px;visibility:hidden}
+#faBtn{width:56px;height:56px;border-radius:50%;border:3px solid #fff;background:var(--ac);color:#fff;font-size:24px;line-height:1;box-shadow:0 4px 14px rgba(0,0,0,.35);touch-action:none;cursor:grab;padding:0}
+#faBtn.playing{background:var(--good);animation:faPulse 1.6s infinite}
+@keyframes faPulse{50%{box-shadow:0 0 0 10px rgba(31,122,61,.25)}}
+#faPanel{position:fixed;width:min(300px,calc(100vw - 16px));background:var(--sf);border:1px solid var(--ln2);border-radius:14px;box-shadow:0 8px 28px rgba(0,0,0,.3);padding:0 12px 12px}
+#faPanel[hidden]{display:none}
+#faHead{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:700;color:var(--navy);padding:8px 0;cursor:move;touch-action:none;user-select:none;-webkit-user-select:none}
+#faPanel audio{width:100%;display:block}
+#faClose{min-height:36px;padding:0 9px;border:1.5px solid var(--ln2);border-radius:18px;background:var(--sf);font-weight:700;color:var(--navy)}
+@media print{#faWrap{display:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></symbol>
+<symbol id="i-flask" viewBox="0 0 24 24"><path d="M10 2v7.5L4 20a1 1 0 0 0 .9 1.5h14.2A1 1 0 0 0 20 20l-6-10.5V2M8.5 2h7"/></symbol>
+<symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+<symbol id="i-edit" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></symbol>
+<symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16.2 7.8-2.1 6.3-6.3 2.1 2.1-6.3z"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></symbol>
+<symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.8 1-2.3A7 7 0 0 0 12 2z"/></symbol>
+</defs></svg>
+<div id="rbar"></div>
+<div class="wrap">
+<header class="hero" id="mulai"><div class="in">
+<svg class="hart" viewBox="0 0 400 300" aria-hidden="true">
+<g class="fl"><rect x="30" y="50" width="150" height="120" rx="10" fill="#fff"/><rect x="30" y="50" width="150" height="26" rx="10" fill="#78B0F0"/><g fill="#1F5FA8"><rect x="46" y="92" width="100" height="9" rx="4"/><rect x="46" y="110" width="70" height="9" rx="4"/><rect x="46" y="128" width="85" height="9" rx="4"/></g></g>
+<g class="fl" style="animation-delay:-2s"><rect x="200" y="30" width="170" height="130" rx="10" fill="#fff"/><rect x="200" y="30" width="170" height="26" rx="10" fill="#62C885"/><g fill="#1D7A3C"><rect x="220" y="120" width="26" height="28"/><rect x="256" y="94" width="26" height="54"/><rect x="292" y="74" width="26" height="74"/><rect x="328" y="104" width="26" height="44"/></g></g>
+<g class="fl" style="animation-delay:-4s"><rect x="110" y="170" width="190" height="100" rx="10" fill="#fff"/><rect x="110" y="170" width="190" height="22" rx="10" fill="#F28F52"/><text x="205" y="250" font-family="Arial" font-size="46" font-weight="800" fill="#C9561A" text-anchor="middle">1 0 1</text></g>
+</svg>
+<button id="thm" type="button" aria-label="Ganti mode terang atau gelap"><svg class="ic"><use href="#i-moon"/></svg></button>
+<div class="txt">
+<div class="eb">Informatika · Fase D · Kelas VII · Berpikir Komputasional (BK4)</div>
+<h1>BK4-TP1 · Mengenal Data</h1>
+<p style="margin-top:.7rem"><b>Tujuan pembelajaran:</b> mengenal data dan jenisnya dalam persoalan sehari-hari: menjelaskan pengertian data, membedakan data kualitatif dan kuantitatif, serta mengumpulkan dan mencatat data sederhana. Alokasi waktu 3 JP.</p>
+<div class="sub">Mulai dari <b>Diagnostik</b>, baca <b>Materi</b>, coba <b>Ruang praktik</b>, kerjakan <b>Latihan</b>, lalu isi <b>Refleksi</b>. <b>Setelah disimpan lewat portal, halaman ini bekerja tanpa internet</b>; hanya tautan di tab Sumber yang butuh internet.</div>
+<div class="hp" aria-live="polite"><div class="r"><span>Kemajuan belajarmu</span><span id="hpTxt">0 / 23</span></div><div class="bar"><i id="hpBar"></i></div></div>
+</div></div></header>
+
+<nav class="tabs" aria-label="Bagian halaman"><div class="in" id="tabs" role="tablist">
+<button role="tab" data-t="diagnostik" aria-selected="true"><svg class="ic"><use href="#i-compass"/></svg>Diagnostik</button>
+<button role="tab" data-t="materi" aria-selected="false"><svg class="ic"><use href="#i-book"/></svg>Materi</button>
+<button role="tab" data-t="praktik" aria-selected="false"><svg class="ic"><use href="#i-flask"/></svg>Ruang praktik</button>
+<button role="tab" data-t="latihan" aria-selected="false"><svg class="ic"><use href="#i-target"/></svg>Latihan</button>
+<button role="tab" data-t="refleksi" aria-selected="false"><svg class="ic"><use href="#i-edit"/></svg>Refleksi</button>
+<button role="tab" data-t="sumber" aria-selected="false"><svg class="ic"><use href="#i-link"/></svg>Sumber</button>
+</div></nav>
+<noscript><p class="co o">Halaman ini memakai JavaScript untuk bagian interaktif. Aktifkan JavaScript di browser.</p></noscript>
+
+<main>
+<section class="pane" id="p-diagnostik">
+<div class="card"><div class="ttl"><span class="ibub g"><svg class="ic"><use href="#i-compass"/></svg></span><h2 style="margin:0">Skenario: survei olahraga favorit</h2></div>
+<p>Bu Guru meminta kelasmu mendata <b>olahraga favorit</b> teman sekelas. Ada yang menjawab “futsal”, ada yang mencatat “berat badan 42 kg”, ada pula yang merekam suara teman. Semua itu adalah <b>data</b>, tetapi jenisnya berbeda. Jawab tiga pertanyaan singkat untuk mengecek pengetahuan awalmu. Salah itu wajar, karena ini belum dinilai.</p></div>
+<div class="card"><h2>Pertanyaan diagnostik</h2><div id="diagBox"></div></div>
+<div class="btnrow"><button class="btn" type="button" data-tab="materi">Lanjut ke Materi</button></div>
+</section>
+
+<section class="pane" id="p-materi" hidden>
+<div class="card" id="tujuan"><div class="ttl"><span class="ibub"><svg class="ic"><use href="#i-bulb"/></svg></span><h2 style="margin:0">Tujuan dan alur belajar</h2></div>
+<nav class="jump"><a href="#itp1">ITP-1 Pengertian data</a><a href="#itp2">ITP-2 Jenis data</a><a href="#itp3">ITP-3 Mengumpulkan data</a><a href="#peta">Peta pikiran</a><a href="#kartu">Kartu istilah</a><a href="#bonus">Pengayaan</a><a href="#rangkuman">Rangkuman</a></nav>
+<div class="tb"><table><tr><th>ITP</th><th>Murid mampu…</th></tr>
+<tr><td><b>ITP-1</b></td><td>menjelaskan pengertian data sebagai fakta yang dikumpulkan untuk dianalisis dan disimpan dalam bentuk digital (teks, angka, gambar, audio, video).</td></tr>
+<tr><td><b>ITP-2</b></td><td>membedakan data kualitatif dan data kuantitatif disertai contohnya.</td></tr>
+<tr><td><b>ITP-3</b></td><td>mengumpulkan dan mencatat data sederhana dari lingkungan sekitar, misalnya olahraga favorit teman sekelas.</td></tr></table></div>
+<p class="small">Pendekatan pembelajaran mendalam: <b>memahami</b> (baca materi) → <b>mengaplikasikan</b> (ruang praktik) → <b>merefleksikan</b> (tab Refleksi).</p></div>
+
+<div class="card itp" id="itp1"><div class="ttl"><span class="pill">ITP-1</span><h2 style="margin:0">Pengertian data</h2></div>
+<p><b>Data</b> adalah fakta atau keterangan mentah tentang suatu hal yang dikumpulkan untuk dianalisis dan disimpan, termasuk dalam bentuk digital. Data belum tentu langsung bermakna. Setelah diolah dan dianalisis, data menjadi <b>informasi</b> yang membantu kita mengambil keputusan.</p>
+<div class="co"><b class="h">Alur singkat</b>Data (fakta mentah) → diolah dan dianalisis → informasi → keputusan. Contoh: daftar jawaban 30 murid → dihitung per olahraga → “futsal paling banyak dipilih” → sekolah menyiapkan lomba futsal.</div>
+<h3>Bentuk data digital</h3>
+<div class="tb"><table><tr><th>Bentuk</th><th>Contoh dalam kehidupan sehari-hari</th></tr>
+<tr><td><b>Teks</b></td><td>Nama olahraga favorit: “futsal”, “voli”</td></tr>
+<tr><td><b>Angka</b></td><td>Tinggi badan 152 cm; jumlah pemilih voli 8 orang</td></tr>
+<tr><td><b>Gambar</b></td><td>Foto lapangan sekolah; tangkapan layar skor</td></tr>
+<tr><td><b>Audio</b></td><td>Rekaman wawancara dengan teman</td></tr>
+<tr><td><b>Video</b></td><td>Rekaman pertandingan antarkelas</td></tr></table></div>
+<h3>Asal kata dan makna</h3>
+<p>Kata <i>data</i> berasal dari bahasa Latin <i>datum</i>, yaitu fakta atau keterangan yang benar dan nyata, yang dapat dikumpulkan dan dijadikan dasar kajian (analisis atau kesimpulan). Dalam informatika, data disimpan dalam bentuk yang dapat diproses komputer, yaitu representasi digital dari teks, angka, gambar, grafis, suara, atau video.</p>
+<h3>Bagaimana data direkam dan disimpan?</h3>
+<div class="tb"><table><tr><th>Sarana</th><th>Data yang direkam</th><th>Contoh pemakaian</th></tr>
+<tr><td>Kamera / ponsel</td><td>Foto dan video</td><td>Memotret kegiatan kelas</td></tr>
+<tr><td>CCTV</td><td>Video yang direkam terus-menerus</td><td>Rekamannya dipakai menyelidiki suatu kejadian</td></tr>
+<tr><td>Smartwatch</td><td>Jumlah langkah, detak jantung</td><td>Disimpan di perangkat pemakainya</td></tr>
+<tr><td>Perangkat lunak</td><td>Isi lembar kerja, isi file</td><td>Tabel hasil pendataan teman sekelas</td></tr></table></div>
+<div class="co o"><b class="h">Ayo berpikir</b>Tinggi badan atau warna rambut mudah diamati dan dicatat. Bagaimana mendata <b>perasaan</b> seisi kelas? Ide: wawancara satu per satu, atau angket sederhana dengan pilihan (senang, biasa, sedih), lalu hitung jumlah tiap pilihan.</div>
+<p>Data yang tersimpan dapat ditampilkan dalam sajian lain, misalnya tabel angka menjadi grafik, sehingga lebih mudah dianalisis dan ditafsirkan menjadi informasi yang berguna.</p>
+<p class="small">Rujukan: Buku Siswa Informatika VII, Bab 2 A. Mengenal Data, hlm. 39–41.</p></div>
+
+<div class="card itp" id="itp2"><div class="ttl"><span class="pill">ITP-2</span><h2 style="margin:0">Data kualitatif dan kuantitatif</h2></div>
+<svg viewBox="0 0 600 170" role="img" aria-label="Bagan: data terbagi menjadi data kualitatif dan data kuantitatif" style="width:100%;max-width:620px;display:block;margin:6px auto">
+<g stroke="var(--ln2)" stroke-width="3" fill="none"><path d="M300 52V80M150 80H450M150 80V100M450 80V100"/></g>
+<rect x="240" y="8" width="120" height="44" rx="10" fill="var(--navy)"/><text x="300" y="36" text-anchor="middle" font-size="20" font-weight="700" fill="var(--bg)">DATA</text>
+<rect x="40" y="100" width="220" height="60" rx="10" fill="var(--to)" stroke="var(--ac)" stroke-width="2"/><text x="150" y="124" text-anchor="middle" font-size="16" font-weight="700" fill="var(--fg)">Kualitatif</text><text x="150" y="146" text-anchor="middle" font-size="13" fill="var(--fg)">kategori, sifat, uraian</text>
+<rect x="340" y="100" width="220" height="60" rx="10" fill="var(--tg)" stroke="var(--good)" stroke-width="2"/><text x="450" y="124" text-anchor="middle" font-size="16" font-weight="700" fill="var(--fg)">Kuantitatif</text><text x="450" y="146" text-anchor="middle" font-size="13" fill="var(--fg)">angka hasil hitung/ukur</text></svg>
+<div class="tb"><table><tr><th></th><th>Data kualitatif</th><th>Data kuantitatif</th></tr>
+<tr><td><b>Ciri</b></td><td>Menjelaskan kategori, sifat, atau mutu; berupa kata/uraian</td><td>Berupa angka hasil menghitung atau mengukur; bisa dijumlahkan atau dirata-ratakan</td></tr>
+<tr><td><b>Pertanyaan</b></td><td>“Apa?” “Bagaimana?”</td><td>“Berapa banyak?” “Berapa besar?”</td></tr>
+<tr><td><b>Contoh</b></td><td>Olahraga favorit: futsal; warna seragam: putih; kesan: seru</td><td>Tinggi badan 152 cm; jumlah saudara 3; waktu lari 15 detik</td></tr></table></div>
+<div class="co o"><b class="h">Hati-hati</b>Angka tidak selalu kuantitatif. Nomor punggung pemain “7” hanya label pengenal, tidak berarti jumlah, sehingga tergolong kualitatif. Tanyakan: apakah angka itu boleh dijumlahkan dengan makna?</div>
+<h3>Menggolongkan kolom pada tabel data kegemaran</h3>
+<p>Tabel kegemaran teman memuat nama, kegiatan favorit, waktu per pekan, dan biaya per bulan. Setiap kolom punya jenis data sendiri:</p>
+<div class="tb"><table><tr><th>Kolom</th><th>Contoh isi</th><th>Jenis</th><th>Alasan</th></tr>
+<tr><td>Nama</td><td>Begjan, Niti</td><td>Kualitatif</td><td>Hanya pengenal, tidak dihitung</td></tr>
+<tr><td>Kegiatan favorit</td><td>Sepak bola, renang</td><td>Kualitatif</td><td>Kategori berupa kata</td></tr>
+<tr><td>Waktu (jam per pekan)</td><td>4; 2</td><td>Kuantitatif</td><td>Angka hasil mengukur waktu</td></tr>
+<tr><td>Biaya per bulan</td><td>200.000; 150.000</td><td>Kuantitatif</td><td>Angka yang bisa dijumlahkan dan dibandingkan</td></tr></table></div>
+<p>Contoh kualitatif lain: hasil wawancara dan pendapat seseorang. Contoh kuantitatif lain: nilai ujian, waktu, jarak, jumlah, dan tinggi badan.</p>
+<p class="small">Rujukan: Buku Siswa Informatika VII, hlm. 40 dan 42 (Tabel 2.1).</p></div>
+
+<div class="card itp" id="itp3"><div class="ttl"><span class="pill">ITP-3</span><h2 style="margin:0">Mengumpulkan dan mencatat data</h2></div>
+<ol><li><b>Tentukan pertanyaan.</b> Contoh: “Olahraga apa yang paling disukai teman sekelas?”</li>
+<li><b>Tentukan sumber data</b> dan siapa yang ditanya (seluruh kelas atau sampel).</li>
+<li><b>Pilih cara mengumpulkan.</b></li>
+<li><b>Catat</b> dengan rapi dalam tabel (tabel turus atau lembar kerja).</li>
+<li><b>Periksa</b> kelengkapan: jumlah catatan harus sama dengan jumlah responden.</li></ol>
+<div class="tb"><table><tr><th>Cara</th><th>Penjelasan</th><th>Contoh</th></tr>
+<tr><td>Observasi</td><td>Mengamati langsung</td><td>Mengamati olahraga yang dimainkan saat istirahat</td></tr>
+<tr><td>Wawancara</td><td>Bertanya langsung</td><td>Menanyai teman satu per satu</td></tr>
+<tr><td>Angket/survei</td><td>Daftar pertanyaan tertulis atau formulir daring</td><td>Formulir pilihan olahraga</td></tr></table></div>
+<h3>Contoh tabel pencatatan (30 murid)</h3>
+<div class="tb"><table style="min-width:340px"><tr><th>Olahraga</th><th>Turus</th><th>Jumlah</th></tr>
+<tr><td>Sepak bola/futsal</td><td>|||| |||| ||</td><td>12</td></tr><tr><td>Bulu tangkis</td><td>|||| |</td><td>6</td></tr><tr><td>Voli</td><td>|||| |</td><td>6</td></tr><tr><td>Lainnya</td><td>|||| |</td><td>6</td></tr><tr><th colspan="2">Total</th><th>30</th></tr></table></div>
+<p class="small">Contoh ini hanya ilustrasi. Pada Ruang praktik, kamu mencatat data sendiri.</p>
+<h3>Studi kasus: Aktivitas VII-BK-19-U “Mengenal Data”</h3>
+<p>Kumpulkan data minimal 5 teman: kegiatan favorit (olahraga), waktu per pekan, dan biaya per bulan. Gunakan kerangka tabel berikut.</p>
+<div class="tb"><table style="min-width:480px"><tr><th>No.</th><th>Nama</th><th>Olahraga favorit</th><th>Jam per pekan</th><th>Biaya per bulan (Rp)</th></tr>
+<tr><td>1</td><td>…</td><td>…</td><td>…</td><td>…</td></tr><tr><td>2</td><td>…</td><td>…</td><td>…</td><td>…</td></tr><tr><td>…</td><td>…</td><td>…</td><td>…</td><td>…</td></tr></table></div>
+<h3>Tips mencatat data yang baik</h3>
+<ul><li>Satu kolom hanya berisi satu jenis data.</li><li>Tuliskan satuan dengan jelas (jam, rupiah).</li><li>Samakan penulisan, misalnya selalu “Sepak bola”, bukan kadang “bola”.</li><li>Jangan biarkan sel kosong; tulis tanda strip jika memang tidak ada.</li><li>Setelah dicatat, hitung ulang jumlah baris dan bandingkan dengan jumlah responden.</li></ul>
+<div class="co g"><b class="h">Pertanyaan analisis</b>Apakah lebih banyak waktu berarti lebih banyak biaya? Jawab memakai data lima temanmu sendiri. Pengolahan lebih lanjut dipelajari di BK4-TP2.</div>
+<p class="small">Rujukan: Buku Siswa Informatika VII, hlm. 42–43.</p></div>
+
+<div class="card" id="peta"><div class="ttl"><span class="ibub p"><svg class="ic"><use href="#i-compass"/></svg></span><h2 style="margin:0">Peta pikiran</h2></div>
+<p class="small">Ketuk setiap simpul untuk membaca penjelasannya. Jelajahi semua simpul untuk menyelesaikan kegiatan ini.</p>
+<div class="tb"><svg id="mmSvg" viewBox="0 0 800 430" style="min-width:620px;width:100%" role="group" aria-label="Peta pikiran tentang data"></svg></div>
+<div class="co" id="mmInfo" aria-live="polite"><b class="h">Pilih salah satu simpul.</b></div><b class="small" id="mmCnt"></b></div>
+<div class="card" id="kartu"><h2>Kartu istilah</h2><p class="small">Ketuk kartu untuk membalik.</p>
+<button class="fcard" id="fcard" type="button" aria-live="polite"></button>
+<div class="btnrow"><button class="btn ghost small" id="fcPrev" type="button">Sebelumnya</button><button class="btn small" id="fcNext" type="button">Berikutnya</button><span class="small" id="fcNo" style="align-self:center"></span></div></div>
+
+<div class="card" id="rangkuman"><h2>Rangkuman</h2>
+<ul><li><b>Data</b> = fakta yang dikumpulkan untuk dianalisis dan disimpan; bentuknya teks, angka, gambar, audio, video.</li>
+<li><b>Kualitatif</b> = kategori atau uraian; <b>kuantitatif</b> = angka hasil hitung atau ukur.</li>
+<li>Mengumpulkan data: tentukan pertanyaan → pilih cara → catat dalam tabel → periksa kelengkapan.</li></ul>
+<div class="co g"><b class="h">Lanjut</b>BK4-TP2: pengolahan dan analisis data sederhana dengan berpikir komputasional.</div></div>
+<div class="card" id="bonus"><div class="ttl"><span class="ibub g"><svg class="ic"><use href="#i-bulb"/></svg></span><h2 style="margin:0">Pengayaan</h2></div>
+<details><summary>Satuan ukuran data</summary>
+<p>Data digital punya ukuran. Menurut buku siswa, ekuivalensinya sebagai berikut.</p>
+<div class="tb"><table style="min-width:340px"><tr><th>Satuan</th><th>Setara dengan</th></tr><tr><td>1 kilobyte (KB)</td><td>1.024 byte</td></tr><tr><td>1 megabyte (MB)</td><td>1.048.576 byte</td></tr><tr><td>1 gigabyte (GB)</td><td>1.073.741.824 byte</td></tr><tr><td>1 terabyte (TB)</td><td>1.099.511.627.776 byte</td></tr></table></div>
+<div class="co"><b class="h">Contoh</b>Jika menyimpan file belajar rata-rata 500 KB per hari, maka dalam 30 hari = 15.000 KB, sekitar <b>15 MB</b>. Flashdisk 1 GB (kurang lebih 1.000 MB) masih sangat cukup. Inilah contoh data dipakai untuk memutuskan perangkat apa yang dibeli.</div></details>
+<details><summary>Dari data ke informasi: analisis dan interpretasi</summary>
+<p><b>Analisis data</b> adalah proses mengumpulkan dan menyusun data untuk menarik kesimpulan yang berguna, dengan penalaran yang runtut dan logis. <b>Interpretasi</b> adalah menafsirkan data agar bermakna, misalnya membaca grafik buah kesukaan lalu menyimpulkan buah mana yang paling digemari.</p>
+<ul><li><b>Data harus relevan.</b> Warna mata tidak bisa dipakai menyimpulkan usia seseorang.</li><li><b>Data harus cukup.</b> Memprediksi hasil pemilu nasional hanya dari beberapa orang tidak akurat.</li><li><b>Data lebih akurat daripada perasaan.</b> Memilih pakaian hangat atau tipis lebih tepat dengan data suhu ruangan.</li></ul>
+<p class="small">Rujukan: Buku Siswa Informatika VII, hlm. 44–47.</p></details>
+<details><summary>Kesalahan yang sering terjadi</summary>
+<div class="tb"><table><tr><th>Anggapan keliru</th><th>Yang benar</th></tr>
+<tr><td>Semua angka adalah data kuantitatif.</td><td>Angka yang hanya berfungsi sebagai label (nomor punggung) tergolong kualitatif.</td></tr>
+<tr><td>Data sama dengan informasi.</td><td>Data masih mentah; informasi adalah hasil olahannya.</td></tr>
+<tr><td>Data hanya berupa angka di tabel.</td><td>Foto, suara, dan video juga data digital.</td></tr>
+<tr><td>Banyak data selalu menjamin kesimpulan benar.</td><td>Data juga harus relevan dengan pertanyaannya.</td></tr></table></div></details>
+<details><summary>Kaitan dengan STEM</summary>
+<div class="tb"><table><tr><th>Unsur</th><th>Di BK4-TP1</th></tr><tr><td>Science</td><td>Mengamati dan mengukur hal nyata (tinggi, waktu, kebiasaan).</td></tr><tr><td>Technology</td><td>Kamera, sensor smartwatch, dan lembar kerja untuk merekam dan menyimpan data.</td></tr><tr><td>Engineering</td><td>Merancang tabel dan alur pengumpulan data yang rapi.</td></tr><tr><td>Mathematics</td><td>Menghitung jumlah dan membandingkan angka.</td></tr></table></div></details></div>
+</section>
+
+<section class="pane" id="p-praktik" hidden>
+<div class="card lab"><div class="ttl"><span class="ibub o"><svg class="ic"><use href="#i-flask"/></svg></span><h2 style="margin:0">Lab 1 · Golongkan datanya</h2></div>
+<p>Tentukan setiap data termasuk <b>kualitatif</b> atau <b>kuantitatif</b>. Selesai jika semua benar.</p><div id="sortBox"></div><b id="sortSc" class="small"></b></div>
+<div class="card lab"><div class="ttl"><span class="ibub g"><svg class="ic"><use href="#i-edit"/></svg></span><h2 style="margin:0">Lab 2 · Catat olahraga favorit kelas</h2></div>
+<p>Tanyakan pilihan teman-temanmu, lalu ketuk <b>+</b> setiap kali ada pemilih. Catat minimal <b>10 data</b> untuk menyelesaikan lab ini.</p>
+<div id="tally"></div><div class="bars" id="tbars"></div><div class="co" id="tOut" aria-live="polite"></div>
+<div class="btnrow"><button class="btn ghost small" id="tRst" type="button">Ulangi pencatatan</button></div></div>
+</section>
+
+<section class="pane" id="p-latihan" hidden>
+<div class="card"><h2>Pilihan ganda dan benar-salah</h2><div id="quizBox"></div><b id="quizSc"></b></div>
+<div class="card"><h2>Bentuk soal lain</h2>
+<h3>Pilihan ganda kompleks</h3><p class="small">Pilih semua jawaban yang benar, lalu tekan Periksa.</p><div id="cxBox"></div>
+<h3>Menjodohkan</h3><p class="small">Pasangkan istilah dengan pengertiannya.</p><div id="mtBox"></div>
+<h3>Isian singkat</h3><p class="small">Ketik satu kata atau angka, lalu tekan Periksa.</p><div id="fiBox"></div>
+<h3>Mengurutkan</h3><p class="small">Susun langkah mengumpulkan data dengan tombol ▲ ▼.</p><div id="odBox"></div></div>
+<div class="card"><h2>Tugas mini</h2><p>Kerjakan di kertas atau lembar kerja, lalu centang bila sudah selesai.</p>
+<ul style="list-style:none;padding-left:0"><li><label><input type="checkbox"> Mewawancarai minimal 5 teman (olahraga favorit, jam per pekan, biaya per bulan).</label></li><li><label><input type="checkbox"> Mencatat hasilnya dalam tabel yang rapi dan lengkap.</label></li><li><label><input type="checkbox"> Menandai kolom mana yang kualitatif dan mana yang kuantitatif.</label></li><li><label><input type="checkbox"> Menulis satu kesimpulan: apakah lebih banyak waktu berarti lebih banyak biaya?</label></li></ul></div>
+<div class="card"><h2>Uraian</h2><p class="small">Tulis jawabanmu dulu, baru buka kunci.</p>
+<div class="q"><b class="n">U1.</b> Jelaskan dengan kata-katamu sendiri perbedaan data dan informasi, beserta satu contoh dari kelasmu.<div class="btnrow"><button class="btn ghost small kunci" type="button" data-k="Data adalah fakta mentah (mis. daftar pilihan olahraga 30 murid). Informasi adalah hasil olahan yang bermakna (mis. “futsal dipilih 12 dari 30 murid”). Jawaban sah jika membedakan mentah vs. sudah bermakna.">Lihat kunci</button></div><div class="fb"></div></div>
+<div class="q"><b class="n">U2.</b> Kamu ingin tahu makanan kantin favorit murid kelas VII. Sebutkan satu data kualitatif dan satu data kuantitatif yang dapat dikumpulkan, serta cara mengumpulkannya.<div class="btnrow"><button class="btn ghost small kunci" type="button" data-k="Contoh: kualitatif = nama makanan favorit (bakso); kuantitatif = jumlah murid pemilih bakso atau harga makanan. Cara: angket atau wawancara, lalu catat dalam tabel.">Lihat kunci</button></div><div class="fb"></div></div></div>
+</section>
+
+<section class="pane" id="p-refleksi" hidden>
+<div class="card"><div class="ttl"><span class="ibub p"><svg class="ic"><use href="#i-edit"/></svg></span><h2 style="margin:0">Refleksi</h2></div>
+<div id="refBox"></div>
+<div class="btnrow"><button class="btn" id="refSave" type="button">Simpan refleksi</button><button class="btn ghost" id="refDl" type="button">Unduh (.txt)</button><button class="btn ghost" id="btnPrint" type="button">Cetak</button></div></div>
+<div class="card"><h2>Ringkasan kemajuan</h2><div class="co g" id="progMsg"></div></div>
+</section>
+
+<section class="pane" id="p-sumber" hidden>
+<div class="card"><div class="ttl"><span class="ibub"><svg class="ic"><use href="#i-link"/></svg></span><h2 style="margin:0">Sumber belajar</h2></div>
+<p class="small">Materi Bab 2 subbab A dicocokkan dengan teks Buku Siswa Informatika VII (Edisi Revisi, 2023). Tautan berasal dari dokumen Pemetaan CP &amp; ATP dan dapat berubah.</p>
+<input type="search" id="srcQ" placeholder="Cari sumber, misalnya: buku, data, khan" aria-label="Cari sumber"> <span class="small" id="srcN"></span>
+<h3>Buku resmi Kemendikdasmen</h3><div class="src">
+<div class="it"><a href="https://buku.kemendikdasmen.go.id" target="_blank" rel="noopener">Portal Buku Kemendikdasmen</a><small>Katalog buku teks resmi, termasuk Informatika.</small></div>
+<div class="it"><a href="https://static-sc.cloudapp.web.id/content/pdf/bukuteks/kurikulum21/BS_INFORMATIKA_VII.pdf" target="_blank" rel="noopener">Buku Siswa Informatika Kelas VII (PDF)</a><small>Rujukan utama: Bab 2 Pengolahan Data, subbab A. Mengenal Data (hlm. 39–47).</small></div>
+<div class="it"><a href="https://static-sc.cloudapp.web.id/content/buku_elektronik_kurmer/buku/informatika7-v2/" target="_blank" rel="noopener">Buku Siswa Informatika Kelas VII (versi elektronik)</a><small>Dibaca langsung di peramban.</small></div>
+<div class="it"><a href="https://static-sc.cloudapp.web.id/content/pdf/bukuteks/kurikulum21/BG_INFORMATIKA_VII.pdf" target="_blank" rel="noopener">Buku Panduan Guru Informatika Kelas VII (PDF)</a><small>Tabel ATP dan panduan pembelajaran untuk guru.</small></div></div>
+<h3>Portal belajar</h3><div class="src">
+<div class="it"><a href="https://murid.kemendikdasmen.go.id/sumber-belajar" target="_blank" rel="noopener">Sumber Belajar Murid (Kemendikdasmen)</a><small>Materi dan video pendukung.</small></div>
+<div class="it"><a href="https://rumah.pendidikan.go.id/ruang/murid" target="_blank" rel="noopener">Rumah Pendidikan · Ruang Murid</a><small>Portal sumber belajar untuk murid.</small></div>
+<div class="it"><a href="https://id.khanacademy.org/" target="_blank" rel="noopener">Khan Academy Indonesia</a><small>Latihan dan video, termasuk pengolahan data.</small></div>
+<div class="it"><a href="https://www.csunplugged.org" target="_blank" rel="noopener">CS Unplugged</a><small>Aktivitas informatika tanpa komputer (bahasa Inggris).</small></div></div></div>
+</section>
+</main>
+<footer><p>Disusun oleh <b>Herman Jaya, S.Pd.</b><br>Guru Mata Pelajaran Informatika<br>SMPN 4 Rantau Panjang</p></footer>
+</div>
+<button id="top" type="button" aria-label="Kembali ke atas"><svg class="ic"><use href="#i-up"/></svg></button>
+<div class="toast" id="toast" role="status"></div>
+<script>
+(function(){"use strict";
+var $=function(s,r){return(r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var K="bk4tp1.";
+function sg(k,d){try{var v=localStorage.getItem(K+k);return v===null?d:JSON.parse(v)}catch(e){return d}}
+function ss(k,v){try{localStorage.setItem(K+k,JSON.stringify(v))}catch(e){}}
+function toast(m){var t=$("#toast");t.textContent=m;t.style.display="block";setTimeout(function(){t.style.display="none"},1800)}
+var TOT=23,done=sg("done",{});
+function prog(){var n=Object.keys(done).length;$("#hpTxt").textContent=n+" / "+TOT;$("#hpBar").style.width=Math.min(100,n/TOT*100)+"%";
+$("#progMsg").innerHTML='<b class="h">'+(n>=TOT?"Hebat, semua kegiatan selesai!":"Terus semangat")+'</b>'+n+' dari '+TOT+' kegiatan selesai. '+(n>=TOT?"Lanjutkan ke BK4-TP2.":"Kerjakan kegiatan yang belum selesai, lalu kembali ke sini.")}
+function mark(id){if(!done[id]){done[id]=1;ss("done",done)}prog()}
+/* tabs */
+function show(t){$$("section.pane").forEach(function(p){p.hidden=p.id!=="p-"+t});$$("#tabs button").forEach(function(b){b.setAttribute("aria-selected",b.dataset.t===t)});window.scrollTo(0,0)}
+$$("#tabs button").forEach(function(b){b.onclick=function(){show(b.dataset.t)}});
+$$("[data-tab]").forEach(function(b){b.onclick=function(){show(b.dataset.tab)}});
+/* tema */
+$("#thm").onclick=function(){var d=document.documentElement,cur=d.getAttribute("data-theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light"),n=cur==="dark"?"light":"dark";d.setAttribute("data-theme",n);ss("theme",n)};
+/* kuis */
+function quiz(box,list,pre,sc){var el=$(box),ok=0,ans=0;
+list.forEach(function(q,i){var d=document.createElement("div");d.className="q";d.innerHTML='<b class="n">'+(q.p||"")+(i+1)+'.</b> '+q.q;var fb=document.createElement("div");fb.className="fb";
+q.o.forEach(function(t,j){var b=document.createElement("button");b.type="button";b.className="opt";b.textContent=t;b.onclick=function(){if(d.dataset.d)return;d.dataset.d=1;ans++;
+var good=j===q.a;if(good)ok++;b.className="opt "+(good?"ok":"no");if(!good)d.children[q.a+1].className="opt ok";fb.innerHTML=(good?"<b>Benar.</b> ":"<b>Belum tepat.</b> ")+q.e;mark(pre+i);if(sc)$(sc).textContent="Benar: "+ok+" / "+ans+" dijawab"};d.appendChild(b)});
+d.appendChild(fb);el.appendChild(d)})}
+quiz("#diagBox",[
+{q:"Manakah pengertian data yang paling tepat?",o:["Hasil akhir yang sudah dianalisis","Fakta yang dikumpulkan untuk dianalisis dan disimpan","Hanya angka pada tabel","Perangkat penyimpan"],a:1,e:"Data adalah fakta mentah; setelah diolah menjadi informasi."},
+{q:"“Tinggi badan Rani 152 cm” termasuk data…",o:["Kualitatif","Kuantitatif","Bukan data","Audio"],a:1,e:"Berupa angka hasil pengukuran, jadi kuantitatif."},
+{q:"Untuk mengetahui olahraga favorit teman sekelas, cara yang paling tepat adalah…",o:["Menebak","Bertanya atau angket lalu mencatat dalam tabel","Menghitung jumlah kursi","Mengukur tinggi badan"],a:1,e:"Tanya langsung atau angket, lalu catat rapi dalam tabel."}],"d","");
+quiz("#quizBox",[
+{p:"L",q:"Fakta yang dikumpulkan untuk dianalisis dan disimpan disebut…",o:["Informasi","Data","Algoritma","Aplikasi"],a:1,e:"Itulah pengertian data."},
+{p:"L",q:"Rekaman suara wawancara termasuk data berbentuk…",o:["Teks","Gambar","Audio","Angka"],a:2,e:"Suara adalah data audio."},
+{p:"L",q:"Contoh data kuantitatif adalah…",o:["Warna favorit: biru","Jumlah saudara: 3","Kesan: seru","Hobi: membaca"],a:1,e:"Jumlah saudara berupa angka hasil hitung."},
+{p:"L",q:"Pernyataan: “Olahraga favorit: voli” adalah data kuantitatif.",o:["Benar","Salah"],a:1,e:"Berupa kategori (kata), jadi kualitatif."},
+{p:"L",q:"Pernyataan: “Setelah dicatat dalam tabel, jumlah catatan harus sama dengan jumlah responden.”",o:["Benar","Salah"],a:0,e:"Ini cara memeriksa kelengkapan data."},
+{p:"L",q:"HOTS: Nomor punggung pemain “10” paling tepat digolongkan sebagai…",o:["Kuantitatif, karena angka","Kualitatif, karena hanya label pengenal","Gambar","Audio"],a:1,e:"Angkanya tidak dihitung atau dijumlahkan dengan makna; ia hanya label."}],"q","#quizSc");
+$$(".kunci").forEach(function(b,i){b.onclick=function(){b.closest(".q").querySelector(".fb").innerHTML="<b>Kunci:</b> "+b.dataset.k;mark("u"+i)}});
+/* lab 1 */
+var items=[["Warna rambut: hitam",0],["Tinggi badan: 150 cm",1],["Jumlah saudara: 3",1],["Rasa favorit: pedas",0],["Olahraga favorit: futsal",0],["Berat tas: 4 kg",1],["Kesan pada pelajaran: seru",0],["Waktu lari 100 m: 15 detik",1]],right=0,sd={};
+items.forEach(function(it,i){var r=document.createElement("div");r.className="row2";r.innerHTML="<span>"+it[0]+"</span>";var bt=document.createElement("div");bt.className="bt";
+["Kualitatif","Kuantitatif"].forEach(function(l,j){var c=document.createElement("button");c.type="button";c.className="chip";c.textContent=l;c.onclick=function(){if(sd[i])return;var g=j===it[1];c.className="chip "+(g?"ok":"no");if(g){sd[i]=1;right++;bt.querySelectorAll("button").forEach(function(x){x.disabled=true});$("#sortSc").textContent="Benar: "+right+" / "+items.length;if(right===items.length){mark("lab1");toast("Lab 1 selesai!")}}};bt.appendChild(c)});r.appendChild(bt);$("#sortBox").appendChild(r)});
+/* lab 2 */
+var sp=["Sepak bola/futsal","Bulu tangkis","Voli","Basket","Renang","Lainnya"],tl=sg("tally",[0,0,0,0,0,0]);
+sp.forEach(function(n,i){var r=document.createElement("div");r.className="row2";r.innerHTML="<span>"+n+"</span><span class='bt'><button class='chip' type='button' aria-label='Kurangi "+n+"'>−</button><b class='c' style='min-width:28px;text-align:center'></b><button class='chip' type='button' aria-label='Tambah "+n+"'>+</button></span>";var b=r.querySelectorAll("button");
+b[0].onclick=function(){if(tl[i]>0){tl[i]--;rt()}};b[1].onclick=function(){tl[i]++;rt()};$("#tally").appendChild(r);
+var bb=document.createElement("div");bb.className="b";bb.innerHTML="<span>"+n+"</span><div class='tr'><i></i></div><b></b>";$("#tbars").appendChild(bb)});
+function rt(){var tot=tl.reduce(function(a,b){return a+b},0),mx=Math.max.apply(null,tl);ss("tally",tl);
+$$("#tally .c").forEach(function(c,i){c.textContent=tl[i]});
+$$("#tbars .b").forEach(function(b,i){b.querySelector("i").style.width=(mx?tl[i]/mx*100:0)+"%";b.querySelector("b").textContent=tl[i]});
+var top=sp.filter(function(n,i){return tl[i]===mx&&mx>0});
+$("#tOut").innerHTML=tot?"<b class='h'>Hasil sementara</b>Total data: <b>"+tot+"</b>. "+(top.length?"Paling banyak: <b>"+top.join(", ")+"</b> ("+mx+" pemilih). ":"")+"Nama olahraga adalah data <b>kualitatif</b>; jumlah pemilih adalah data <b>kuantitatif</b>."+(tot>=10?"":" Tambah "+(10-tot)+" data lagi."):"<b class='h'>Belum ada data</b>Ketuk + untuk mulai mencatat.";
+if(tot>=10)mark("lab2")}
+$("#tRst").onclick=function(){tl=[0,0,0,0,0,0];rt()};rt();
+/* kartu */
+var fc=[["Data","Fakta yang dikumpulkan untuk dianalisis dan disimpan (teks, angka, gambar, audio, video)."],["Informasi","Hasil olahan data yang bermakna dan membantu mengambil keputusan."],["Data kualitatif","Data berupa kategori, sifat, atau uraian."],["Data kuantitatif","Data berupa angka hasil menghitung atau mengukur."],["Angket","Daftar pertanyaan tertulis untuk mengumpulkan data dari banyak orang."],["Tabel turus","Tabel pencatat dengan tanda garis (|||| ) per pilihan, lalu dijumlahkan."]],fi=0,ff=false;
+function rc(){var c=fc[fi];$("#fcard").innerHTML=ff?"<small>Arti</small><br>"+c[1]:"<small>Istilah</small><br><b>"+c[0]+"</b>";$("#fcNo").textContent=(fi+1)+" / "+fc.length}
+$("#fcard").onclick=function(){ff=!ff;rc()};$("#fcNext").onclick=function(){fi=(fi+1)%fc.length;ff=false;rc()};$("#fcPrev").onclick=function(){fi=(fi+fc.length-1)%fc.length;ff=false;rc()};rc();
+/* refleksi */
+var rq=["Apa hal baru yang kupahami tentang data hari ini?","Bagian mana yang masih membingungkan?","Data apa di sekitarku yang ingin kukumpulkan berikutnya?"],rv=sg("ref",["","",""]);
+rq.forEach(function(q,i){var d=document.createElement("div");d.innerHTML="<h3>"+q+"</h3><textarea aria-label='"+q+"'></textarea>";var t=d.querySelector("textarea");t.value=rv[i];t.oninput=function(){rv[i]=t.value};$("#refBox").appendChild(d)});
+$("#refSave").onclick=function(){ss("ref",rv);mark("ref");toast("Refleksi tersimpan")};
+$("#refDl").onclick=function(){var tx="Refleksi BK4-TP1 Mengenal Data\n\n"+rq.map(function(q,i){return q+"\n"+rv[i]+"\n"}).join("\n");var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([tx],{type:"text/plain"}));a.download="Refleksi_BK4-TP1.txt";a.click()};
+$("#btnPrint").onclick=function(){window.print()};
+/* sumber */
+$("#srcQ").oninput=function(){var q=this.value.toLowerCase(),n=0;$$(".src .it").forEach(function(i){var m=i.textContent.toLowerCase().indexOf(q)>-1;i.hidden=!m;if(m)n++});$("#srcN").textContent=q?n+" ditemukan":""};
+/* progres baca & kembali ke atas */
+window.addEventListener("scroll",function(){var h=document.documentElement,p=h.scrollTop/(h.scrollHeight-h.clientHeight||1);$("#rbar").style.width=p*100+"%";$("#top").style.display=h.scrollTop>400?"block":"none"},{passive:true});
+$("#top").onclick=function(){window.scrollTo(0,0)};
+function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!==undefined)e.innerHTML=h;return e}
+/* soal kompleks */
+[{q:"Pilih <b>semua</b> yang termasuk bentuk data digital:",o:["Teks","Foto","Rekaman suara","Perasaan yang tidak pernah dicatat"],a:[0,1,2],e:"Perasaan yang tidak direkam atau dicatat belum menjadi data digital."},
+{q:"Pilih <b>semua</b> data kuantitatif:",o:["Waktu lari 15 detik","Warna kesukaan: hijau","Jumlah saudara 2","Biaya latihan Rp100.000"],a:[0,2,3],e:"Waktu, jumlah, dan biaya berupa angka hasil ukur atau hitung."}].forEach(function(q,i){
+var d=el("div","q",'<b class="n">K'+(i+1)+'.</b> '+q.q),sel={},bs=[],fb=el("div","fb");
+q.o.forEach(function(t,j){var b=el("button","opt",t);b.type="button";b.setAttribute("aria-pressed","false");b.onclick=function(){if(d.dataset.d)return;sel[j]=!sel[j];b.setAttribute("aria-pressed",String(!!sel[j]));b.style.borderColor=sel[j]?"var(--navy)":"";b.style.fontWeight=sel[j]?"700":""};bs.push(b);d.appendChild(b)});
+var ck=el("button","btn small","Periksa");ck.type="button";ck.onclick=function(){if(d.dataset.d)return;d.dataset.d=1;var ok=true;bs.forEach(function(b,j){var sh=q.a.indexOf(j)>-1,gt=!!sel[j];if(sh!==gt)ok=false;b.className="opt "+(sh?"ok":(gt?"no":""))});fb.innerHTML=(ok?"<b>Benar.</b> ":"<b>Belum tepat.</b> ")+q.e;mark("cx"+i)};
+d.appendChild(ck);d.appendChild(fb);$("#cxBox").appendChild(d)});
+/* menjodohkan */
+var tm=[["Data","Fakta yang dikumpulkan untuk dianalisis dan disimpan"],["Informasi","Hasil olahan data yang bermakna"],["Data kualitatif","Data berupa kategori atau uraian"],["Data kuantitatif","Data berupa angka hasil hitung atau ukur"],["Angket","Daftar pertanyaan tertulis untuk banyak responden"]],mo=[3,0,4,2,1],ms=[],mrows=[];
+tm.forEach(function(t,i){var r=el("div","row2","<span><b>"+t[0]+"</b></span>"),s=el("select");s.setAttribute("aria-label",t[0]);s.innerHTML="<option value=''>— pilih —</option>"+mo.map(function(k){return "<option value='"+k+"'>"+tm[k][1]+"</option>"}).join("");ms.push(s);mrows.push(r);r.appendChild(s);$("#mtBox").appendChild(r)});
+var mf=el("div","fb"),mk=el("button","btn small","Periksa");mk.type="button";mk.onclick=function(){var n=0;ms.forEach(function(s,i){var g=s.value===String(i);if(g)n++;mrows[i].style.background=g?"var(--tg)":"var(--tb)"});mf.innerHTML="<b>Benar: "+n+" / "+tm.length+"</b>";if(n===tm.length)mark("mt")};
+$("#mtBox").appendChild(mk);$("#mtBox").appendChild(mf);
+/* isian singkat */
+[["1 KB sama dengan … byte.",["1024","1024byte","1024bytes"]],["Data berupa angka hasil menghitung atau mengukur disebut data …",["kuantitatif"]],["Daftar pertanyaan tertulis untuk mengumpulkan data dari banyak orang disebut …",["angket","kuesioner"]],["Menyimpan 500 KB per hari selama 30 hari memakai sekitar … MB.",["15","15mb"]]].forEach(function(q,i){
+var d=el("div","row2","<span>"+(i+1)+". "+q[0]+"</span>"),bt=el("span","bt"),inp=el("input");inp.type="text";inp.setAttribute("aria-label","Jawaban soal "+(i+1));var b=el("button","btn small","Periksa");b.type="button";var f=el("small");
+b.onclick=function(){var v=inp.value.toLowerCase().replace(/[\s.]/g,""),g=q[1].indexOf(v)>-1;f.innerHTML=g?" <b>Benar.</b>":" <b>Belum tepat.</b> Jawaban: "+q[1][0];if(g)mark("fi"+i)};
+bt.appendChild(inp);bt.appendChild(b);d.appendChild(bt);d.appendChild(f);$("#fiBox").appendChild(d)});
+/* mengurutkan */
+var os=["Tentukan pertanyaan yang ingin dijawab","Tentukan sumber data dan responden","Pilih cara mengumpulkan data (observasi, wawancara, atau angket)","Catat hasilnya dalam tabel","Periksa kelengkapan data"],od=[3,0,4,1,2],ob=$("#odBox"),of=el("div","fb");
+function ro(){ob.innerHTML="";of.innerHTML="";od.forEach(function(k,p){var r=el("div","row2","<span>"+(p+1)+". "+os[k]+"</span>"),bt=el("span","bt");[["▲",-1,"Naik"],["▼",1,"Turun"]].forEach(function(a){var b=el("button","chip",a[0]);b.type="button";b.setAttribute("aria-label",a[2]);b.onclick=function(){var q=p+a[1];if(q<0||q>=od.length)return;var t=od[p];od[p]=od[q];od[q]=t;ro()};bt.appendChild(b)});r.appendChild(bt);ob.appendChild(r)});
+var c=el("button","btn small","Periksa urutan");c.type="button";c.onclick=function(){var ok=od.every(function(k,p){return k===p});of.innerHTML=ok?"<b>Benar.</b> Urutan sudah tepat.":"<b>Belum tepat.</b> Mulai dari pertanyaan, lalu sumber, cara, pencatatan, dan pemeriksaan.";if(ok)mark("od")};ob.appendChild(c);ob.appendChild(of)}
+ro();
+/* peta pikiran */
+var NS="http://www.w3.org/2000/svg",mm=$("#mmSvg"),seen={},NN=[
+["c","DATA",400,200,"","Fakta yang dikumpulkan untuk dianalisis dan disimpan, berbentuk teks, angka, gambar, audio, atau video."],
+["b1","Pengertian",190,105,"c","Data berasal dari kata Latin datum: fakta atau keterangan yang benar dan nyata."],
+["l1","Fakta mentah",70,40,"b1","Data belum bermakna sebelum diolah dan dianalisis."],
+["l2","Bentuk digital",70,105,"b1","Teks, angka, gambar, audio, dan video yang dapat diproses komputer."],
+["l3","Informasi",70,170,"b1","Hasil olahan data yang bermakna dan membantu mengambil keputusan."],
+["b2","Jenis data",610,105,"c","Berdasarkan sifatnya, data dibedakan menjadi kualitatif dan kuantitatif."],
+["l4","Kualitatif",730,40,"b2","Kategori, sifat, atau uraian. Contoh: olahraga favorit, hasil wawancara, pendapat."],
+["l5","Kuantitatif",730,105,"b2","Angka hasil menghitung atau mengukur. Contoh: nilai ujian, waktu, jarak, jumlah, tinggi badan."],
+["l6","Angka sebagai label",730,170,"b2","Nomor punggung berupa angka tetapi hanya pengenal, sehingga tergolong kualitatif."],
+["b3","Mengumpulkan",400,320,"c","Tentukan pertanyaan dan sumber, pilih cara, catat dalam tabel, lalu periksa kelengkapan."],
+["l7","Observasi",200,395,"b3","Mengamati langsung, misalnya olahraga yang dimainkan saat istirahat."],
+["l8","Wawancara",400,395,"b3","Bertanya langsung kepada teman atau narasumber lalu mencatat jawabannya."],
+["l9","Angket",600,395,"b3","Daftar pertanyaan tertulis atau formulir untuk banyak responden."]],byId={};
+NN.forEach(function(n){byId[n[0]]=n;if(n[4]){var p=byId[n[4]],l=document.createElementNS(NS,"line");l.setAttribute("x1",p[2]);l.setAttribute("y1",p[3]);l.setAttribute("x2",n[2]);l.setAttribute("y2",n[3]);l.setAttribute("stroke","var(--ln2)");l.setAttribute("stroke-width","3");mm.appendChild(l)}});
+NN.forEach(function(n){var t=n[0].charAt(0),w=t==="c"?110:(t==="b"?132:130),h=t==="c"?52:38,g=document.createElementNS(NS,"g");g.setAttribute("class","nd "+t);g.setAttribute("tabindex","0");g.setAttribute("role","button");g.setAttribute("aria-label",n[1]);
+g.innerHTML='<rect x="'+(n[2]-w/2)+'" y="'+(n[3]-h/2)+'" width="'+w+'" height="'+h+'" rx="10"/><text x="'+n[2]+'" y="'+n[3]+'" text-anchor="middle" dominant-baseline="central">'+n[1]+'</text>';
+function pick(){$$(".nd.on",mm).forEach(function(x){x.classList.remove("on")});g.classList.add("on");if(t!=="c")g.classList.add("v");$("#mmInfo").innerHTML="<b class='h'>"+n[1]+"</b>"+n[5];if(t!=="c")seen[n[0]]=1;var k=Object.keys(seen).length;$("#mmCnt").textContent="Simpul dijelajahi: "+k+" / 12";if(k===12){mark("peta");toast("Peta pikiran selesai!")}}
+g.onclick=pick;g.onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();pick()}};mm.appendChild(g)});
+$("#mmCnt").textContent="Simpul dijelajahi: 0 / 12";
+prog();
+})();
+</script>
+<div id="faWrap">
+<div id="faPanel" role="dialog" aria-label="Pemutar audio materi" hidden>
+<div id="faHead" title="Geser untuk memindahkan"><span>&#10303; Audio materi BK4-TP1</span><button type="button" id="faClose" aria-label="Tutup pemutar">&#10005;</button></div>
+<audio id="faAud" controls preload="metadata" src="audio/bk4-tp1-2513c08f.mp3">Browser ini tidak mendukung pemutar audio.</audio>
+</div>
+<button type="button" id="faBtn" aria-label="Buka audio materi. Seret atau gunakan tombol panah untuk memindahkan" aria-expanded="false" title="Ketuk: buka audio · Seret: pindahkan">&#127911;</button>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},w=$('faWrap'),b=$('faBtn'),p=$('faPanel'),au=$('faAud'),K='bk4tp1.audio',S=56,M=8,x,y,d=null,moved=false;
+function vw(){return document.documentElement.clientWidth}
+function vh(){return window.innerHeight}
+function place(){
+  x=Math.min(Math.max(M,x),vw()-S-M);y=Math.min(Math.max(M,y),vh()-S-M);
+  w.style.left=x+'px';w.style.top=y+'px';
+  if(p.hidden)return;
+  var pw=p.offsetWidth,ph=p.offsetHeight;
+  var l=Math.min(Math.max(M,x+S/2>vw()/2?x+S-pw:x),vw()-pw-M);
+  var t=y-ph-M;if(t<M)t=y+S+M;t=Math.max(M,Math.min(t,vh()-ph-M));
+  p.style.left=l+'px';p.style.top=t+'px';
+}
+function keep(){try{localStorage.setItem(K,JSON.stringify([x,y]))}catch(e){}}
+function open(o){p.hidden=!o;b.setAttribute('aria-expanded',o);place();}
+x=14;y=vh()-S-80;
+try{var s=JSON.parse(localStorage.getItem(K));if(s){x=s[0];y=s[1]}}catch(e){}
+place();w.style.visibility='visible';
+[b,$('faHead')].forEach(function(h){
+  h.addEventListener('pointerdown',function(e){if(e.target.id==='faClose'||e.button)return;d={px:e.clientX,py:e.clientY,x:x,y:y};moved=false;h.setPointerCapture(e.pointerId);});
+  h.addEventListener('pointermove',function(e){if(!d)return;var dx=e.clientX-d.px,dy=e.clientY-d.py;if(!moved&&Math.abs(dx)+Math.abs(dy)<8)return;moved=true;x=d.x+dx;y=d.y+dy;place();});
+  function up(){if(d&&moved)keep();d=null;}
+  h.addEventListener('pointerup',up);h.addEventListener('pointercancel',up);
+});
+b.addEventListener('click',function(e){if(moved&&e.detail){moved=false;return}open(p.hidden);});
+b.addEventListener('keydown',function(e){var k={ArrowLeft:[-20,0],ArrowRight:[20,0],ArrowUp:[0,-20],ArrowDown:[0,20]}[e.key];if(k){e.preventDefault();x+=k[0];y+=k[1];place();keep();}});
+$('faClose').addEventListener('click',function(){open(false);b.focus();});
+p.addEventListener('keydown',function(e){if(e.key==='Escape'){open(false);b.focus();}});
+['play','pause','ended'].forEach(function(ev){au.addEventListener(ev,function(){b.classList.toggle('playing',!au.paused);});});
+window.addEventListener('resize',place);
+})();
+</script>
+</body>
+</html>

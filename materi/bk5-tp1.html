@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BK5-TP1 · Dasar Pemrograman dan Permainan Unplugged</title>
+<style>
+:root{--bg:#f4f7fb;--card:#fff;--ink:#1c2b3f;--mut:#5b6573;--pri:#0e7c86;--pri2:#e3f4f5;--acc:#e8833a;--acc2:#fff1df;--ok:#2f8f50;--bad:#c0392b;--bd:#d3dbe6;--nav:#ffffff;--cell:#eef2f8;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1722;--card:#18222f;--ink:#e6edf6;--mut:#9aa7b8;--pri:#4fc3cc;--pri2:#12313a;--acc:#f0a064;--acc2:#3a2a1a;--ok:#5cc47e;--bad:#ef7b6e;--bd:#2c3a4c;--nav:#18222f;--cell:#202c3b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1722;--card:#18222f;--ink:#e6edf6;--mut:#9aa7b8;--pri:#4fc3cc;--pri2:#12313a;--acc:#f0a064;--acc2:#3a2a1a;--ok:#5cc47e;--bad:#ef7b6e;--bd:#2c3a4c;--nav:#18222f;--cell:#202c3b;color-scheme:dark}
+html{scroll-padding-top:calc(60px + env(safe-area-inset-top,0px));scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Calibri,"Segoe UI",system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--nav);z-index:10}
+a{color:var(--pri)}
+header.hero{background:linear-gradient(135deg,#0e7c86,#1f3a5f);color:#fff;padding:32px 20px 28px}
+.wrap{max-width:900px;margin:0 auto}
+.hero h1{margin:6px 0 6px;font-size:clamp(24px,5vw,34px);line-height:1.2}
+.hero p{margin:0;opacity:.9}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{background:rgba(255,255,255,.18);border-radius:99px;padding:3px 12px;font-size:14px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;background:var(--nav);border-bottom:1px solid var(--bd);overflow-x:auto;white-space:nowrap}
+nav .wrap{display:flex;gap:2px;padding:0 10px}
+nav a{padding:14px 12px;text-decoration:none;color:var(--ink);font-size:15px;font-weight:600;border-bottom:3px solid transparent}
+nav a:hover,nav a:focus-visible{border-color:var(--pri);color:var(--pri);outline:none}
+main{padding:8px 16px 40px}
+section{margin:28px auto;max-width:900px}
+h2{font-size:24px;margin:0 0 4px;color:var(--pri)}
+h3{font-size:18px;margin:18px 0 6px}
+.lead{color:var(--mut);margin:0 0 14px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px 18px;margin:12px 0}
+.note{background:var(--acc2);border-left:5px solid var(--acc);border-radius:10px;padding:12px 16px;margin:12px 0}
+.tip{background:var(--pri2);border-left:5px solid var(--pri);border-radius:10px;padding:12px 16px;margin:12px 0}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:1px 8px;background:var(--pri2);color:var(--pri);margin-right:6px}
+details{background:var(--card);border:1px solid var(--bd);border-radius:12px;margin:10px 0;padding:0 16px}
+summary{cursor:pointer;font-weight:700;padding:12px 0;list-style:none}
+summary::before{content:"▸ ";color:var(--pri)}
+details[open] summary::before{content:"▾ "}
+details>div{padding:0 0 14px}
+pre{background:var(--cell);border:1px solid var(--bd);border-radius:10px;padding:10px 14px;overflow-x:auto;font:14px/1.5 Consolas,monospace;margin:8px 0}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border:1px solid var(--bd);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--pri);color:#fff}
+.k{display:inline-block;border-radius:8px;padding:2px 10px;margin:2px;font-size:14px;font-weight:600;border:2px solid}
+.k.s{border-color:#3b9c5a;background:#e4f5ea;color:#1d5c34}.k.a{border-color:#0e7c86;background:#e3f4f5;color:#0a5159}.k.c{border-color:#7a5bb5;background:#efe9f8;color:#4b3478}.k.t{border-color:#e8833a;background:#fff1df;color:#7a3f0e}
+button{font:inherit;cursor:pointer;border:1px solid var(--bd);background:var(--card);color:var(--ink);border-radius:10px;padding:8px 12px;min-height:40px}
+button:hover:not(:disabled){border-color:var(--pri)}button:disabled{opacity:.5;cursor:not-allowed}
+button.pri{background:var(--pri);color:#fff;border-color:var(--pri);font-weight:700}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.sim{display:grid;gap:16px;grid-template-columns:minmax(260px,420px) 1fr;align-items:start}
+@media(max-width:700px){.sim{grid-template-columns:1fr}}
+.board{display:grid;grid-template-columns:22px repeat(10,1fr);gap:2px;max-width:420px;width:100%}
+.board div{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:clamp(11px,2.6vw,17px);border-radius:4px;background:var(--cell)}
+.board .l{background:none;font-size:12px;font-weight:700;color:var(--mut);aspect-ratio:auto}
+.board .fin{background:var(--acc2);outline:2px solid var(--acc);color:var(--acc);font-weight:700;font-size:11px}
+.board .st{background:#cdefd8;color:#1d5c34;font-size:10px;font-weight:700}
+.board .trail{background:var(--pri2)}
+.board .me{background:var(--pri);color:#fff;font-weight:700}
+.pal{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.prog{min-height:54px;background:var(--cell);border:1px dashed var(--bd);border-radius:10px;padding:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:flex-start}
+.msg{min-height:48px;font-weight:600;margin:10px 0}
+.ok{color:var(--ok)}.bad{color:var(--bad)}
+ol.trace{max-height:150px;overflow:auto;margin:6px 0;padding-left:22px;font-size:14px;color:var(--mut)}
+.q{margin:14px 0}.q .opts{display:grid;gap:6px;margin-top:6px}
+.q button{text-align:left}
+.q button.right{border-color:var(--ok);background:var(--pri2)}.q button.wrong{border-color:var(--bad)}
+.q .why{font-size:14px;color:var(--mut);margin-top:4px}
+.bar{height:10px;background:var(--cell);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
+label.ck{display:flex;gap:10px;align-items:flex-start;padding:6px 0;cursor:pointer}
+label.ck input{width:20px;height:20px;margin-top:3px;accent-color:var(--pri)}
+footer{text-align:center;color:var(--mut);font-size:14px;padding:10px 16px 30px}
+.theme{float:right;background:rgba(255,255,255,.2);color:#fff;border:0;min-height:36px}
+</style>
+<style>
+.ap{position:sticky;top:calc(56px + env(safe-area-inset-top,0px));z-index:9;max-width:900px;margin:0 auto 15px;display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--bd);border-bottom:3px solid var(--pri);border-radius:12px;padding:8px 14px 8px 8px;box-shadow:0 4px 14px rgba(0,0,0,.14)}
+.ap button{flex:none;width:46px;height:46px;border-radius:50%;border:0;background:var(--pri);color:var(--card);display:grid;place-items:center;padding:0}
+.ap button svg{width:22px;height:22px;fill:currentColor}
+.ap .b{flex:1;min-width:0}
+.ap .j{display:block;font-weight:700;color:var(--pri);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.3}
+.ap input{-webkit-appearance:none;appearance:none;display:block;width:100%;height:24px;margin:0;background:transparent;cursor:pointer;touch-action:none;--p:0%}
+.ap input::-webkit-slider-runnable-track{height:7px;border-radius:4px;background:linear-gradient(90deg,var(--pri) var(--p),var(--cell) var(--p))}
+.ap input::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;margin-top:-5.5px;border-radius:50%;background:var(--card);border:4px solid var(--pri)}
+.ap input::-moz-range-track{height:7px;border-radius:4px;background:var(--cell)}
+.ap input::-moz-range-progress{height:7px;border-radius:4px;background:var(--pri)}
+.ap input::-moz-range-thumb{width:10px;height:10px;border-radius:50%;background:var(--card);border:4px solid var(--pri)}
+.ap .t{display:flex;justify-content:space-between;font-size:.86rem;color:var(--mut);font-variant-numeric:tabular-nums;line-height:1.2}
+@media print{.ap{display:none}}
+.ap{margin:10px 0 14px}.ap button{cursor:pointer}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<button class="theme" id="th" aria-label="Ganti tema terang atau gelap">◐ Tema</button>
+<div style="opacity:.85;font-size:14px">Informatika · Kelas VII · Fase D · BK5-TP1</div>
+<h1>Dasar Pemrograman dan Permainan Unplugged</h1>
+<p>Belajar memberi instruksi kepada “komputer” tanpa komputer: algoritma, kartu perintah, dan robot manual.</p>
+<div class="chips"><span class="chip">1 TM = 3 JP</span><span class="chip">STEM: T·E</span><span class="chip">Prasyarat BK5-TP2 (Scratch)</span></div>
+</div></header>
+<nav><div class="wrap"><a href="#tujuan">Tujuan</a><a href="#materi">Materi</a><a href="#kartu">Kartu</a><a href="#simulator">Simulator</a><a href="#kuis">Kuis</a><a href="#cek">Cek ITP</a><a href="#sumber">Sumber</a></div></nav>
+<main>
+
+<section id="tujuan">
+<h2>Tujuan Pembelajaran</h2>
+<p class="lead">Memahami konsep dasar pemrograman dan menyusun instruksi secara unplugged (kartu permainan pemrograman dan permainan robot manual).</p>
+<div class="grid">
+<div class="card"><span class="tag">ITP-1</span>Menjelaskan algoritma dan pemrograman sebagai pemberian instruksi yang dijalankan komputer.</div>
+<div class="card"><span class="tag">ITP-2</span>Menjelaskan urutan, kondisional, dan pengulangan beserta contoh.</div>
+<div class="card"><span class="tag">ITP-3</span>Menyusun instruksi sederhana dengan kartu karakter dan kartu perintah.</div>
+<div class="card"><span class="tag">ITP-4</span>Menyusun, menguji, dan memperbaiki instruksi robot manual dengan kondisi dan pengulangan hingga langkah paling sedikit.</div>
+</div>
+<div class="tip"><b>Pemantik:</b> dua temanmu menulis langkah menggambar rumah dengan urutan berbeda, tetapi gambarnya sama-sama benar. Mengapa bisa begitu?</div>
+</section>
+
+<section id="materi">
+<h2>Materi Inti</h2>
+<div class="ap" id="ap-m" role="region" aria-label="Dengarkan teori dasar pemrograman">
+<button type="button" aria-label="Putar audio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></button>
+<div class="b"><span class="j">Dengarkan teori dasar pemrograman</span>
+<input type="range" min="0" max="256.872" step="0.1" value="0" aria-label="Posisi dengarkan teori dasar pemrograman">
+<div class="t"><span class="now">00:00</span><span class="dur">04:16</span></div></div>
+</div>
+<details open><summary>1 · Algoritma dan pemrograman (ITP-1)</summary><div>
+<p><b>Algoritma</b> adalah langkah-langkah terstruktur untuk melakukan suatu pekerjaan, dibuat agar dipahami manusia dan komputer. <b>Pemrograman</b> adalah proses mengembangkan program. Komputer tidak berpikir sendiri; ia hanya menjalankan <b>kode</b>, yaitu perintah yang dipahaminya.</p>
+<div class="tbl"><table><tr><th></th><th>Algoritma</th><th>Program</th></tr><tr><td>Analogi</td><td>Resep masakan</td><td>Juru masak yang mengikuti resep persis</td></tr><tr><td>Contoh</td><td>Langkah memasak mi instan</td><td>Susunan kartu atau blok yang dijalankan</td></tr></table></div>
+<div class="note"><b>Efektif dan efisien.</b> Membuat 5 biskuit dengan mesin pabrik: tidak efisien (berlebihan) dan bisa tidak efektif (adonan menempel di mesin). Solusi optimal = efektif + efisien.</div>
+</div></details>
+
+<details><summary>2 · Tiga komponen dasar (ITP-2)</summary><div>
+<h3>Urutan</h3><p>Langkah jelas dan tidak rancu; urutan menentukan hasil. Contoh: mengganti baterai jam dinding.</p>
+<pre>Maju
+Putar 90° searah jarum jam
+Maju</pre>
+<h3>Kondisional</h3><p>Perintah hanya dijalankan jika syarat terpenuhi.</p>
+<pre>Jika (air mendidih) maka
+    matikan kompor</pre>
+<h3>Pengulangan</h3><p>Mengulang perintah agar penulisan lebih singkat. <b>Ulangi … kali</b> berhenti sendiri; <b>Ulangi selalu</b> butuh syarat berhenti.</p>
+<pre>Ulangi 5 kali
+    Maju</pre>
+<div class="tip"><b>Tiga pertanyaan pengenal:</b> Apa urutannya? Adakah syarat? Adakah yang berulang?</div>
+</div></details>
+
+<details><summary>3 · Contoh kasus sehari-hari</summary><div>
+<p><b>Memasak mi instan</b> (ketiganya):</p>
+<pre>Siapkan bahan dan alat
+Nyalakan kompor
+Jika air mendidih maka masukkan mi
+Ulangi: aduk (sampai merata)
+Masukkan bumbu
+Sajikan</pre>
+<p><b>Masuk ruang ujian</b> (kondisional): “Jika membawa kartu peserta maka boleh masuk.”</p>
+<p><b>Mencuci piring</b> (urutan + pengulangan): ulangi untuk setiap piring: sabuni → gosok → bilas.</p>
+</div></details>
+</section>
+
+<section id="kartu">
+<h2>Kartu Permainan Pemrograman</h2>
+<p class="lead">Kartu karakter setara <i>sprite</i> di Scratch; kartu perintah setara <i>blok kode</i>. Satu teman berperan sebagai komputer.</p>
+<div class="card">
+<p><span class="k s">Ketika permainan dimulai</span> <small>kondisi awal, selalu di awal</small></p>
+<p><span class="k a">Maju satu langkah</span><span class="k a">Putar 90° searah jarum jam</span><span class="k a">Putar 90° berlawanan arah jarum jam</span><span class="k a">Bilang …</span><span class="k a">Berubah warna …</span> <small>aksi</small></p>
+<p><span class="k c">(ada makanan)</span><span class="k c">(pemain mencapai finis)</span><span class="k c">(menabrak ujung papan permainan)</span> <small>kondisi, hanya melengkapi kartu Jika–Maka</small></p>
+<p><span class="k t">Ulangi … kali</span><span class="k t">Ulangi selalu</span><span class="k t">Jika (kondisi) Maka (efek)</span> <small>kontrol</small></p>
+</div>
+<div class="note"><b>Aturan papan robot manual:</b> papan 10 × 10 (kolom A–J, baris 1–10), mulai di A1, finis di H7. Habiskan semua makanan selain batu, menuju finis, ucapkan “Selesai”, dengan langkah sesedikit mungkin.</div>
+</section>
+
+<section id="simulator">
+<h2>Simulator Robot Manual</h2>
+<div class="ap" id="ap-s" role="region" aria-label="Dengarkan panduan simulator">
+<button type="button" aria-label="Putar audio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></button>
+<div class="b"><span class="j">Dengarkan panduan simulator</span>
+<input type="range" min="0" max="110.52" step="0.1" value="0" aria-label="Posisi dengarkan panduan simulator">
+<div class="t"><span class="now">00:00</span><span class="dur">01:50</span></div></div>
+</div>
+<p class="lead">Tantangan: dari <b>A1</b> (menghadap atas) ke <b>H7</b> pada papan kosong. Coba selesaikan dengan <b>5 kartu atau kurang</b> (Ulangi dan isinya dihitung 2 kartu).</p>
+<div class="sim">
+<div id="board" class="board" aria-label="Papan permainan 10 kali 10"></div>
+<div>
+<div class="pal">
+<button id="bM">Maju</button><button id="bR">Putar ↻ searah</button><button id="bL">Putar ↺ berlawanan</button>
+</div>
+<div class="pal">Ulangi <select id="n" aria-label="Jumlah pengulangan"></select> kali → Maju <button id="bU">Tambah</button></div>
+<div class="prog" id="prog" aria-label="Program kamu"></div>
+<div class="pal"><button class="pri" id="run">▶ Jalankan</button><button id="undo">Hapus terakhir</button><button id="clr">Kosongkan</button></div>
+<div class="msg" id="msg" aria-live="polite">Susun programmu, lalu tekan Jalankan.</div>
+<b style="font-size:14px">Jejak penelusuran (trace)</b>
+<ol class="trace" id="trace"></ol>
+</div></div>
+</section>
+
+<section id="kuis">
+<h2>Kuis Cepat</h2>
+<div id="quiz"></div>
+<div class="card"><b>Skor: <span id="sc">0</span> / 5</b></div>
+</section>
+
+<section id="cek">
+<h2>Cek Penguasaan ITP</h2>
+<div class="card">
+<label class="ck"><input type="checkbox" class="ck">Saya dapat menjelaskan algoritma dan pemrograman dengan bahasa sendiri (ITP-1)</label>
+<label class="ck"><input type="checkbox" class="ck">Saya dapat menyebut dan mencontohkan urutan, kondisional, pengulangan (ITP-2)</label>
+<label class="ck"><input type="checkbox" class="ck">Saya dapat menyusun program dengan kartu karakter dan kartu perintah (ITP-3)</label>
+<label class="ck"><input type="checkbox" class="ck">Saya dapat menguji dengan trace, memperbaiki, dan meringkas program robot manual (ITP-4)</label>
+<div class="bar"><i id="bar"></i></div><small id="pt">0 dari 4 tercapai</small>
+</div>
+<div class="card"><b>Renungkan:</b> Apa pendapatmu tentang algoritma pemrograman? Bagaimana pengalamanmu mencoba permainan robot manual?</div>
+</section>
+
+<section id="sumber">
+<h2>Sumber Belajar</h2>
+<div class="card"><ul>
+<li><a href="https://static-sc.cloudapp.web.id/content/pdf/bukuteks/kurikulum21/BS_INFORMATIKA_VII.pdf" target="_blank" rel="noopener">[1] Buku Siswa Informatika Kelas VII</a>, Bab 1 subbab B (hlm. 13–31)</li>
+<li><a href="https://static-sc.cloudapp.web.id/content/pdf/bukuteks/kurikulum21/Informatika_BS_KLS_VIII_Rev.pdf" target="_blank" rel="noopener">[2] Buku Siswa Informatika Kelas VIII</a> (kelanjutan: BK5-TP3 sampai TP5)</li>
+<li><a href="https://static.sc.cloudapp.web.id/content/pdf/bukuteks/kurikulum21/Informatika_BS_KLS_IX_Rev.pdf" target="_blank" rel="noopener">[3] Buku Siswa Informatika Kelas IX</a> (kelanjutan: BK5-TP6 sampai TP9)</li>
+<li><a href="https://buku.kemdikbud.go.id" target="_blank" rel="noopener">Portal Buku Kemendikbudristek</a> · <a href="https://buku.kemendikdasmen.go.id" target="_blank" rel="noopener">Portal Buku Kemendikdasmen</a></li>
+<li><a href="https://www.csunplugged.org" target="_blank" rel="noopener">CS Unplugged</a> · <a href="https://code.org/curriculum/unplugged" target="_blank" rel="noopener">Code.org Unplugged</a></li>
+<li><a href="https://www.bbc.co.uk/bitesize/topics/z7tp34j" target="_blank" rel="noopener">BBC Bitesize: Computational Thinking</a> (bahasa Inggris)</li>
+<li><a href="https://scratch.mit.edu" target="_blank" rel="noopener">Scratch</a> (persiapan BK5-TP2) · <a href="https://blockly.games" target="_blank" rel="noopener">Blockly Games</a></li>
+</ul><small>Tautan diambil dari buku siswa dan dokumen ATP; periksa ketersediaannya sebelum dibagikan.</small></div>
+</section>
+</main>
+<footer>Disusun oleh Herman Jaya, S.Pd. · SMP Negeri 4 Rantau Panjang</footer>
+
+<script>
+const $=s=>document.querySelector(s), L="ABCDEFGHIJ", DN=["atas","kanan","bawah","kiri"], AR=["▲","►","▼","◄"], DC=[[0,1],[1,0],[0,-1],[-1,0]];
+let prog=[], c=0, r=0, d=0, trail=[], timer=null;
+const nm=(x,y)=>L[x]+(y+1);
+const cost=()=>prog.reduce((s,b)=>s+(b.t==="u"?2:1),0);
+const sel=$("#n"); for(let i=2;i<=9;i++) sel.add(new Option(i,i)); sel.value="6";
+
+function board(){
+  let h="";
+  for(let y=9;y>=0;y--){
+    h+=`<div class="l">${y+1}</div>`;
+    for(let x=0;x<10;x++){
+      let cl="",t="";
+      if(x===7&&y===6){cl="fin";t="H7"}
+      if(x===0&&y===0&&!(c===0&&r===0)){cl="st";t="A1"}
+      if(trail.some(p=>p[0]===x&&p[1]===y)&&!(x===c&&y===r))cl=cl||"trail";
+      if(x===c&&y===r){cl="me";t=AR[d]}
+      h+=`<div class="${cl}">${t}</div>`;
+    }
+  }
+  h+="<div class='l'></div>"+[...L].map(l=>`<div class="l">${l}</div>`).join("");
+  $("#board").innerHTML=h;
+}
+function list(){
+  const lab=b=>b.t==="m"?"Maju":b.t==="r"?"Putar ↻":b.t==="l"?"Putar ↺":`Ulangi ${b.n} kali → Maju`;
+  $("#prog").innerHTML=prog.length?`<span class="k s">Ketika permainan dimulai</span>`+prog.map(b=>`<span class="k ${b.t==="u"?"t":"a"}">${lab(b)}</span>`).join("")+`<small style="width:100%">Kartu dipakai: <b>${cost()}</b> (di luar kartu awal)</small>`:"<small>Belum ada kartu. Tambahkan dari tombol di atas.</small>";
+}
+function reset(keepMsg){ clearInterval(timer); timer=null; c=0;r=0;d=0;trail=[]; board(); $("#trace").innerHTML=""; if(!keepMsg)$("#msg").textContent="Susun programmu, lalu tekan Jalankan."; $("#msg").className="msg"; busy(false); }
+function busy(b){["run","undo","clr","bM","bR","bL","bU"].forEach(i=>$("#"+i).disabled=b)}
+function add(o){prog.push(o);list();reset()}
+$("#bM").onclick=()=>add({t:"m"}); $("#bR").onclick=()=>add({t:"r"}); $("#bL").onclick=()=>add({t:"l"});
+$("#bU").onclick=()=>add({t:"u",n:+sel.value});
+$("#undo").onclick=()=>{prog.pop();list();reset()}; $("#clr").onclick=()=>{prog=[];list();reset()};
+$("#run").onclick=()=>{
+  reset(true);
+  const acts=[]; prog.forEach(b=>{ if(b.t==="u") for(let i=0;i<b.n;i++)acts.push("m"); else acts.push(b.t)});
+  if(!acts.length){$("#msg").textContent="Tambahkan kartu dulu."; return}
+  busy(true); let i=0; const tr=$("#trace"); trail=[[0,0]];
+  timer=setInterval(()=>{
+    if(i>=acts.length){ clearInterval(timer); busy(false); finish(); return }
+    const a=acts[i++];
+    if(a==="r") d=(d+1)%4; else if(a==="l") d=(d+3)%4;
+    else { const nx=c+DC[d][0], ny=r+DC[d][1];
+      if(nx<0||nx>9||ny<0||ny>9){ tr.insertAdjacentHTML("beforeend",`<li>Maju → menabrak ujung papan!</li>`); clearInterval(timer); busy(false); $("#msg").className="msg bad"; $("#msg").textContent=`Menabrak ujung papan di ${nm(c,r)}. Telusuri trace, lalu perbaiki programmu.`; board(); return }
+      c=nx; r=ny; trail.push([c,r]); }
+    tr.insertAdjacentHTML("beforeend",`<li>${a==="m"?"Maju":a==="r"?"Putar ↻":"Putar ↺"} → ${nm(c,r)}, menghadap ${DN[d]}</li>`); tr.scrollTop=tr.scrollHeight; board();
+  },320);
+};
+function finish(){
+  const m=$("#msg");
+  if(c===7&&r===6){ m.className="msg ok"; m.textContent = cost()<=5 ? `Sampai di H7 dengan ${cost()} kartu. Sangat ringkas!` : `Sampai di H7 dengan ${cost()} kartu. Bisakah ≤ 5? Bungkus langkah lurus dengan Ulangi.`; }
+  else { m.className="msg bad"; m.textContent=`Berhenti di ${nm(c,r)}, bukan H7. Telusuri trace untuk menemukan kesalahan.`; }
+}
+list(); board();
+
+const Q=[
+ ["Pernyataan yang paling tepat tentang algoritma:",["Bahasa khusus komputer","Langkah-langkah terstruktur untuk melakukan suatu pekerjaan","Perangkat keras komputer"],1,"Algoritma = langkah terstruktur yang dapat dipahami manusia dan komputer."],
+ ["“Jika air mendidih, matikan kompor” termasuk komponen …",["Urutan","Kondisional","Pengulangan"],1,"Ada syarat (jika …) yang menentukan tindakan."],
+ ["Karakter di A1 menghadap atas: Maju, Maju, Putar searah jarum jam, Maju. Posisi akhir?",["A4","C2","B3"],2,"A1 → A2 → A3, menghadap kanan, lalu ke B3."],
+ ["Dari A1 menghadap atas, “Ulangi 3 kali → Maju” berakhir di …",["A3","A4","A5"],1,"Tiga langkah ke atas: A2, A3, A4."],
+ ["“Ulangi selalu → Maju” agar tidak jalan terus perlu ditambah …",["Kartu Jika (menabrak ujung papan) maka …","Kartu Bilang …","Kartu Ulangi 2 kali"],0,"Pengulangan tanpa batas butuh syarat berhenti."]
+]; let score=0;
+$("#quiz").innerHTML=Q.map((q,i)=>`<div class="card q" data-i="${i}"><b>${i+1}. ${q[0]}</b><div class="opts">${q[1].map((o,j)=>`<button data-j="${j}">${o}</button>`).join("")}</div><div class="why"></div></div>`).join("");
+document.querySelectorAll(".q").forEach(el=>{
+  el.querySelectorAll("button").forEach(b=>b.onclick=()=>{
+    const q=Q[+el.dataset.i], j=+b.dataset.j; if(el.dataset.done)return; el.dataset.done=1;
+    el.querySelectorAll("button")[q[2]].classList.add("right"); if(j!==q[2]) b.classList.add("wrong"); else score++;
+    el.querySelector(".why").textContent=(j===q[2]?"Benar. ":"Belum tepat. ")+q[3]; $("#sc").textContent=score;
+  });
+});
+const cks=[...document.querySelectorAll("input.ck")];
+cks.forEach(k=>k.onchange=()=>{const n=cks.filter(x=>x.checked).length; $("#bar").style.width=n*25+"%"; $("#pt").textContent=n+" dari 4 tercapai"});
+$("#th").onclick=()=>{const rt=document.documentElement; const dk=getComputedStyle(rt).colorScheme==="dark"; rt.dataset.theme=dk?"light":"dark"};
+</script>
+<audio id="au-m" preload="metadata" src="audio/bk5-tp1-b615b25e.mp3"></audio>
+<audio id="au-s" preload="metadata" src="audio/bk5-tp1-0504a13d.mp3"></audio>
+<script>
+(function(){
+function f(s){s=Math.floor(s||0);return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
+["m","s"].forEach(function(k){
+var box=document.getElementById("ap-"+k),au=document.getElementById("au-"+k),btn=box.querySelector("button"),bar=box.querySelector("input"),drag=false;
+function paint(t){box.querySelector(".now").textContent=f(t);bar.style.setProperty("--p",(t/bar.max*100)+"%");bar.setAttribute("aria-valuetext",f(t)+" dari "+f(bar.max))}
+function icon(){var on=!au.paused;box.querySelector("path").setAttribute("d",on?"M6 4h4v16H6zM14 4h4v16h-4z":"M7 4l13 8-13 8z");btn.setAttribute("aria-label",on?"Jeda audio":"Putar audio")}
+function meta(){if(isFinite(au.duration)){bar.max=au.duration;box.querySelector(".dur").textContent=f(au.duration)}}
+au.addEventListener("loadedmetadata",meta);au.addEventListener("durationchange",meta);if(au.readyState)meta();
+au.addEventListener("timeupdate",function(){if(!drag){bar.value=au.currentTime;paint(au.currentTime)}});
+["play","pause","ended"].forEach(function(n){au.addEventListener(n,icon)});
+au.addEventListener("error",function(){box.querySelector(".j").textContent="Audio tidak bisa diputar di browser ini. Coba Chrome atau Edge."});
+btn.addEventListener("click",function(){if(au.paused){var p=au.play();if(p)p.catch(icon)}else au.pause()});
+bar.addEventListener("input",function(){drag=true;paint(+bar.value);au.currentTime=+bar.value});
+bar.addEventListener("change",function(){au.currentTime=+bar.value;drag=false});
+au.addEventListener("play",function(){document.querySelectorAll("audio").forEach(function(o){if(o!==au)o.pause()})});
+paint(0);
+});
+})();
+</script>
+</body>
+</html>

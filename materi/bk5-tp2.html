@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BK5-TP2 · Pemrograman Visual Scratch</title>
+<style>
+:root{--bg:#f4f7fb;--card:#fff;--ink:#1c2b3f;--mut:#5b6573;--pri:#0e7c86;--pri2:#e3f4f5;--acc:#e8833a;--acc2:#fff1df;--ok:#2f8f50;--bad:#c0392b;--bd:#d3dbe6;--nav:#ffffff;--cell:#eef2f8;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1722;--card:#18222f;--ink:#e6edf6;--mut:#9aa7b8;--pri:#4fc3cc;--pri2:#12313a;--acc:#f0a064;--acc2:#3a2a1a;--ok:#5cc47e;--bad:#ef7b6e;--bd:#2c3a4c;--nav:#18222f;--cell:#202c3b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1722;--card:#18222f;--ink:#e6edf6;--mut:#9aa7b8;--pri:#4fc3cc;--pri2:#12313a;--acc:#f0a064;--acc2:#3a2a1a;--ok:#5cc47e;--bad:#ef7b6e;--bd:#2c3a4c;--nav:#18222f;--cell:#202c3b;color-scheme:dark}
+html{scroll-padding-top:calc(60px + env(safe-area-inset-top,0px));scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Calibri,"Segoe UI",system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--nav);z-index:10}
+a{color:var(--pri)}
+header.hero{background:linear-gradient(135deg,#0e7c86,#1f3a5f);color:#fff;padding:32px 20px 28px}
+.wrap{max-width:900px;margin:0 auto}
+.hero h1{margin:6px 0 6px;font-size:clamp(24px,5vw,34px);line-height:1.2}
+.hero p{margin:0;opacity:.9}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{background:rgba(255,255,255,.18);border-radius:99px;padding:3px 12px;font-size:14px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;background:var(--nav);border-bottom:1px solid var(--bd);overflow-x:auto;white-space:nowrap}
+nav .wrap{display:flex;gap:2px;padding:0 10px}
+nav a{padding:14px 12px;text-decoration:none;color:var(--ink);font-size:15px;font-weight:600;border-bottom:3px solid transparent}
+nav a:hover,nav a:focus-visible{border-color:var(--pri);color:var(--pri);outline:none}
+main{padding:8px 16px 40px}
+section{margin:28px auto;max-width:900px}
+h2{font-size:24px;margin:0 0 4px;color:var(--pri)}
+h3{font-size:18px;margin:18px 0 6px}
+.lead{color:var(--mut);margin:0 0 14px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px 18px;margin:12px 0}
+.note{background:var(--acc2);border-left:5px solid var(--acc);border-radius:10px;padding:12px 16px;margin:12px 0}
+.tip{background:var(--pri2);border-left:5px solid var(--pri);border-radius:10px;padding:12px 16px;margin:12px 0}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:1px 8px;background:var(--pri2);color:var(--pri);margin-right:6px}
+details{background:var(--card);border:1px solid var(--bd);border-radius:12px;margin:10px 0;padding:0 16px}
+summary{cursor:pointer;font-weight:700;padding:12px 0;list-style:none}
+summary::before{content:"▸ ";color:var(--pri)}
+details[open] summary::before{content:"▾ "}
+details>div{padding:0 0 14px}
+pre{background:var(--cell);border:1px solid var(--bd);border-radius:10px;padding:10px 14px;overflow-x:auto;font:14px/1.5 Consolas,monospace;margin:8px 0}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border:1px solid var(--bd);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--pri);color:#fff}
+.k{display:inline-block;border-radius:8px;padding:2px 10px;margin:2px;font-size:14px;font-weight:600;border:2px solid}
+.k.s{border-color:#3b9c5a;background:#e4f5ea;color:#1d5c34}.k.a{border-color:#0e7c86;background:#e3f4f5;color:#0a5159}.k.c{border-color:#7a5bb5;background:#efe9f8;color:#4b3478}.k.t{border-color:#e8833a;background:#fff1df;color:#7a3f0e}
+button{font:inherit;cursor:pointer;border:1px solid var(--bd);background:var(--card);color:var(--ink);border-radius:10px;padding:8px 12px;min-height:40px}
+button:hover:not(:disabled){border-color:var(--pri)}button:disabled{opacity:.5;cursor:not-allowed}
+button.pri{background:var(--pri);color:#fff;border-color:var(--pri);font-weight:700}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.sim{display:grid;gap:16px;grid-template-columns:minmax(260px,420px) 1fr;align-items:start}
+@media(max-width:700px){.sim{grid-template-columns:1fr}}
+.board{display:grid;grid-template-columns:22px repeat(10,1fr);gap:2px;max-width:420px;width:100%}
+.board div{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:clamp(11px,2.6vw,17px);border-radius:4px;background:var(--cell)}
+.board .l{background:none;font-size:12px;font-weight:700;color:var(--mut);aspect-ratio:auto}
+.board .fin{background:var(--acc2);outline:2px solid var(--acc);color:var(--acc);font-weight:700;font-size:11px}
+.board .st{background:#cdefd8;color:#1d5c34;font-size:10px;font-weight:700}
+.board .trail{background:var(--pri2)}
+.board .me{background:var(--pri);color:#fff;font-weight:700}
+.pal{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.prog{min-height:54px;background:var(--cell);border:1px dashed var(--bd);border-radius:10px;padding:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:flex-start}
+.msg{min-height:48px;font-weight:600;margin:10px 0}
+.ok{color:var(--ok)}.bad{color:var(--bad)}
+ol.trace{max-height:150px;overflow:auto;margin:6px 0;padding-left:22px;font-size:14px;color:var(--mut)}
+.q{margin:14px 0}.q .opts{display:grid;gap:6px;margin-top:6px}
+.q button{text-align:left}
+.q button.right{border-color:var(--ok);background:var(--pri2)}.q button.wrong{border-color:var(--bad)}
+.q .why{font-size:14px;color:var(--mut);margin-top:4px}
+.bar{height:10px;background:var(--cell);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
+label.ck{display:flex;gap:10px;align-items:flex-start;padding:6px 0;cursor:pointer}
+label.ck input{width:20px;height:20px;margin-top:3px;accent-color:var(--pri)}
+footer{text-align:center;color:var(--mut);font-size:14px;padding:10px 16px 30px}
+.theme{float:right;background:rgba(255,255,255,.2);color:#fff;border:0;min-height:36px}
+
+.stage{position:relative;width:100%;max-width:480px;aspect-ratio:4/3;border:2px solid var(--bd);border-radius:10px;overflow:hidden;background:linear-gradient(#bfe6ff 60%,#8ccf7e 60%)}
+.stage.malam{background:linear-gradient(#1b2a52 60%,#27403a 60%)}.stage.kelas{background:linear-gradient(#f3e7cf 60%,#d9c29a 60%)}
+.stage svg{position:absolute;inset:0;width:100%;height:100%}
+.stage .ax{position:absolute;background:rgba(0,0,0,.18)}
+.sp{position:absolute;transform:translate(-50%,-50%);font-size:clamp(24px,6vw,38px);line-height:1;transition:left .12s linear,top .12s linear;pointer-events:none}
+.sp i{position:absolute;left:50%;top:100%;font-style:normal;font-size:14px;color:#c0392b;transform:translateX(-50%)}
+.bub{position:absolute;left:55%;bottom:100%;background:#fff;color:#222;border:2px solid #555;border-radius:12px;padding:2px 8px;font-size:13px;white-space:nowrap;display:none}
+.pal button.ev{background:#ffbf00;border-color:#d9a300;color:#4a3a00}.pal button.mo{background:#4c97ff;border-color:#3877d6;color:#fff}.pal button.lo{background:#9966ff;border-color:#7a4fd0;color:#fff}.pal button.so{background:#cf63cf;border-color:#a94ba9;color:#fff}.pal button.co{background:#ffab19;border-color:#d98a00;color:#3d2700}
+.pal input[type=number],.pal input[type=text]{width:64px;font:inherit;padding:6px;border:1px solid var(--bd);border-radius:8px;background:var(--card);color:var(--ink)}
+.pal input[type=text]{width:90px}.pal select{font:inherit;padding:6px;border-radius:8px;background:var(--card);color:var(--ink);border:1px solid var(--bd)}
+.pos{font:14px Consolas,monospace;color:var(--mut);margin:6px 0}
+</style>
+<style>
+.ap{position:sticky;top:calc(56px + env(safe-area-inset-top,0px));z-index:9;max-width:900px;margin:0 auto 15px;display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--bd);border-bottom:3px solid var(--pri);border-radius:12px;padding:8px 14px 8px 8px;box-shadow:0 4px 14px rgba(0,0,0,.14)}
+.ap button{flex:none;width:46px;height:46px;border-radius:50%;border:0;background:var(--pri);color:var(--card);display:grid;place-items:center;padding:0}
+.ap button svg{width:22px;height:22px;fill:currentColor}
+.ap .b{flex:1;min-width:0}
+.ap .j{display:block;font-weight:700;color:var(--pri);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.3}
+.ap input{-webkit-appearance:none;appearance:none;display:block;width:100%;height:24px;margin:0;background:transparent;cursor:pointer;touch-action:none;--p:0%}
+.ap input::-webkit-slider-runnable-track{height:7px;border-radius:4px;background:linear-gradient(90deg,var(--pri) var(--p),var(--cell) var(--p))}
+.ap input::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;margin-top:-5.5px;border-radius:50%;background:var(--card);border:4px solid var(--pri)}
+.ap input::-moz-range-track{height:7px;border-radius:4px;background:var(--cell)}
+.ap input::-moz-range-progress{height:7px;border-radius:4px;background:var(--pri)}
+.ap input::-moz-range-thumb{width:10px;height:10px;border-radius:50%;background:var(--card);border:4px solid var(--pri)}
+.ap .t{display:flex;justify-content:space-between;font-size:.86rem;color:var(--mut);font-variant-numeric:tabular-nums;line-height:1.2}
+@media print{.ap{display:none}}
+#tujuan,#materi{scroll-margin-top:92px}.ap{margin:10px auto 14px}.ap button{cursor:pointer}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<button class="theme" id="th" aria-label="Ganti tema terang atau gelap">◐ Tema</button>
+<div style="opacity:.85;font-size:14px">Informatika · Kelas VII · Fase D · BK5-TP2</div>
+<h1>Pemrograman Visual Scratch</h1>
+<p>Dari kartu unplugged ke blok di layar: kenali Scratch, susun blok control, motion, dan suara, lalu ubah programmu.</p>
+<div class="chips"><span class="chip">1 TM = 3 JP</span><span class="chip">STEM: T·E</span><span class="chip">Prasyarat BK5-TP1</span><span class="chip">Lanjut BK5-TP3</span></div>
+</div></header>
+<nav><div class="wrap"><a href="#tujuan">Tujuan</a><a href="#materi">Materi</a><a href="#blok">Blok</a><a href="#simulator">Simulator</a><a href="#kuis">Kuis</a><a href="#cek">Cek ITP</a><a href="#sumber">Sumber</a></div></nav>
+<main>
+<div id="grup-materi">
+<div class="ap" id="ap-m" role="region" aria-label="Dengarkan tujuan dan materi">
+<button type="button" aria-label="Putar audio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></button>
+<div class="b"><span class="j">Dengarkan tujuan dan materi</span>
+<input type="range" min="0" max="240.456" step="0.1" value="0" aria-label="Posisi dengarkan tujuan dan materi">
+<div class="t"><span class="now">00:00</span><span class="dur">04:00</span></div></div>
+</div>
+<section id="tujuan">
+<h2>Tujuan Pembelajaran</h2>
+<p class="lead">Menyusun instruksi menggunakan pemrograman visual (Scratch).</p>
+<div class="grid">
+<div class="card"><span class="tag">ITP-1</span>Membuat akun Scratch dan mengenali lingkungan kerjanya, termasuk sprite dan latar gambar (backdrop).</div>
+<div class="card"><span class="tag">ITP-2</span>Menyusun blok instruksi Scratch (suara, control, motion) untuk menggerakkan objek secara berurutan.</div>
+<div class="card"><span class="tag">ITP-3</span>Memodifikasi program sederhana agar sesuai tujuan, misalnya story telling atau gerakan berulang tanpa henti.</div>
+</div>
+<div class="tip"><b>Pemantik:</b> bagaimana jika kartu perintahmu bisa digeser di layar dan karakternya benar-benar bergerak serta bersuara?</div>
+</section>
+
+<section id="materi">
+<h2>Materi Inti</h2>
+<details open><summary>1 · Mengenal Scratch</summary><div>
+<p><b>Pemrograman visual</b> menyusun program dari blok grafis, seperti menyusun balok mainan. <b>Scratch</b> dibuat oleh MIT Media Lab untuk membuat cerita, game, dan animasi interaktif yang bisa dibagikan di komunitas online.</p>
+<div class="tbl"><table><tr><th>Unplugged (TP1)</th><th>Scratch (TP2)</th></tr>
+<tr><td>Kartu karakter</td><td>Sprite</td></tr><tr><td>Kartu perintah</td><td>Blok kode</td></tr><tr><td>Papan permainan</td><td>Stage (panggung)</td></tr>
+<tr><td>Ketika permainan dimulai</td><td>Ketika bendera hijau diklik</td></tr><tr><td>Maju satu langkah</td><td>maju 10 langkah</td></tr>
+<tr><td>Ulangi … kali / selalu</td><td>ulangi … kali / selamanya</td></tr></table></div>
+</div></details>
+<details><summary>2 · Akun dan area kerja</summary><div>
+<ol><li>Pilih <b>Join Scratch</b> di kanan atas dan isi pendaftaran. Akun bersifat pilihan, tetapi dengan akun proyekmu tersimpan.</li><li>Catat username dan password.</li><li>Sudah punya akun? Pilih <b>Sign in</b>. Lalu pilih <b>Create</b> untuk mulai.</li></ol>
+<div class="tbl"><table><tr><th>Kode</th><th>Bagian</th><th>Fungsi</th></tr>
+<tr><td>A</td><td>Kategori blok</td><td>Kelompok kode yang dapat dilakukan objek</td></tr>
+<tr><td>B</td><td>Palet blok</td><td>Seret blok ke area skrip</td></tr>
+<tr><td>C</td><td>Area skrip</td><td>Blok yang dipasang pada objek terpilih</td></tr>
+<tr><td>D</td><td>Stage</td><td>Melihat hasil; grid x dan y berpusat di tengah</td></tr>
+<tr><td>E</td><td>Kostum dan suara</td><td>Mengubah bentuk dan suara objek</td></tr>
+<tr><td>F</td><td>Backdrop</td><td>Latar gambar panggung</td></tr>
+<tr><td>G</td><td>Daftar sprite</td><td>Kumpulan sprite proyek</td></tr>
+<tr><td>H</td><td>Nama proyek</td><td>Judul proyekmu</td></tr></table></div>
+<div class="note"><b>Koordinat:</b> panggung 480 × 360; pusat (0, 0), x dari −240 sampai 240, y dari −180 sampai 180. Arah 90 = kanan, 180 = bawah, 0 = atas, −90 = kiri.</div>
+</div></details>
+<details><summary>3 · Sprite dan backdrop</summary><div>
+<p><b>Sprite</b> adalah objek proyek (dibuat sendiri, diunggah, atau dari pustaka); satu proyek boleh punya banyak sprite. <b>Backdrop</b> adalah latar agar proyek menarik; bisa dipakai sejak awal atau ditampilkan saat peristiwa tertentu. Blok berlaku <b>per sprite</b>.</p>
+</div></details>
+</section>
+</div>
+
+<section id="blok">
+<h2>Blok yang Dipakai</h2>
+<div class="card">
+<p><span class="k" style="border-color:#d9a300;background:#ffbf00;color:#4a3a00">ketika bendera hijau diklik</span><span class="k" style="border-color:#d9a300;background:#ffbf00;color:#4a3a00">ketika sprite ini diklik</span> <small>pemicu skrip</small></p>
+<p><span class="k a" style="background:#4c97ff;border-color:#3877d6;color:#fff">maju … langkah</span><span class="k a" style="background:#4c97ff;border-color:#3877d6;color:#fff">putar ↻ … derajat</span><span class="k a" style="background:#4c97ff;border-color:#3877d6;color:#fff">geser ke x: y:</span><span class="k a" style="background:#4c97ff;border-color:#3877d6;color:#fff">jika menyentuh tepi, pantul</span> <small>motion</small></p>
+<p><span class="k" style="background:#cf63cf;border-color:#a94ba9;color:#fff">mainkan suara … sampai selesai</span><span class="k" style="background:#cf63cf;border-color:#a94ba9;color:#fff">mulai suara …</span> <small>suara: sampai selesai = skrip menunggu; mulai = langsung lanjut</small></p>
+<p><span class="k t" style="background:#ffab19;border-color:#d98a00;color:#3d2700">ulangi … kali</span><span class="k t" style="background:#ffab19;border-color:#d98a00;color:#3d2700">selamanya</span><span class="k t" style="background:#ffab19;border-color:#d98a00;color:#3d2700">tunggu … detik</span> <small>control</small></p>
+</div>
+<p style="font-size:14px;color:var(--mut)">Nama blok diterjemahkan agar mudah dipahami; di komputermu tampilannya mengikuti bahasa Scratch (umumnya English).</p>
+</section>
+
+<section id="simulator">
+<h2>Simulator Panggung Scratch</h2>
+<div class="ap" id="ap-s" role="region" aria-label="Dengarkan panduan simulator">
+<button type="button" aria-label="Putar audio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></button>
+<div class="b"><span class="j">Dengarkan panduan simulator</span>
+<input type="range" min="0" max="180.528" step="0.1" value="0" aria-label="Posisi dengarkan panduan simulator">
+<div class="t"><span class="now">00:00</span><span class="dur">03:00</span></div></div>
+</div>
+<p class="lead">Susun skrip, lalu jalankan. Sprite mulai dari (0, 0) menghadap kanan (arah 90). Coba contoh <b>persegi</b> atau <b>pantul selamanya</b>, lalu modifikasi.</p>
+<div class="sim">
+<div>
+<div class="stage" id="stage"><svg viewBox="-240 -180 480 360" preserveAspectRatio="none"><g transform="scale(1,-1)"><polyline id="trail" fill="none" stroke="#e8433a" stroke-width="3" points=""/></g></svg><div class="ax" style="left:50%;top:0;bottom:0;width:1px"></div><div class="ax" style="top:50%;left:0;right:0;height:1px"></div><div class="sp" id="sp">🐱<span class="bub" id="bub"></span></div></div>
+<div class="pos" id="pos">x: 0, y: 0, arah: 90</div>
+<div class="pal">Backdrop <select id="bd"><option value="">Taman</option><option value="malam">Malam</option><option value="kelas">Kelas</option></select></div>
+</div>
+<div>
+<div class="pal"><button class="ev" disabled>ketika bendera hijau diklik (otomatis)</button></div>
+<div class="pal">maju <input type="number" id="st" value="50" aria-label="langkah"><button class="mo" id="a-m">maju</button> putar <input type="number" id="dg" value="90" aria-label="derajat"><button class="mo" id="a-r">↻</button><button class="mo" id="a-l">↺</button></div>
+<div class="pal">x <input type="number" id="gx" value="-50"> y <input type="number" id="gy" value="-50"><button class="mo" id="a-g">geser ke</button><button class="mo" id="a-b">pantul di tepi</button></div>
+<div class="pal"><input type="text" id="tx" value="Halo!"><button class="lo" id="a-s">katakan</button><button class="so" id="a-n">mulai suara (nada)</button><button class="co" id="a-w">tunggu 1 detik</button></div>
+<div class="pal">ulangi <input type="number" id="rn" value="4" min="1" max="20"> kali<button class="co" id="a-u">mulai ulangi ▸</button><button class="co" id="a-f">selamanya ▸</button><button class="co" id="a-e">◂ akhiri</button></div>
+<div class="prog" id="prog"></div>
+<div class="pal"><button class="pri" id="run">▶ Bendera hijau</button><button id="stop">■ Berhenti</button><button id="undo">Hapus terakhir</button><button id="clr">Kosongkan</button></div>
+<div class="pal"><button id="p1">Contoh: persegi</button><button id="p2">Contoh: pantul selamanya</button></div>
+<div class="msg" id="msg" aria-live="polite">Susun skrip, lalu tekan bendera hijau.</div>
+<b style="font-size:14px">Jejak penelusuran (trace)</b>
+<ol class="trace" id="trace"></ol>
+<small style="color:var(--mut)">Garis merah (jejak) hanya bantuan simulator; di Scratch asli perlu ekstensi Pen.</small>
+</div></div>
+<div class="note"><b>Tantangan:</b> (1) buat sprite berjalan membentuk persegi dan berkata “Selesai!” di akhir; (2) ubah menjadi segitiga sama sisi (petunjuk: putar 120°); (3) buat gerakan tanpa henti yang tidak keluar panggung.</div>
+</section>
+
+<section id="kuis">
+<h2>Kuis Cepat</h2>
+<div id="quiz"></div>
+<div class="card"><b>Skor: <span id="sc">0</span> / 5</b></div>
+</section>
+
+<section id="cek">
+<h2>Cek Penguasaan ITP</h2>
+<div class="card">
+<label class="ck"><input type="checkbox" class="ck">Saya dapat membuat akun Scratch dan menunjuk bagian area kerja, sprite, dan backdrop (ITP-1)</label>
+<label class="ck"><input type="checkbox" class="ck">Saya dapat menyusun blok suara, control, dan motion secara berurutan (ITP-2)</label>
+<label class="ck"><input type="checkbox" class="ck">Saya dapat membuat dan memodifikasi program cerita atau gerakan berulang tanpa henti (ITP-3)</label>
+<div class="bar"><i id="bar"></i></div><small id="pt">0 dari 3 tercapai</small>
+</div>
+<div class="card"><b>Renungkan:</b> Apa yang kamu rasakan saat mencoba Scratch pertama kali? Blok apa yang paling mudah dan paling sulit?</div>
+</section>
+
+<section id="sumber">
+<h2>Sumber Belajar</h2>
+<div class="card"><ul>
+<li><a href="https://static-sc.cloudapp.web.id/content/pdf/bukuteks/kurikulum21/BS_INFORMATIKA_VII.pdf" target="_blank" rel="noopener">[1] Buku Siswa Informatika Kelas VII</a>, Bab 1 subbab B (hlm. 17–30)</li>
+<li><a href="https://static-sc.cloudapp.web.id/content/pdf/bukuteks/kurikulum21/Informatika_BS_KLS_VIII_Rev.pdf" target="_blank" rel="noopener">[2] Buku Siswa Kelas VIII</a> (kelanjutan: BK5-TP3) · <a href="https://static.sc.cloudapp.web.id/content/pdf/bukuteks/kurikulum21/Informatika_BS_KLS_IX_Rev.pdf" target="_blank" rel="noopener">[3] Buku Siswa Kelas IX</a></li>
+<li><a href="https://scratch.mit.edu" target="_blank" rel="noopener">Scratch</a> (Join Scratch, Create)</li>
+<li>Aktivitas buku: <a href="https://buku.kemdikbud.go.id/s/ecswzk" target="_blank" rel="noopener">VII-BK-13-P Story Telling</a> · <a href="https://buku.kemdikbud.go.id/s/og8a9w" target="_blank" rel="noopener">VII-BK-16-P Jalan Tanpa Henti</a> · <a href="https://buku.kemdikbud.go.id/s/ln3ddi" target="_blank" rel="noopener">VII-BK-14-P Bermain dengan Suara</a></li>
+<li><a href="https://buku.kemdikbud.go.id/s/pymrvr" target="_blank" rel="noopener">Video pengantar Scratch</a> · <a href="https://buku.kemdikbud.go.id" target="_blank" rel="noopener">Portal Buku Kemendikbudristek</a> · <a href="https://buku.kemendikdasmen.go.id" target="_blank" rel="noopener">Portal Buku Kemendikdasmen</a></li>
+</ul><small>Tautan diambil dari buku siswa dan dokumen ATP; periksa ketersediaannya sebelum dibagikan.</small></div>
+</section>
+</main>
+<footer>Disusun oleh Herman Jaya, S.Pd. · SMP Negeri 4 Rantau Panjang</footer>
+<script>
+const $=s=>document.querySelector(s);
+let X=0,Y=0,D=90,tok=[],gen=null,timer=null,pts=[];
+const rd=x=>x*Math.PI/180, num=i=>+$("#"+i).value||0;
+const nd=d=>((d%360)+360)%360;
+function draw(){
+  const sp=$("#sp"); sp.style.left=(X+240)/480*100+"%"; sp.style.top=(180-Y)/360*100+"%";
+  $("#pos").textContent=`x: ${Math.round(X)}, y: ${Math.round(Y)}, arah: ${Math.round(D>180?D-360:D)}`;
+  $("#trail").setAttribute("points",pts.map(p=>p.join(",")).join(" "));
+}
+function lab(t){return t.k==="m"?`maju ${t.v} langkah`:t.k==="r"?`putar ↻ ${t.v}°`:t.k==="l"?`putar ↺ ${t.v}°`:t.k==="g"?`geser ke x:${t.x} y:${t.y}`:t.k==="b"?"jika menyentuh tepi, pantul":t.k==="s"?`katakan “${t.v}”`:t.k==="n"?"mulai suara":t.k==="w"?"tunggu 1 detik":t.k==="u"?`ulangi ${t.v} kali ▸`:t.k==="f"?"selamanya ▸":"◂ akhiri"}
+function list(){
+  let dep=0,h="<span class='k' style='border-color:#d9a300;background:#ffbf00;color:#4a3a00'>ketika bendera hijau diklik</span>";
+  tok.forEach(t=>{ if(t.k==="e")dep=Math.max(0,dep-1); const c=t.k==="m"||t.k==="r"||t.k==="l"||t.k==="g"||t.k==="b"?"background:#4c97ff;border-color:#3877d6;color:#fff":t.k==="s"?"background:#9966ff;border-color:#7a4fd0;color:#fff":t.k==="n"?"background:#cf63cf;border-color:#a94ba9;color:#fff":"background:#ffab19;border-color:#d98a00;color:#3d2700";
+    h+=`<div style="width:100%;padding-left:${dep*18}px"><span class="k" style="${c}">${lab(t)}</span></div>`; if(t.k==="u"||t.k==="f")dep++; });
+  $("#prog").innerHTML=h;
+}
+function tree(){ let i=0; function blk(){const out=[]; while(i<tok.length){const t=tok[i++]; if(t.k==="e")return out; if(t.k==="u"||t.k==="f"){out.push({...t,body:blk()})} else out.push(t);} return out} return blk() }
+function* ex(nodes){
+  for(const t of nodes){
+    if(t.k==="u"){ for(let i=0;i<t.v;i++) yield* ex(t.body) }
+    else if(t.k==="f"){ while(true){ yield* ex(t.body); yield {k:"w",idle:1} } }
+    else yield t;
+  }
+}
+function step(t){
+  let msg="";
+  if(t.k==="m"){ X+=t.v*Math.sin(rd(D)); Y+=t.v*Math.cos(rd(D)); X=Math.max(-240,Math.min(240,X)); Y=Math.max(-180,Math.min(180,Y)); pts.push([X,Y]); msg=`maju ${t.v}`}
+  else if(t.k==="r"){D=nd(D+t.v); msg=`putar ↻ ${t.v}°`} else if(t.k==="l"){D=nd(D-t.v); msg=`putar ↺ ${t.v}°`}
+  else if(t.k==="g"){X=Math.max(-240,Math.min(240,t.x)); Y=Math.max(-180,Math.min(180,t.y)); pts.push([X,Y]); msg=`geser ke (${t.x}, ${t.y})`}
+  else if(t.k==="b"){ let hit=false; if(Math.abs(X)>=240){D=nd(-D);hit=true} if(Math.abs(Y)>=180){D=nd(180-D);hit=true} if(hit){ X=Math.max(-239,Math.min(239,X)); Y=Math.max(-179,Math.min(179,Y)); msg="memantul di tepi"} else return ""}
+  else if(t.k==="s"){const b=$("#bub"); b.textContent=t.v; b.style.display="block"; setTimeout(()=>b.style.display="none",1200); msg=`katakan “${t.v}”`}
+  else if(t.k==="n"){ try{const a=new (window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator(),g=a.createGain(); o.connect(g);g.connect(a.destination);g.gain.value=.08;o.frequency.value=523;o.start();o.stop(a.currentTime+.18)}catch(e){} msg="mulai suara"}
+  else if(t.k==="w"&&!t.idle) msg="tunggu 1 detik";
+  return msg;
+}
+function stop(done){ clearInterval(timer); timer=null; gen=null; ["run"].forEach(i=>$("#"+i).disabled=false); if(done)$("#msg").textContent=done }
+function run(){
+  stop(); X=0;Y=0;D=90;pts=[[0,0]]; $("#trace").innerHTML=""; $("#bub").style.display="none"; draw();
+  if(!tok.length){$("#msg").textContent="Tambahkan blok dulu.";return}
+  gen=ex(tree()); $("#run").disabled=true; $("#msg").textContent="Berjalan… (tekan Berhenti untuk menghentikan)"; let n=0;
+  timer=setInterval(()=>{
+    const r=gen.next(); if(r.done||n++>2500){ stop(`Selesai. Posisi akhir (${Math.round(X)}, ${Math.round(Y)}).`); return }
+    const m=step(r.value); if(m){ $("#trace").insertAdjacentHTML("beforeend",`<li>${m} → (${Math.round(X)}, ${Math.round(Y)}), arah ${Math.round(D>180?D-360:D)}</li>`); $("#trace").scrollTop=1e9 }
+    draw();
+  },130);
+}
+const add=o=>{tok.push(o);list()};
+$("#a-m").onclick=()=>add({k:"m",v:num("st")}); $("#a-r").onclick=()=>add({k:"r",v:num("dg")}); $("#a-l").onclick=()=>add({k:"l",v:num("dg")});
+$("#a-g").onclick=()=>add({k:"g",x:num("gx"),y:num("gy")}); $("#a-b").onclick=()=>add({k:"b"});
+$("#a-s").onclick=()=>add({k:"s",v:$("#tx").value||"Halo!"}); $("#a-n").onclick=()=>add({k:"n"}); $("#a-w").onclick=()=>add({k:"w"});
+$("#a-u").onclick=()=>add({k:"u",v:Math.max(1,Math.min(20,num("rn")))}); $("#a-f").onclick=()=>add({k:"f"}); $("#a-e").onclick=()=>add({k:"e"});
+$("#undo").onclick=()=>{tok.pop();list()}; $("#clr").onclick=()=>{tok=[];list()}; $("#stop").onclick=()=>stop("Dihentikan."); $("#run").onclick=run;
+$("#p1").onclick=()=>{stop();tok=[{k:"g",x:-50,y:-50},{k:"u",v:4},{k:"m",v:100},{k:"r",v:90},{k:"e"},{k:"s",v:"Selesai!"}];list();$("#msg").textContent="Contoh persegi dimuat. Tekan bendera hijau."};
+$("#p2").onclick=()=>{stop();tok=[{k:"f"},{k:"m",v:20},{k:"b"},{k:"e"}];list();$("#msg").textContent="Contoh selamanya dimuat. Sprite akan memantul; tekan Berhenti."};
+$("#bd").onchange=e=>{$("#stage").className="stage "+e.target.value};
+list();draw();
+const Q=[
+ ["Bagian Scratch untuk melihat hasil program adalah …",["Palet blok","Area skrip","Stage (panggung)"],2,"Stage menampilkan hasil blok yang dijalankan."],
+ ["Blok pemicu agar skrip jalan saat tombol bendera ditekan:",["maju 10 langkah","ketika bendera hijau diklik","selamanya"],1,"Blok peristiwa (event) menjadi pemicu skrip."],
+ ["Titik pusat panggung Scratch adalah …",["(0, 0)","(240, 180)","(-240, -180)"],0,"x dan y berpusat di tengah panggung."],
+ ["Agar suara dan gerakan berjalan bersamaan, gunakan …",["mainkan suara sampai selesai","mulai suara","tunggu 1 detik"],1,"“Mulai suara” tidak menunggu suara selesai."],
+ ["Sprite di (0, 0) arah 90: maju 50, putar ↻ 90°, maju 50. Posisi akhir?",["(50, 50)","(50, -50)","(100, 0)"],1,"Maju 50 ke kanan lalu menghadap bawah dan maju 50 ke bawah."]
+]; let score=0;
+$("#quiz").innerHTML=Q.map((q,i)=>`<div class="card q" data-i="${i}"><b>${i+1}. ${q[0]}</b><div class="opts">${q[1].map((o,j)=>`<button data-j="${j}">${o}</button>`).join("")}</div><div class="why"></div></div>`).join("");
+document.querySelectorAll(".q").forEach(el=>el.querySelectorAll("button").forEach(b=>b.onclick=()=>{
+  const q=Q[+el.dataset.i],j=+b.dataset.j; if(el.dataset.done)return; el.dataset.done=1;
+  el.querySelectorAll("button")[q[2]].classList.add("right"); if(j!==q[2])b.classList.add("wrong"); else score++;
+  el.querySelector(".why").textContent=(j===q[2]?"Benar. ":"Belum tepat. ")+q[3]; $("#sc").textContent=score;
+}));
+const cks=[...document.querySelectorAll("input.ck")];
+cks.forEach(k=>k.onchange=()=>{const n=cks.filter(x=>x.checked).length; $("#bar").style.width=n/3*100+"%"; $("#pt").textContent=n+" dari 3 tercapai"});
+$("#th").onclick=()=>{const rt=document.documentElement; const dk=getComputedStyle(rt).colorScheme==="dark"; rt.dataset.theme=dk?"light":"dark"};
+</script>
+<audio id="au-m" preload="metadata" src="audio/bk5-tp2-5b5bea78.mp3"></audio>
+<audio id="au-s" preload="metadata" src="audio/bk5-tp2-46fd5315.mp3"></audio>
+<script>
+(function(){
+function f(s){s=Math.floor(s||0);return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
+["m","s"].forEach(function(k){
+var box=document.getElementById("ap-"+k),au=document.getElementById("au-"+k),btn=box.querySelector("button"),bar=box.querySelector("input"),drag=false;
+function paint(t){box.querySelector(".now").textContent=f(t);bar.style.setProperty("--p",(t/bar.max*100)+"%");bar.setAttribute("aria-valuetext",f(t)+" dari "+f(bar.max))}
+function icon(){var on=!au.paused;box.querySelector("path").setAttribute("d",on?"M6 4h4v16H6zM14 4h4v16h-4z":"M7 4l13 8-13 8z");btn.setAttribute("aria-label",on?"Jeda audio":"Putar audio")}
+function meta(){if(isFinite(au.duration)){bar.max=au.duration;box.querySelector(".dur").textContent=f(au.duration)}}
+au.addEventListener("loadedmetadata",meta);au.addEventListener("durationchange",meta);if(au.readyState)meta();
+au.addEventListener("timeupdate",function(){if(!drag){bar.value=au.currentTime;paint(au.currentTime)}});
+["play","pause","ended"].forEach(function(n){au.addEventListener(n,icon)});
+au.addEventListener("error",function(){box.querySelector(".j").textContent="Audio tidak bisa diputar di browser ini. Coba Chrome atau Edge."});
+btn.addEventListener("click",function(){if(au.paused){var p=au.play();if(p)p.catch(icon)}else au.pause()});
+bar.addEventListener("input",function(){drag=true;paint(+bar.value);au.currentTime=+bar.value});
+bar.addEventListener("change",function(){au.currentTime=+bar.value;drag=false});
+au.addEventListener("play",function(){document.querySelectorAll("audio").forEach(function(o){if(o!==au)o.pause()})});
+paint(0);
+});
+})();
+</script>
+</body>
+</html>

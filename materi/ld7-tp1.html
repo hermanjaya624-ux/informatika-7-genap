@@ -1,0 +1,745 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>LD7-TP1 Dasar Jaringan Komputer, Internet, dan Jenis Koneksi</title><meta name="claude:search" content="Halaman belajar interaktif Informatika Kelas VIII (LD7-TP1) tentang dasar jaringan komputer, internet, LAN, serta koneksi kabel dan nirkabel. Murid membaca materi, mencoba lima praktik simulasi, mengerjakan 17 soal, dan mengisi refleksi. Mirip modul belajar daring atau lembar kerja interaktif."><meta name="description" content="Materi interaktif LD7-TP1 Informatika: konsep jaringan komputer, LAN dan internet, serta koneksi kabel dan nirkabel."><meta name="theme-color" content="#1F4E79"><meta name="author" content="Herman Jaya, S.Pd., SMP Negeri 4 Rantau Panjang"><script>document.documentElement.classList.add("js")</script><style>:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{
+  --fs:11pt;
+  --bg:#F1F5FA;--surface:#FFFFFF;--fg:#17222E;--muted:#4F5E6E;--line:#D1DBE6;--line2:#B0BFCF;
+  --navy:#1F4E79;--accent:#C9561A;--blue:#1F6FD0;--good:#1D7A3C;--bad:#B8321F;--gold:#9A5F08;--purple:#6B3FA0;
+  --doc:#1F5FA8;--sheet:#1D7A3C;--slide:#C9561A;
+  --t-navy:#E6EFF8;--t-orange:#FDEBDD;--t-blue:#DCEBFA;--t-green:#DDF2E3;--t-purple:#EDE3F7;--t-bad:#FBE3DF;--t-gold:#FFF3D6;
+  --t-doc:#DCE9F8;--t-sheet:#DDF2E3;--t-slide:#FDEBDD;
+  --head:#E5EBF1;--btn:#1F4E79;--btn-fg:#FFFFFF;--hero:#1F4E79;--hero2:#16395B;--hero-fg:#FFFFFF;--hero-sub:#CFE0F1;
+  --code-bg:#E9EEF4;--focus:#E8702A;--shadow:0 2px 12px rgba(20,40,70,.09);
+  --font:Calibri,Carlito,"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,"Liberation Sans",sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0F141B;--surface:#171F29;--fg:#E7ECF3;--muted:#9BA8BA;--line:#2D3846;--line2:#44536A;
+    --navy:#8EBBE8;--accent:#F28F52;--blue:#74AEF2;--good:#62C885;--bad:#F27D6C;--gold:#E8B54C;--purple:#B79BE6;
+    --doc:#78B0F0;--sheet:#62C885;--slide:#F28F52;
+    --t-navy:#1C2938;--t-orange:#3A2A1F;--t-blue:#1B3250;--t-green:#1B3426;--t-purple:#2E2641;--t-bad:#3D2321;--t-gold:#3A3017;
+    --t-doc:#1B3250;--t-sheet:#1B3426;--t-slide:#3A2A1F;
+    --head:#212B37;--btn:#2F6AA3;--hero:#173352;--hero2:#0F2338;--hero-sub:#B7CCE3;--code-bg:#212B37;--focus:#F28F52;--shadow:none;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0F141B;--surface:#171F29;--fg:#E7ECF3;--muted:#9BA8BA;--line:#2D3846;--line2:#44536A;
+  --navy:#8EBBE8;--accent:#F28F52;--blue:#74AEF2;--good:#62C885;--bad:#F27D6C;--gold:#E8B54C;--purple:#B79BE6;
+  --doc:#78B0F0;--sheet:#62C885;--slide:#F28F52;
+  --t-navy:#1C2938;--t-orange:#3A2A1F;--t-blue:#1B3250;--t-green:#1B3426;--t-purple:#2E2641;--t-bad:#3D2321;--t-gold:#3A3017;
+  --t-doc:#1B3250;--t-sheet:#1B3426;--t-slide:#3A2A1F;
+  --head:#212B37;--btn:#2F6AA3;--hero:#173352;--hero2:#0F2338;--hero-sub:#B7CCE3;--code-bg:#212B37;--focus:#F28F52;--shadow:none;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{font-size:var(--fs);-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:62px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 1rem/1.62 var(--font);
+  padding:0 max(14px,env(safe-area-inset-right,0px)) 60px max(14px,env(safe-area-inset-left,0px));overflow-wrap:break-word}
+.wrap{max-width:940px;margin:0 auto}
+h1,h2,h3,h4{margin:0;font-family:var(--font);text-wrap:balance;line-height:1.25}
+h1{font-size:1.85rem;color:var(--hero-fg)}
+h2{font-size:1.3rem;color:var(--navy);margin-bottom:.5rem}
+h3{font-size:1.1rem;color:var(--navy);margin:1rem 0 .4rem}
+h4{font-size:1.02rem;color:var(--navy)}
+p{margin:0 0 .6rem}
+b,strong{font-weight:700}
+small,.small{font-size:.88rem;color:var(--muted)}
+a{color:var(--blue)}
+code,.k{font-family:Consolas,"Liberation Mono",monospace;font-size:.92em;background:var(--code-bg);color:var(--navy);padding:0 .3rem;border-radius:4px;white-space:nowrap}
+kbd{font-family:inherit;font-size:.86rem;font-weight:700;background:var(--surface);border:1.5px solid var(--line2);border-bottom-width:3px;border-radius:6px;padding:0 6px;color:var(--navy);white-space:nowrap}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.ic{width:1.25em;height:1.25em;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.25em;flex:none}
+ul,ol{margin:.3rem 0 .6rem;padding-left:1.3rem}
+li{margin:.2rem 0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ===== hero ===== */
+.hero{background:linear-gradient(135deg,var(--hero) 0%,var(--hero2) 100%);color:var(--hero-fg);margin:0 calc(-1 * max(14px,env(safe-area-inset-left,0px)));padding:24px max(14px,env(safe-area-inset-left,0px)) 20px;border-bottom:4px solid var(--accent);position:relative;overflow:hidden}
+.hero .in{max-width:940px;margin:0 auto;position:relative;z-index:1}
+.hero .txt{max-width:560px;position:relative;z-index:2}
+.hart{position:absolute;right:-10px;top:6px;width:min(340px,38%);pointer-events:none;z-index:0}
+@media (max-width:700px){.hart{opacity:.28;width:70%;right:-30px;top:60px}}
+.eyebrow{font-size:.84rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--hero-sub);margin:0 0 .4rem;padding-right:50px}
+.hero .tp{margin:.7rem 0 0;color:var(--hero-fg);font-size:1.04rem}
+.hero .sub{color:var(--hero-sub);margin-top:.5rem;font-size:.94rem}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.chips span{font-size:.82rem;font-weight:700;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.12);border-radius:999px;padding:1px 11px}
+.tools{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.tools button{min-height:42px;padding:0 14px;border:1.5px solid rgba(255,255,255,.55);background:rgba(255,255,255,.12);color:#fff;border-radius:8px;font-weight:700;display:inline-flex;align-items:center;gap:6px}
+.tools button:hover{background:rgba(255,255,255,.24)}
+.heroprog{margin-top:14px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);border-radius:10px;padding:10px 12px;max-width:520px}
+.heroprog .row{display:flex;justify-content:space-between;gap:8px;font-weight:700;font-size:.94rem}
+.heroprog .bar{background:rgba(255,255,255,.25);margin-top:6px}
+.heroprog .bar i{background:#FFC857}
+.thm{position:absolute;right:0;top:0;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.14);color:var(--hero-fg);cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:3}
+.thm .ic{width:20px;height:20px}
+.fl1{animation:fl 6s ease-in-out infinite}.fl2{animation:fl 7s ease-in-out -2s infinite}.fl3{animation:fl 8s ease-in-out -4s infinite}
+@keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.blink{animation:bl 1.1s steps(2) infinite}
+@keyframes bl{50%{opacity:0}}
+
+/* ===== tabs ===== */
+nav.tabs{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);margin:0 calc(-1 * max(14px,env(safe-area-inset-left,0px)));padding:0 max(14px,env(safe-area-inset-left,0px))}
+nav.tabs .in{max-width:940px;margin:0 auto;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+nav.tabs .in::-webkit-scrollbar{display:none}
+nav.tabs button{display:inline-flex;align-items:center;gap:6px;padding:0 13px;min-height:50px;background:none;border:0;border-bottom:3px solid transparent;color:var(--muted);font-weight:700;white-space:nowrap}
+nav.tabs button[aria-selected="true"]{color:var(--navy);border-bottom-color:var(--accent)}
+nav.tabs button:hover{color:var(--navy)}
+#rbar{position:fixed;left:0;top:0;height:3px;width:0;background:var(--accent);z-index:50}
+main{padding-top:16px}
+section.pane[hidden]{display:none}
+section.pane{animation:pin .35s ease}
+@keyframes pin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* ===== kartu & komponen dasar ===== */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:15px 17px;margin-bottom:15px;box-shadow:var(--shadow)}
+.card.itp{border-left:6px solid var(--navy)}
+.card.lab{border-left:6px solid var(--accent)}
+.card.doc{border-left:6px solid var(--doc)}.card.sheet{border-left:6px solid var(--sheet)}.card.slide{border-left:6px solid var(--slide)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.ttl{display:flex;gap:10px;align-items:center}
+.ibub{width:40px;height:40px;border-radius:12px;background:var(--t-navy);color:var(--navy);display:grid;place-items:center;flex:none}
+.ibub .ic{width:23px;height:23px}
+.ibub.o{background:var(--t-orange);color:var(--accent)}.ibub.g{background:var(--t-green);color:var(--good)}.ibub.p{background:var(--t-purple);color:var(--purple)}.ibub.d{background:var(--t-doc);color:var(--doc)}
+.pill{display:inline-block;font-size:.8rem;font-weight:700;padding:1px 9px;border-radius:12px;background:var(--t-navy);color:var(--navy)}
+.pill.ok{background:var(--t-green);color:var(--good)}.pill.o{background:var(--t-orange);color:var(--accent)}.pill.d{background:var(--t-doc);color:var(--doc)}
+.btn{min-height:42px;background:var(--btn);color:var(--btn-fg);border:0;border-radius:9px;padding:0 15px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:transform .12s,filter .12s}
+.btn:hover{filter:brightness(1.1)}.btn:active{transform:scale(.97)}
+.btn.ghost{background:transparent;color:var(--navy);border:1.5px solid var(--line2)}
+.btn.small{min-height:38px;padding:0 11px;font-size:.9rem}
+.btn.warn{background:var(--accent);color:#fff}
+.btn[aria-pressed="true"]{background:var(--good);color:#fff}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.tablebox{overflow-x:auto;margin:6px 0 10px;-webkit-overflow-scrolling:touch}
+table.t{border-collapse:collapse;width:100%;min-width:300px}
+table.t th,table.t td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+table.t th{background:var(--head)}
+table.t td.n{text-align:right}table.t td.c{text-align:center}
+.callout{border-left:5px solid var(--accent);background:var(--t-orange);padding:9px 13px;border-radius:0 9px 9px 0;margin:10px 0}
+.callout.blue{border-left-color:var(--blue);background:var(--t-blue)}
+.callout.green{border-left-color:var(--good);background:var(--t-green)}
+.callout.gold{border-left-color:var(--gold);background:var(--t-gold)}
+.callout.purple{border-left-color:var(--purple);background:var(--t-purple)}
+.callout b.h{display:block;margin-bottom:2px}
+.callout>*:last-child{margin-bottom:0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:8px 0}
+.kc{border:1px solid var(--line);border-top:4px solid var(--c,var(--navy));border-radius:11px;padding:10px 12px;background:var(--surface)}
+.kc>b{display:block;color:var(--c,var(--navy));margin-bottom:2px}
+.kc p{margin:0;font-size:.96rem}
+.kc .ex{display:block;font-size:.88rem;color:var(--muted);margin-top:4px}
+.c-blue{--c:var(--doc)}.c-green{--c:var(--sheet)}.c-gold{--c:var(--gold)}.c-red{--c:var(--bad)}.c-orange{--c:var(--slide)}.c-navy{--c:var(--navy)}.c-purple{--c:var(--purple)}
+
+/* accordion */
+details.acc{background:var(--surface);border:1px solid var(--line);border-radius:11px;margin:10px 0;overflow:hidden}
+details.acc>summary{list-style:none;display:flex;align-items:center;gap:8px;padding:0 14px;min-height:48px;font-weight:700;cursor:pointer}
+details.acc>summary::-webkit-details-marker{display:none}
+details.acc>summary::after{content:"";margin-left:auto;width:9px;height:9px;border-right:3px solid var(--muted);border-bottom:3px solid var(--muted);transform:rotate(45deg);transition:transform .2s;flex:none;margin-right:3px}
+details.acc[open]>summary::after{transform:rotate(-135deg)}
+details.acc[open]>summary{border-bottom:1px solid var(--line)}
+details.acc>.body{padding:10px 14px 12px}
+details.acc>.body>*:first-child{margin-top:0}details.acc>.body>*:last-child{margin-bottom:0}
+details.ans{border-left:5px solid var(--good);background:var(--t-green)}
+details.ans .ic{color:var(--good)}
+details.ref{border-left:5px solid var(--blue);background:var(--t-blue)}
+details.ref .ic{color:var(--blue)}
+.accbar{display:flex;gap:8px;justify-content:flex-end;margin:4px 0}
+
+/* peta konsep (HTML) */
+.cmap{display:flex;flex-direction:column;gap:10px;margin:8px 0}
+.cm-root{text-align:center;background:var(--navy);color:var(--surface);border-radius:12px;padding:10px;font-weight:700}
+.cm-br{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.cm-b{border:2px solid var(--c);border-radius:12px;padding:10px 12px;background:var(--surface)}
+.cm-b h4{color:var(--c)}
+.cm-b ul{margin:.3rem 0 .4rem;padding-left:1.1rem}
+.cm-b a{font-size:.88rem;font-weight:700;cursor:pointer}
+
+/* peta pikiran SVG */
+.svgbox{margin:8px 0;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.svgbox svg{display:block;margin:0 auto;max-width:100%;height:auto}
+.svgbox.min svg{min-width:600px}
+.svgbox text{font:600 13px var(--font);fill:var(--fg);text-anchor:middle}
+.svgbox text.s{font-size:11.5px;font-weight:500;fill:var(--muted)}
+.svgbox text.h{font-weight:800}
+.mm .ln{fill:none;stroke-width:2.5;opacity:.55;transition:opacity .2s,stroke-width .2s}
+.mm .nd{cursor:pointer;outline:none}
+.mm .nd rect{stroke-width:2;fill:var(--surface);transition:fill .2s,transform .2s}
+.mm .nd text{font-size:12.5px;pointer-events:none}
+.mm .nd:hover rect,.mm .nd:focus-visible rect{fill:var(--t-gold)}
+.mm .nd.on rect{fill:var(--t-orange);stroke-width:3}
+.mm .dim{opacity:.28}
+.mm .nd.main rect{fill:var(--c);stroke:var(--c)}
+.mm .nd.main text{fill:#fff;font-weight:800;font-size:13.5px}
+.mm .root circle{fill:var(--navy);stroke:var(--accent);stroke-width:4}
+.mm .root text{fill:#fff;font-weight:800;font-size:13.5px}
+.mminfo{border:1.5px solid var(--navy);background:var(--t-navy);border-radius:11px;padding:9px 13px;min-height:4.6em}
+.mminfo b.t{color:var(--navy)}
+
+/* anatomi jendela */
+.win .wbg{fill:var(--surface);stroke:var(--line2);stroke-width:2}
+.win .wbar{fill:var(--c0,var(--doc))}
+.win .wtab{fill:var(--head)}
+.win .wrib{fill:var(--t-navy);stroke:var(--line)}
+.win .wpg{fill:#fff;stroke:var(--line2)}
+.win .wgray{fill:var(--head)}
+.win .wln{stroke:var(--line2);stroke-width:3;stroke-linecap:round}
+.win .wtx{font:600 10.5px var(--font);fill:var(--fg);text-anchor:start}
+.win .wtx.c{text-anchor:middle}
+.win .wtx.r{text-anchor:end}
+.win .wtx.w{fill:#fff}
+.win .wtx.g{fill:var(--muted);font-weight:500}
+.win .cell{fill:var(--surface);stroke:var(--line2)}
+.win .hdr{fill:var(--head);stroke:var(--line2)}
+.win .hs{cursor:pointer;outline:none}
+.win .hs rect.hit{fill:transparent;stroke:transparent;stroke-width:3;rx:5;transition:.2s}
+.win .hs:hover rect.hit,.win .hs:focus-visible rect.hit{fill:rgba(232,112,42,.15);stroke:var(--accent)}
+.win .hs.on rect.hit{fill:rgba(232,112,42,.22);stroke:var(--accent);stroke-dasharray:6 3;animation:dash 1s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-18}}
+.win .bdg{fill:var(--accent)}
+.win .bdgt{font:800 11px var(--font);fill:#fff;text-anchor:middle}
+
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.seg button{min-height:40px;padding:0 13px;border:1.5px solid var(--line2);border-radius:20px;background:var(--surface);font-weight:700;color:var(--navy);display:inline-flex;align-items:center;gap:6px}
+.seg button[aria-pressed="true"]{background:var(--navy);color:var(--surface);border-color:var(--navy)}
+.seg button.d[aria-pressed="true"]{background:var(--doc);border-color:var(--doc);color:#fff}
+.seg button.s[aria-pressed="true"]{background:var(--sheet);border-color:var(--sheet);color:#fff}
+.seg button.p[aria-pressed="true"]{background:var(--slide);border-color:var(--slide);color:#fff}
+[data-theme="dark"] .seg button[aria-pressed="true"].d,[data-theme="dark"] .seg button[aria-pressed="true"].s,[data-theme="dark"] .seg button[aria-pressed="true"].p{color:#0F141B}
+.dayinfo{border:1.5px solid var(--navy);background:var(--t-navy);border-radius:11px;padding:8px 13px;min-height:5em}
+.dayinfo b.t{color:var(--navy)}
+.tag{display:inline-block;font-size:.76rem;font-weight:800;border-radius:999px;padding:1px 9px;margin-right:4px}
+.tag.d{background:var(--t-doc);color:var(--doc)}.tag.s{background:var(--t-sheet);color:var(--sheet)}.tag.p{background:var(--t-slide);color:var(--slide)}
+
+/* tiga pilar */
+.pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:10px 0}
+.pil{border:1px solid var(--line);border-top:6px solid var(--c);border-radius:13px;padding:12px 14px;background:var(--surface);transition:transform .2s,box-shadow .2s}
+.pil:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.pil .big{display:flex;gap:10px;align-items:center;margin-bottom:6px}
+.pil .big svg{width:46px;height:46px;flex:none}
+.pil h4{color:var(--c)}
+.pil ul{padding-left:1.1rem;margin:.3rem 0}
+
+/* alur kerja */
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:8px;margin:8px 0}
+.step{border:1.5px solid var(--navy);border-radius:11px;padding:8px;background:var(--t-navy);text-align:center;font-size:.94rem}
+.step .n{width:27px;height:27px;border-radius:50%;background:var(--navy);color:var(--surface);font-weight:700;display:flex;align-items:center;justify-content:center;margin:0 auto 4px}
+.step b{display:block;color:var(--navy)}
+.step.o{border-color:var(--accent);background:var(--t-orange)}.step.o .n{background:var(--accent)}.step.o b{color:var(--accent)}
+.step.g{border-color:var(--good);background:var(--t-green)}.step.g .n{background:var(--good)}.step.g b{color:var(--good)}
+.flowsvg .arr{fill:none;stroke:var(--accent);stroke-width:4;stroke-dasharray:10 8;animation:dash 1.2s linear infinite;stroke-linecap:round}
+.flowsvg .box{stroke-width:3;fill:var(--surface)}
+.flowsvg text{font:700 13px var(--font);fill:var(--fg);text-anchor:middle}
+.flowsvg text.s{font:500 11.5px var(--font);fill:var(--muted)}
+
+/* timeline TM */
+.tl{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:8px 0}
+.tl .tm{border:1.5px solid var(--line2);border-radius:12px;padding:10px 12px;background:var(--surface);position:relative}
+.tl .tm.now{border-color:var(--accent);background:var(--t-orange)}
+.tl .tm b.n{display:inline-block;background:var(--navy);color:var(--surface);border-radius:8px;padding:0 9px;margin-bottom:4px}
+.tl .tm.now b.n{background:var(--accent);color:#fff}
+
+/* perbandingan */
+.cmpgrid th.hd{white-space:nowrap}
+table.t td.yes{color:var(--good);font-weight:700}
+table.t td.no{color:var(--bad);font-weight:700}
+
+/* tipe data / chips */
+.dataraw{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.dataraw span{background:var(--t-navy);border:1.5px solid var(--navy);border-radius:8px;padding:2px 12px;font-weight:700}
+.info{display:none;background:var(--t-green);border:2px solid var(--good);border-radius:10px;padding:8px 12px;margin-top:6px}
+.info.show{display:block}
+.status{margin:8px 0;padding:8px 12px;border-radius:9px;background:var(--t-navy);display:grid;gap:2px;min-height:3.2em}
+.msg{margin-top:6px;padding:7px 11px;border-radius:9px;background:var(--t-bad);display:none}
+.msg.show{display:block}.msg.okk{background:var(--t-green)}
+.note{background:var(--t-orange);border:2px dashed var(--accent);border-radius:10px;padding:10px 12px;font-style:italic}
+
+/* kartu hafalan */
+.fc{perspective:1000px;margin:10px 0}
+.fcard{position:relative;display:block;width:100%;min-height:210px;transform-style:preserve-3d;transition:transform .55s;cursor:pointer;text-align:center;background:none;border:0;padding:0}
+.fcard.flip{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:15px;padding:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border:2px solid var(--navy);overflow:auto}
+.face.front{background:var(--surface)}
+.face.front .term{font-size:1.6rem;font-weight:800;color:var(--navy)}
+.face.back{background:var(--navy);color:var(--surface);transform:rotateY(180deg)}
+.face .hint{font-size:.86rem;color:var(--muted)}
+.face.back .ex{font-size:.92rem;opacity:.92}
+.fcnav{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.fcnav .btn{flex:1 1 90px}
+
+/* ===== praktik umum ===== */
+.fld{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin:8px 0}
+.fld label{display:flex;flex-direction:column;gap:3px;font-weight:700;font-size:.9rem;color:var(--muted)}
+.fld input,.fld select,.in-t{min-height:42px;border:1.5px solid var(--line2);border-radius:8px;padding:0 10px;background:var(--surface);color:var(--fg)}
+textarea.in-t{min-height:80px;width:100%;padding:8px 10px;line-height:1.5;resize:vertical}
+.tin{width:100%;min-width:0;min-height:40px;border:1.5px solid var(--line2);border-radius:6px;padding:0 8px;background:var(--surface);text-align:left}
+.tin.ok{border-color:var(--good);background:var(--t-green)}.tin.no{border-color:var(--bad);background:var(--t-bad)}
+.bar{height:10px;background:var(--head);border-radius:5px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--good);width:0;transition:width .35s}
+.chal{list-style:none;padding:0;margin:8px 0}
+.chal li{display:flex;gap:8px;align-items:flex-start;padding:6px 10px;border:1px solid var(--line);border-radius:9px;margin:4px 0;background:var(--surface);transition:background .25s,border-color .25s}
+.chal .ck{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid var(--line2);display:flex;align-items:center;justify-content:center;color:transparent;margin-top:1px;transition:.25s}
+.chal .ck .ic{width:14px;height:14px;stroke-width:3.5}
+.chal li.done{background:var(--t-green);border-color:var(--good)}
+.chal li.done .ck{background:var(--good);border-color:var(--good);color:#fff;transform:scale(1.1)}
+.chal li.bonus .tx::before{content:"\2605  ";color:var(--gold)}
+.labgrid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(220px,1fr);gap:14px;align-items:start}
+@media (max-width:760px){.labgrid{grid-template-columns:1fr}}
+.donebadge{display:none}.card.isdone .donebadge{display:inline-block}
+
+/* editor dokumen */
+.dtool{display:flex;gap:4px;flex-wrap:wrap;background:var(--t-doc);border:1px solid var(--line2);border-radius:10px 10px 0 0;padding:6px;border-bottom:0}
+.dtool button{min-width:40px;min-height:38px;border:1.5px solid var(--line2);border-radius:7px;background:var(--surface);color:var(--fg);font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:0 8px}
+.dtool button:hover{border-color:var(--doc)}
+.dtool button.act{background:var(--doc);color:#fff;border-color:var(--doc)}
+.dtool .sp{width:1px;background:var(--line2);margin:2px 3px}
+.dpage{background:var(--head);border:1px solid var(--line2);border-radius:0 0 10px 10px;padding:12px;max-height:520px;overflow:auto}
+.dpaper{background:#fff;color:#111;min-height:340px;max-width:620px;margin:0 auto;padding:22px 26px;border-radius:3px;box-shadow:0 2px 10px rgba(0,0,0,.2);font-family:Calibri,Carlito,"Segoe UI",sans-serif;font-size:11pt;line-height:1.5;outline:none}
+.dpaper:focus{box-shadow:0 0 0 3px var(--focus),0 2px 10px rgba(0,0,0,.2)}
+.dpaper h1{font-size:1.6rem;color:#1F3864;margin:0 0 .5rem}
+.dpaper h2{font-size:1.25rem;color:#2F5496;margin:.8rem 0 .3rem}
+.dpaper table{border-collapse:collapse;width:100%;margin:.5rem 0}
+.dpaper td,.dpaper th{border:1px solid #888;padding:4px 8px}
+.dpaper p{color:#111}
+.dstat{display:flex;gap:12px;flex-wrap:wrap;font-size:.86rem;color:var(--muted);padding:5px 4px}
+
+/* spreadsheet */
+.fbar{display:flex;gap:6px;align-items:center;margin:6px 0}
+.fbar .nb{width:76px;text-align:center;font-weight:700;color:var(--sheet);min-height:38px;border:1.5px solid var(--line2);border-radius:6px;background:var(--surface);padding:0 4px}
+.fbar .fx{font-weight:800;font-style:italic;color:var(--sheet);padding:0 4px}
+.fbar input.fi{flex:1;min-width:0;min-height:38px;border:1.5px solid var(--line2);border-radius:6px;padding:0 9px;background:var(--surface);font-family:Consolas,"Liberation Mono",monospace;font-size:.95rem}
+.sheetbox{overflow:auto;border:1px solid var(--line2);border-radius:8px;background:var(--surface);max-height:420px;-webkit-overflow-scrolling:touch}
+table.sh{border-collapse:collapse;font-size:.94rem;width:100%}
+table.sh th{background:var(--head);border:1px solid var(--line2);font-weight:700;color:var(--muted);padding:2px 6px;position:sticky;top:0;z-index:1;min-width:76px}
+table.sh th.rh{position:sticky;left:0;z-index:2;min-width:34px;width:34px;text-align:center}
+table.sh th.on{background:var(--t-sheet);color:var(--sheet)}
+table.sh td{border:1px solid var(--line);padding:0;height:34px}
+table.sh td input{width:100%;height:100%;min-height:32px;border:0;background:transparent;padding:0 7px;color:var(--fg);outline:none}
+table.sh td.sel{outline:3px solid var(--sheet);outline-offset:-2px;background:var(--t-sheet)}
+table.sh td.num input{text-align:right}
+table.sh td.err input{color:var(--bad);font-weight:700}
+table.sh td.hdrc input{font-weight:700}
+table.sh td.fm input{color:var(--navy)}
+.chartbox{border:1px solid var(--line);border-radius:10px;padding:8px;background:var(--surface);margin-top:8px}
+.chartbox svg{display:block;width:100%;max-width:620px;margin:0 auto;height:auto}
+.chartbox .b{transition:height .4s,y .4s}
+.chartbox text{font:600 11px var(--font);fill:var(--fg)}
+
+/* slide editor */
+.sgrid>*,.labgrid>*{min-width:0}
+.sgrid{display:grid;grid-template-columns:130px minmax(0,1fr);gap:10px}
+@media (max-width:640px){.sgrid{grid-template-columns:1fr}}
+.film{display:flex;flex-direction:column;gap:8px;max-height:360px;overflow:auto;padding:2px}
+@media (max-width:640px){.film{flex-direction:row;max-height:none;overflow-x:auto}}
+.thumb{flex:none;width:120px;aspect-ratio:16/9;border:2px solid var(--line2);border-radius:6px;overflow:hidden;position:relative;cursor:pointer;background:#fff;padding:0}
+.thumb.on{border-color:var(--slide);box-shadow:0 0 0 2px var(--t-slide)}
+.thumb .no{position:absolute;left:3px;top:2px;font-size:.7rem;font-weight:800;background:var(--slide);color:#fff;border-radius:4px;padding:0 4px;z-index:2}
+.thumb{container-type:inline-size}.thumb .sl{position:absolute;inset:0}
+.stage{aspect-ratio:16/9;width:100%;border:1px solid var(--line2);border-radius:8px;overflow:hidden;position:relative;container-type:inline-size}
+.sl{--bg1:#fff;--fg1:#1b2430;--ac1:#C9561A;background:var(--bg1);color:var(--fg1);width:100%;height:100%;padding:6cqw 7cqw;display:flex;flex-direction:column;justify-content:center;font-family:Calibri,Carlito,"Segoe UI",sans-serif;position:relative}
+.sl.th-biru{--bg1:#EAF1FB;--fg1:#10294a;--ac1:#1F5FA8}
+.sl.th-hijau{--bg1:#E8F5EC;--fg1:#10361e;--ac1:#1D7A3C}
+.sl.th-gelap{--bg1:#16212e;--fg1:#f1f5f9;--ac1:#FFC857}
+.sl .stt{font-size:6.4cqw;font-weight:800;color:var(--ac1);line-height:1.15;margin:0 0 2.5cqw}
+.sl.lay-judul{text-align:center;align-items:center}
+.sl.lay-judul .stt{font-size:8.5cqw}
+.sl .ssub{font-size:3.6cqw;opacity:.9}
+.sl ul{margin:0;padding-left:5cqw;font-size:3.9cqw;line-height:1.4}
+.sl li{margin:.6cqw 0}
+.sl.lay-dua .cols{display:grid;grid-template-columns:1fr 1fr;gap:4cqw}
+.sl .bar2{position:absolute;left:0;top:0;bottom:0;width:1.6cqw;background:var(--ac1)}
+.sl.lay-judul .bar2{width:100%;height:1.8cqw;top:auto;bottom:0}
+.sl .pic{width:100%;aspect-ratio:4/3;border-radius:1.5cqw;background:var(--ac1);opacity:.85;display:grid;place-items:center;color:#fff;font-size:3.2cqw;font-weight:700}
+.sshow{position:fixed;inset:0;background:#000;z-index:100;display:none;align-items:center;justify-content:center;flex-direction:column}
+.sshow.on{display:flex}
+.sshow .stage{width:min(96vw,calc(96vh * 16 / 9));border:0;border-radius:0}
+.sshow .ctl{color:#fff;margin-top:10px;display:flex;gap:10px;align-items:center;font-weight:700;flex-wrap:wrap;justify-content:center}
+.sshow .ctl button{min-height:42px;min-width:44px;border-radius:8px;border:1.5px solid #fff;background:rgba(255,255,255,.12);color:#fff;font-weight:700;padding:0 12px}
+.tr-pudar{animation:trp .6s ease}.tr-geser{animation:trg .5s ease}.tr-zoom{animation:trz .5s ease}
+@keyframes trp{from{opacity:0}to{opacity:1}}
+@keyframes trg{from{transform:translateX(100%)}to{transform:none}}
+@keyframes trz{from{transform:scale(.5);opacity:0}to{transform:none;opacity:1}}
+.anim-muncul li{opacity:0;animation:trp .5s forwards}
+.anim-muncul li:nth-child(1){animation-delay:.3s}.anim-muncul li:nth-child(2){animation-delay:.8s}.anim-muncul li:nth-child(3){animation-delay:1.3s}.anim-muncul li:nth-child(4){animation-delay:1.8s}.anim-muncul li:nth-child(5){animation-delay:2.3s}.anim-muncul li:nth-child(6){animation-delay:2.8s}.anim-muncul li:nth-child(n+7){animation-delay:3.2s}
+
+/* skenario */
+.sc{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;background:var(--surface)}
+.sc .tx{font-weight:700;margin-bottom:6px}
+.sc .bt{display:flex;gap:6px;flex-wrap:wrap}
+.sc .bt button{flex:1 1 150px;min-height:44px;border:1.5px solid var(--line2);border-radius:9px;background:var(--surface);font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.sc .bt button.d:hover{border-color:var(--doc)}.sc .bt button.s:hover{border-color:var(--sheet)}.sc .bt button.p:hover{border-color:var(--slide)}
+.sc .why{display:none;margin-top:6px;font-size:.94rem}
+.sc.ok{border-color:var(--good);background:var(--t-green)}.sc.no{border-color:var(--bad);background:var(--t-bad)}
+.sc.ok .why,.sc.no .why{display:block}
+.sc .bt button.right{border-color:var(--good);background:var(--t-green)}.sc .bt button.wrong{border-color:var(--bad);background:var(--t-bad)}
+
+/* pintasan */
+.keyq{text-align:center;padding:16px 10px;border:2px dashed var(--line2);border-radius:14px;background:var(--surface)}
+.keyq .act{font-size:1.25rem;font-weight:800;color:var(--navy)}
+.keyq .combo{margin-top:8px;display:flex;gap:6px;justify-content:center;min-height:42px}
+.keyq .combo kbd{font-size:1.1rem;padding:3px 12px}
+.keyq.ok{border-color:var(--good);background:var(--t-green)}.keyq.no{border-color:var(--bad);background:var(--t-bad);animation:shk .3s}
+@keyframes shk{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+
+/* kuis */
+.q{border:1px solid var(--line);border-radius:12px;padding:10px 13px;margin-bottom:10px;background:var(--surface)}
+.q.ok{border-color:var(--good);background:var(--t-green)}.q.no{border-color:var(--bad);background:var(--t-bad)}
+.q .qt{font-weight:700;margin-bottom:6px}
+.q .lv{font-size:.74rem;font-weight:800;border-radius:999px;padding:0 8px;margin-left:4px;background:var(--t-navy);color:var(--navy);vertical-align:1px}
+.q .op{display:flex;gap:10px;align-items:center;width:100%;min-height:44px;text-align:left;border:1.5px solid var(--line2);border-radius:9px;background:var(--surface);padding:4px 10px;margin:4px 0}
+.q .op .l{width:27px;height:27px;border-radius:50%;background:var(--head);display:grid;place-items:center;font-weight:700;flex:none}
+.q .op:hover:not(:disabled){border-color:var(--blue)}
+.q .op.right{border-color:var(--good);background:var(--t-green)}.q .op.wrong{border-color:var(--bad);background:var(--t-bad)}
+.q .op:disabled{cursor:default;opacity:1;color:inherit}
+.q .op[aria-pressed="true"]{border-color:var(--blue);background:var(--t-blue)}
+.q .op.right[aria-pressed="true"]{border-color:var(--good);background:var(--t-green)}
+.q .op.wrong[aria-pressed="true"]{border-color:var(--bad);background:var(--t-bad)}
+.q .fb{display:none;margin-top:6px;font-size:.95rem}.q .fb.show{display:block}
+.q .fld{margin:4px 0}
+.score{font-size:1.5rem;font-weight:800;color:var(--navy)}
+.mrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0;padding:6px 8px;border:1px solid var(--line);border-radius:9px;background:var(--surface)}
+.mrow>span{flex:1 1 220px}.mrow select{flex:1 1 200px}
+select.msel{min-height:42px;border:1.5px solid var(--line2);border-radius:8px;background:var(--surface);color:var(--fg);padding:0 8px;font:inherit;max-width:100%}
+select.msel.okf{border-color:var(--good);background:var(--t-green)}select.msel.nof{border-color:var(--bad);background:var(--t-bad)}
+.ar{display:flex;align-items:center;gap:6px;border:1.5px solid var(--navy);background:var(--t-navy);border-radius:9px;padding:3px 6px;margin:4px 0}
+.ar .no{width:26px;height:26px;border-radius:50%;background:var(--navy);color:var(--surface);display:grid;place-items:center;font-weight:700;font-size:.85rem;flex:none}
+.ar .nm{flex:1;font-weight:600}
+.ar button{min-width:42px;min-height:38px;border:1.5px solid var(--line2);border-radius:6px;background:var(--surface);font-weight:700;color:var(--navy)}
+.ar.ok{border-color:var(--good);background:var(--t-green)}.ar.bad{border-color:var(--bad);background:var(--t-bad)}
+.rub .chal li{cursor:pointer}
+.timer{font-size:1.6rem;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums}
+.sub[hidden]{display:none}
+.jump{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}
+.jump a{min-height:38px;display:inline-flex;align-items:center;padding:0 13px;border:1.5px solid var(--line2);border-radius:19px;background:var(--surface);color:var(--navy);font-weight:700;font-size:.9rem;text-decoration:none;cursor:pointer}
+.jump a:hover{border-color:var(--navy)}
+
+/* refleksi */
+.prog{display:grid;gap:10px}
+.prog .r{display:grid;grid-template-columns:170px 1fr 56px;gap:8px;align-items:center}
+@media (max-width:520px){.prog .r{grid-template-columns:1fr 1fr 48px}}
+.rate{display:grid;gap:8px;margin:8px 0}
+.rate .rw{border:1px solid var(--line);border-radius:11px;padding:8px 11px;background:var(--surface)}
+.rate .ch{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+.rate .ch label{flex:1 1 90px;display:flex;justify-content:center;align-items:center;min-height:40px;border:1.5px solid var(--line2);border-radius:9px;cursor:pointer;font-weight:700;text-align:center;font-size:.9rem;padding:0 6px}
+.rate .ch input{position:absolute;opacity:0;pointer-events:none}
+.rate .ch label:has(input:checked){background:var(--navy);color:var(--surface);border-color:var(--navy)}
+.rate .ch label:has(input:focus-visible){outline:3px solid var(--focus)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:8px 0}
+.stat{background:var(--t-blue);border-radius:11px;padding:8px 11px}
+.stat small{display:block}.stat b{font-size:1.2rem;color:var(--navy)}
+.src{display:grid;gap:8px}
+.src .it{border:1px solid var(--line);border-radius:11px;padding:8px 13px;background:var(--surface)}
+.src .it a{font-weight:700;overflow-wrap:anywhere}
+.src .it small{display:block;margin-top:2px}
+.search{display:flex;gap:6px;align-items:center;margin:6px 0}
+.search input{flex:1;min-height:42px;border:1.5px solid var(--line2);border-radius:9px;padding:0 10px;background:var(--surface)}
+
+.toast{width:max-content;position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom,0px));transform:translate(-50%,40px);background:var(--navy);color:var(--surface);padding:9px 16px;border-radius:24px;font-weight:700;opacity:0;pointer-events:none;transition:.3s;z-index:120;max-width:92vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+#top{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(70px,env(safe-area-inset-bottom,0px));width:46px;height:46px;border-radius:50%;border:0;background:var(--navy);color:var(--surface);display:none;place-items:center;z-index:30;box-shadow:0 3px 10px rgba(0,0,0,.25);padding:0}
+#top.on{display:grid}
+footer{margin-top:20px;text-align:center;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line);padding-top:14px}
+footer b{color:var(--navy)}
+.noscript{background:var(--t-bad);padding:12px;margin:12px 0;border-radius:8px}
+
+/* animasi muncul */
+.js .rv{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease}
+.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion: reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .js .rv{opacity:1;transform:none}
+}
+@media print{
+  nav.tabs,.tools,#top,#rbar,.btnrow,.toast,.heroprog,.accbar,.fld,.hart,.thm,.dtool,.fbar{display:none!important}
+  body{background:#fff;color:#000;padding:0;font-size:11pt}
+  .hero{background:#fff;color:#000;border-bottom:2px solid #000}
+  h1,.hero .tp,.hero .sub,.eyebrow{color:#000}
+  .card,details.acc{break-inside:avoid;box-shadow:none}
+  section.pane[hidden]{display:block!important}
+  .sub[hidden]{display:block!important}
+  .js .rv{opacity:1!important;transform:none!important}
+  .svgbox{overflow:visible}
+  details.acc:not([open])>.body{display:block}
+}
+
+/* ===== TM2: OLE ===== */
+.lnkflow{animation:dash 1.4s linear infinite}
+.mini{border:1.5px solid var(--line2);border-radius:12px;background:var(--surface);padding:8px 10px;min-width:0}
+.mini.sheet{border-top:5px solid var(--sheet)}.mini.doc{border-top:5px solid var(--doc)}.mini.slide{border-top:5px solid var(--slide)}.mini.dlg{border-top:5px solid var(--gold)}
+.mh{font-weight:800;color:var(--navy);margin-bottom:6px;display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.mh.gold{color:var(--gold);justify-content:center}
+.mini small{display:block;color:var(--muted);margin-top:4px}
+.st{font-size:.78rem;font-weight:800;border-radius:999px;padding:1px 9px;background:var(--t-green);color:var(--good)}
+.st:empty{display:none}.st.bad{background:var(--t-bad);color:var(--bad)}.st.warn{background:var(--t-gold);color:var(--gold)}
+.cpgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(120px,.6fr) minmax(0,1.1fr);gap:10px;align-items:stretch;outline:none}
+.cpgrid:focus-visible{box-shadow:0 0 0 3px var(--focus);border-radius:12px}
+.olegrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:8px 0}
+.olegrid3{display:grid;grid-template-columns:minmax(0,1fr) minmax(150px,.7fr) minmax(0,1.3fr);gap:10px;margin:8px 0;align-items:start}
+@media (max-width:760px){.cpgrid,.olegrid,.olegrid3{grid-template-columns:1fr}}
+table.mt{border-collapse:collapse;width:100%;font-size:.94rem}
+table.mt th{background:var(--head);border:1px solid var(--line2);padding:3px 7px;text-align:left}
+table.mt td{border:1px solid var(--line);padding:3px 7px}
+table.mt td.n{text-align:right;font-variant-numeric:tabular-nums}
+table.mt tr.pick td{background:var(--t-sheet);outline:2px solid var(--sheet);outline-offset:-2px}
+table.mt tr.rowb{cursor:pointer}
+table.mt tr.rowb:focus-visible{outline:3px solid var(--focus)}
+table.mt tr.tot td{font-weight:800;background:var(--head)}
+table.mt.ed input{width:76px;min-height:32px;border:1.5px solid var(--line2);border-radius:6px;background:var(--surface);color:var(--fg);text-align:right;padding:0 6px}
+table.mt.ed input.flash,.flash{animation:flash 1s ease 2}
+@keyframes flash{50%{box-shadow:0 0 0 4px var(--focus)}}
+.clipcol{border:2px dashed var(--gold);border-radius:12px;padding:8px;background:var(--t-gold);display:flex;flex-direction:column}
+.clipbox{flex:1;display:flex;flex-direction:column;gap:4px;align-items:center;justify-content:center;text-align:center;min-height:90px;font-size:.92rem;color:var(--muted)}
+.clipbox .ci{width:100%;background:var(--surface);border:1.5px solid var(--gold);border-radius:8px;padding:2px 6px;color:var(--fg);font-weight:600}
+.clipbox .k{font-weight:800;color:var(--gold)}
+.cpdoc{min-height:120px;background:#fff;color:#111;border-radius:6px;padding:8px 10px;font-size:.94rem;box-shadow:inset 0 0 0 1px var(--line2)}
+.cpdoc .ln{padding:1px 0;border-bottom:1px dotted #bbb;animation:pop .35s ease}
+.cpdoc .ph{color:#777;font-style:italic}
+@keyframes pop{from{background:#FFF3D6;transform:translateX(-6px)}to{background:transparent;transform:none}}
+.oledoc{background:#fff;color:#111;border-radius:6px;padding:10px 12px;min-height:150px;box-shadow:inset 0 0 0 1px var(--line2);font-size:.94rem}
+.oledoc .hd{font-weight:800;color:#1F3864;margin-bottom:4px}
+.oledoc .none{color:#777;font-style:italic}
+.oleobj{border:2px solid #999;border-radius:8px;padding:6px 8px;margin:8px 0;position:relative;cursor:pointer;background:#fff}
+.oleobj.e{border-color:var(--bad)}.oleobj.l{border-color:#1D7A3C}.oleobj.x{border-color:#999;border-style:dashed}
+.oleobj:focus-visible{outline:3px solid var(--focus)}
+.oleobj .tg{display:inline-flex;gap:6px;align-items:center;font-size:.76rem;font-weight:800;border-radius:999px;padding:0 9px;margin-bottom:4px}
+.oleobj.e .tg{background:#FBE3DF;color:#9C2A1A}.oleobj.l .tg{background:#DDF2E3;color:#1D7A3C}.oleobj.x .tg{background:#eee;color:#555}
+.oleobj .tg.stale{background:#FFF3D6;color:#7A4B00;margin-left:4px}
+.oleobj .eb{position:absolute;right:6px;top:6px;min-height:30px;border:1.5px solid #999;border-radius:6px;background:#fff;color:#222;font-size:.8rem;font-weight:700;padding:0 8px}
+.oleobj table{border-collapse:collapse;width:100%;font-size:.9rem;margin-top:2px}
+.oleobj td,.oleobj th{border:1px solid #999;padding:1px 6px;color:#111}
+.oleobj td.n{text-align:right}
+.oleobj th{background:#e9eef4;text-align:left}
+.oleobj tr.tot td{font-weight:800;background:#f1f1f1}
+.oleobj input{width:64px;min-height:28px;text-align:right;border:1.5px solid #1F4E79;border-radius:5px;color:#111;background:#fff}
+.oleobj .err{color:#B8321F;font-weight:800;padding:8px 4px}
+.bars{display:flex;align-items:flex-end;gap:6px;height:54px;margin-top:4px}
+.bars i{flex:1;background:var(--sheet);border-radius:3px 3px 0 0;position:relative;min-width:12px;transition:height .4s}
+.oleobj.e .bars i{background:#C9561A}
+.bars i::after{content:attr(data-l);position:absolute;bottom:-14px;left:50%;transform:translateX(-50%);font-size:.62rem;color:#555;white-space:nowrap}
+.bars{margin-bottom:16px}
+.icobox{display:flex;gap:8px;align-items:center;font-weight:700;color:#1D7A3C}
+.icobox svg{width:34px;height:34px;stroke:#1D7A3C;fill:none;stroke-width:1.8}
+.sizebar{display:grid;gap:6px;margin:8px 0}
+.sizebar .sr{display:grid;grid-template-columns:130px 1fr 70px;gap:8px;align-items:center;font-size:.9rem}
+.sizebar .tr{background:var(--head);border-radius:6px;height:14px;overflow:hidden}
+.sizebar .tr i{display:block;height:100%;background:var(--doc);transition:width .5s}
+.oleslide{background:#fff;color:#111;border-radius:6px;min-height:190px;padding:8px 12px;box-shadow:inset 0 0 0 1px var(--line2);overflow:visible;font-size:.9rem}
+.oleslide .st1{font-weight:800;color:var(--slide);font-size:1.05rem;margin-bottom:4px}
+.oleslide .objs{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px}
+.oleslide .oleobj{margin:0;font-size:.82rem}
+.mini.dlg label{display:flex;flex-direction:column;gap:2px;font-weight:700;margin:4px 0}
+.mini.dlg label.rd{flex-direction:row;align-items:center;gap:6px;font-weight:600;min-height:34px}
+.mini.dlg input[type=checkbox],.mini.dlg input[type=radio]{width:18px;height:18px}
+.mini.dlg select,.fld select{min-height:38px;border:1.5px solid var(--line2);border-radius:6px;background:var(--surface);color:var(--fg);padding:0 6px;max-width:100%}
+.fs{display:grid;gap:6px;font-size:.92rem}
+.fs .fo{border:1.5px solid var(--line2);border-radius:8px;padding:4px 8px;background:var(--surface)}
+.fs .fo b{display:block}
+.fs .fi2{display:flex;gap:6px;align-items:center;padding-left:6px;font-family:Consolas,"Liberation Mono",monospace;font-size:.88rem}
+.fs .fi2.hl{color:var(--good);font-weight:800}
+.lnkbox{font-family:Consolas,"Liberation Mono",monospace;font-size:.9rem;background:var(--code-bg);border-radius:8px;padding:6px 9px;margin-bottom:6px;overflow-wrap:anywhere}
+
+/* ===== TM3: mail merge dan daftar isi ===== */
+.mmex{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:8px 0}
+@media (max-width:760px){.mmex{grid-template-columns:1fr}}
+.mmbox{border:1.5px solid var(--line2);border-radius:12px;background:#fff;color:#111;padding:8px 12px;font-size:.94rem}
+.mmbox p{margin:6px 0;color:#111}
+.mmh{font-weight:800;color:var(--navy);font-size:.88rem;margin-bottom:2px}
+.mf{background:#FFF3D6;border:1.5px solid #E0A81B;border-radius:5px;padding:0 4px;color:#7A4B00;font-weight:700;white-space:nowrap}
+.mv{background:#DDF2E3;border-radius:5px;padding:0 4px;color:#14532D;font-weight:700}
+.mmletter{line-height:1.7}
+.mmletter select{min-height:32px;border:1.5px solid #E0A81B;border-radius:5px;background:#FFF3D6;color:#7A4B00;font-weight:700;max-width:100%;padding:0 4px}
+.mmletter select.ok{border-color:#1D7A3C;background:#DDF2E3;color:#14532D}
+.mmletter select.no{border-color:#B8321F;background:#FBE3DF;color:#9C2A1A}
+.mmletter p{margin:6px 0;color:#111}
+.mmout{border:2px solid var(--good);border-radius:12px;background:var(--t-green);padding:8px 12px;margin:8px 0;font-size:.92rem}
+.mmout ol{margin:4px 0 0 18px;padding:0}
+.mmout li.bad{color:#9C2A1A;font-weight:700}
+.m2 td,.m2 th{white-space:nowrap}
+.m2 td.cl{cursor:pointer}
+.m2 td.cl:hover{background:var(--t-gold)}
+.m2 td.cl:focus-visible{outline:3px solid var(--focus);outline-offset:-3px}
+.m2 td.flag,.m2 th.flag{outline:3px solid var(--accent);outline-offset:-3px;background:var(--t-gold)}
+.m2 td.hit{background:var(--t-green);outline:3px solid var(--good);outline-offset:-3px}
+.m2 td.fa{background:var(--t-bad);outline:3px solid var(--bad);outline-offset:-3px}
+.m2 tr.titr td{font-weight:800;background:var(--t-navy);text-align:center}
+.m2 tr.blk td{height:28px}
+.m2 th.cl{cursor:pointer}
+.m2out{border:1.5px solid var(--line2);border-radius:12px;background:var(--surface);padding:8px 12px;margin:8px 0;font-size:.92rem}
+.m2out ol{margin:4px 0 0 18px;padding:0}
+.m2out li.bad{color:var(--bad);font-weight:700}
+.m2out li.ok{color:var(--good)}
+.ribbon{display:flex;flex-wrap:wrap;gap:6px;border:1.5px solid var(--line2);border-radius:12px;background:var(--head);padding:8px;margin:8px 0}
+.ribbon button{min-height:54px;flex:1 1 112px;border:1.5px solid var(--line2);border-radius:9px;background:var(--surface);color:var(--fg);font-weight:700;font-size:.88rem;padding:4px 6px;line-height:1.2}
+.ribbon button.dis{opacity:.55}
+.ribbon button.done{border-color:var(--good);background:var(--t-green)}
+.ribbon button.decoy{border-style:dashed}
+.ribbon button:focus-visible{outline:3px solid var(--focus)}
+.m3steps{margin:4px 0 0 20px;padding:0;font-size:.94rem}
+.m3steps li{margin:2px 0;color:var(--muted)}
+.m3steps li.on{color:var(--good);font-weight:800}
+.toc-doc .pr{display:grid;grid-template-columns:132px 1fr 46px;gap:6px;align-items:start;border-bottom:1px dotted #bbb;padding:3px 0}
+.toc-doc select{min-height:32px;border:1.5px solid #1F4E79;border-radius:5px;background:#fff;color:#111;font-size:.82rem;max-width:100%}
+.toc-doc .pt{color:#111;font-size:.9rem}
+.toc-doc .pt.h1{font:800 1.12rem Calibri,Carlito,sans-serif;color:#1F4E79}
+.toc-doc .pt.h2{font:800 1rem Calibri,Carlito,sans-serif;color:#2E75B6;padding-left:10px}
+.toc-doc .pt.h3{font:700 .94rem Calibri,Carlito,sans-serif;color:#2E75B6;padding-left:20px}
+.toc-doc .pg{font-size:.78rem;color:#666;text-align:right}
+.toc-box{min-height:150px}
+.toc-box .te{display:flex;gap:4px;align-items:baseline;color:#111;font-size:.92rem;padding:1px 0}
+.toc-box .te .tt{flex:none;max-width:78%}
+.toc-box .te i{flex:1;border-bottom:1.5px dotted #777;min-width:12px;transform:translateY(-3px)}
+.toc-box .te.l1{font-weight:800}.toc-box .te.l2{padding-left:14px}.toc-box .te.l3{padding-left:28px}
+.toc-box .none{color:#777;font-style:italic}
+.toc-box .err{color:#B8321F;font-weight:800}
+.mini.dlg .m3steps li{list-style:decimal}
+.lbl-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.lbl{border:1.5px dashed #888;border-radius:6px;padding:4px 8px;font-size:.86rem;color:#111;background:#fff}
+@media (max-width:520px){#m1Tbl th,#m1Tbl td{padding:3px 4px;font-size:.84rem;white-space:nowrap}}
+
+/* ===== TM19: mesin, lapisan ===== */
+.win .hs ellipse.hit{fill:transparent;stroke:transparent;stroke-width:3;transition:.2s}
+.win .hs:hover ellipse.hit,.win .hs:focus-visible ellipse.hit{fill:rgba(232,112,42,.13);stroke:var(--accent)}
+.win .hs.on ellipse.hit{fill:rgba(232,112,42,.18);stroke:var(--accent);stroke-dasharray:6 3;animation:dash 1s linear infinite}
+.mprog{display:flex;flex-direction:column;gap:6px}
+.prow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:4px 6px;border-radius:8px;border:1px solid transparent}
+.prow.cur{background:var(--t-gold);border-color:var(--gold)}
+.prow .pn{width:22px;text-align:right;font-weight:800;color:var(--muted)}
+.prow select,.prow input{min-height:36px;border:1.5px solid var(--line2);border-radius:7px;background:var(--surface);color:var(--fg);padding:0 6px;font:inherit}
+.prow .pd{width:84px}
+.prow select.po{min-width:132px}
+.mmem{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:6px 0}
+.mmem .mc{border:1.5px solid var(--purple);background:var(--t-purple);border-radius:8px;padding:4px 2px;text-align:center}
+.mmem .mc small{display:block;font-weight:800;color:var(--purple)}
+.mmem .mc b{display:block;font-size:1.05rem}
+.mmem .mc.emp b{font-weight:500;color:var(--muted);font-size:.82rem}
+.mmem .mc.flash{animation:flash 1s ease 2}
+.mregs{display:flex;gap:8px;flex-wrap:wrap}
+.mregs .reg{flex:1 1 110px;border:1.5px solid var(--good);background:var(--t-green);border-radius:8px;padding:6px 8px;text-align:center}
+.mregs .reg.out{border-color:var(--slide);background:var(--t-slide)}
+.mregs .reg small{display:block;font-weight:700;color:var(--muted)}
+.mregs .reg b{font-size:1.3rem}
+.m3steps li.on{color:var(--good);font-weight:800}
+.m3steps li.cur{color:var(--fg);font-weight:800}
+.sc select{min-height:40px;border:1.5px solid var(--line2);border-radius:8px;background:var(--surface);color:var(--fg);padding:0 8px;font:inherit;max-width:100%}
+
+/* ===== TM20: penjadwal, status proses, multitasking ===== */
+.gantt{display:flex;min-height:56px;margin:10px 0 30px;position:relative;border:1.5px solid var(--line2);border-radius:9px;background:var(--surface)}
+.gempty{padding:16px;color:var(--muted);align-self:center}
+.gseg{position:relative;min-width:2px;display:flex;align-items:center;justify-content:center;border-right:1.5px solid rgba(0,0,0,.28);color:#1a1a1a;font-weight:800;font-size:12px}
+.gseg:first-child{border-radius:7px 0 0 7px}
+.gseg.idle{background:repeating-linear-gradient(45deg,var(--line) 0 5px,var(--surface) 5px 10px)}
+.gseg b{overflow:hidden;white-space:nowrap;padding:0 2px}
+.gseg i{position:absolute;left:-1px;bottom:-21px;font:600 10.5px var(--font);color:var(--muted);font-style:normal}
+.gend{position:absolute;right:0;bottom:-21px;font:600 10.5px var(--font);color:var(--muted)}
+.stn{cursor:pointer;outline:none}.stn .box{transition:.2s}
+.stn:hover .box,.stn:focus-visible .box,.stn.on .box{fill:var(--t-gold);stroke-width:4}
+.tkrow{display:grid;grid-template-columns:repeat(auto-fill,minmax(24px,1fr));gap:3px;margin:8px 0}
+.tk{height:30px;border-radius:5px;border:1px solid rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;color:#1a1a1a}
+.tk.idle{background:repeating-linear-gradient(45deg,var(--line) 0 4px,var(--surface) 4px 8px);border-style:dashed}
+.rng{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0}
+.rng input[type=range]{flex:1;min-width:140px}
+.rng b{min-width:56px}
+.prow .pnm{width:104px}.prow .pda,.prow .pdb{width:84px}
+.mprog .pn{width:24px;height:24px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;text-align:center;font-size:12px}
+.phead{display:flex;gap:6px;padding:0 6px;font-size:12px;font-weight:700;color:var(--muted)}
+.phead span:nth-child(1){width:30px}.phead span:nth-child(2){width:104px}.phead span:nth-child(3),.phead span:nth-child(4){width:84px}
+
+/* ===== TM21: manajer sumber daya ===== */
+.rmapps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin:8px 0}
+.rmapp{display:flex;align-items:center;gap:10px;text-align:left;padding:8px 10px;border:2px solid var(--line2);border-radius:12px;background:var(--surface);color:var(--text);font:inherit;cursor:pointer}
+.rmapp[aria-pressed="true"]{border-color:var(--good);background:var(--t-green)}
+.rmapp .sw{width:16px;height:34px;border-radius:5px;border:1px solid rgba(0,0,0,.3);flex:none}
+.rmapp .in{display:flex;flex-direction:column;flex:1;min-width:0}.rmapp small{color:var(--muted);font-size:11.5px}
+.rmapp .go{font-weight:800;color:var(--accent)}
+.tk.os{background:var(--ink,#1F4E79);color:#fff;border-style:solid}
+.rmbar{display:flex;align-items:center;gap:8px;margin:4px 0}.rmbar .nm{width:110px;font-weight:700;font-size:13px}
+.rmbar .bar{flex:1;height:14px;border-radius:7px;background:var(--line);overflow:hidden}.rmbar .bar i{display:block;height:100%}
+/* TM27: pilihan panjang pada praktik 5 tidak boleh melebarkan halaman */
+#lab5 .fld label{flex:1 1 240px;min-width:0}
+#lab5 .fld select{width:100%;max-width:100%;min-width:0;padding:6px 10px;min-height:42px;height:auto;white-space:normal;text-overflow:ellipsis}
+#csBox .fld label{flex:1 1 220px;min-width:0}
+#csBox .fld input[type=text]{width:100%;max-width:100%;min-width:0}
+#csBox .fld input[type=range]{width:100%;min-width:0;padding:0}
+
+</style></head><body><svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></symbol>
+<symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></symbol>
+<symbol id="i-sheet" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></symbol>
+<symbol id="i-slide" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8M10.5 7.5l4 2.5-4 2.5z"/></symbol>
+<symbol id="i-flask" viewBox="0 0 24 24"><path d="M10 2v7.5L4 20a1 1 0 0 0 .9 1.5h14.2A1 1 0 0 0 20 20l-6-10.5V2M8.5 2h7"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+<symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+<symbol id="i-edit" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+<symbol id="i-refresh" viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/><path d="M3 12A9 9 0 0 1 18.5 5.8L21 8"/><path d="M21 3v5h-5"/></symbol>
+<symbol id="i-print" viewBox="0 0 24 24"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></symbol>
+<symbol id="i-cards" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></symbol>
+<symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.8 1-2.3A7 7 0 0 0 12 2z"/></symbol>
+<symbol id="i-map" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="12" cy="18" r="3"/><path d="M8.5 7.5 10.5 16M15.5 7.5 13.5 16M9 6h6"/></symbol>
+<symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16.2 7.8-2.1 6.3-6.3 2.1 2.1-6.3z"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></symbol>
+<symbol id="i-kbd" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></symbol>
+<symbol id="i-leaf" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 4 13c0-6 6-9 16-9 0 10-3 16-9 16z"/><path d="M4 21c3-5 6-8 11-10"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 11v6M14 11v6"/></symbol>
+<symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></symbol>
+<symbol id="i-undo" viewBox="0 0 24 24"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-15-6.7L3 13"/></symbol>
+<symbol id="i-table" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M10 4v16"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
+<symbol id="i-cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7z"/><path d="m2 12 10 5 10-5M2 17l10 5 10-5"/></symbol>
+</svg><div id="rbar"></div>
+<header class="hero"><div class="in"><svg class="hart" viewBox="0 0 400 300" aria-hidden="true"><g stroke="#FDEBDD" stroke-width="3" fill="none" stroke-linecap="round"><path d="M200 70V120M200 160L90 215M200 160L310 215"/><path d="M230 45H330" stroke-dasharray="6 5"/></g><circle cx="200" cy="50" r="30" fill="#F8B98A"/><text x="200" y="55" style="font:800 13px Calibri,sans-serif;text-anchor:middle;fill:#3a1d08">Internet</text><rect x="160" y="120" width="80" height="40" rx="10" fill="#9CC8F2"/><text x="200" y="146" style="font:800 14px Calibri,sans-serif;text-anchor:middle;fill:#10243a">Router</text><rect x="55" y="215" width="70" height="38" rx="8" fill="#9EDDB4"/><rect x="275" y="215" width="70" height="38" rx="8" fill="#9EDDB4"/><text x="90" y="239" style="font:800 12px Calibri,sans-serif;text-anchor:middle;fill:#0d3b22">Kabel LAN</text><text x="310" y="239" style="font:800 12px Calibri,sans-serif;text-anchor:middle;fill:#0d3b22">Wi-Fi</text><g stroke="#9CC8F2" stroke-width="3" fill="none" class="blink"><path d="M335 200q14-14 28 0M327 188q22-22 44 0"/></g></svg><button class="thm" id="thm" type="button" aria-label="Ganti mode terang atau gelap"><svg class="ic" aria-hidden="true"><use href="#i-moon"/></svg></button><div class="txt"><div class="eyebrow">Informatika · Jaringan Komputer dan Internet (LD7)</div><h1>LD7-TP1 · Dasar Jaringan Komputer, Internet, dan Jenis Koneksi</h1><p class="tp"><b>Tujuan pembelajaran:</b> memahami konsep dasar jaringan komputer dan internet serta koneksi perangkat secara kabel maupun nirkabel.</p><div class="heroprog"><div class="row"><span>Kemajuan belajarmu</span><span id="hpTxt">0 / 5</span></div><div class="bar"><i id="hpBar"></i></div></div></div></div></header>
+<nav class="tabs"><div class="in" id="tabs" role="tablist"><button role="tab" data-t="diagnostik" aria-selected="true"><svg class="ic" aria-hidden="true"><use href="#i-compass"/></svg>Diagnostik</button><button role="tab" data-t="materi" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg>Materi</button><button role="tab" data-t="praktik" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-flask"/></svg>Ruang praktik</button><button role="tab" data-t="latihan" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg>Latihan</button><button role="tab" data-t="refleksi" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-edit"/></svg>Refleksi</button><button role="tab" data-t="sumber" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-link"/></svg>Sumber</button></div></nav><main><section class="pane" id="p-diagnostik"><div class="card rv"><div class="ttl"><span class="ibub"><svg class="ic" aria-hidden="true"><use href="#i-compass"/></svg></span><h2 style="margin:0">Skenario: printer dan situs</h2></div><p>Di lab sekolah, semua komputer dapat mencetak ke satu printer, dan semua dapat membuka situs lewat router yang sama. Jawab lima pertanyaan pengetahuan awal, lalu tiga pertanyaan survei. Diagnostik tidak dinilai.</p><div id="diag"></div><h3>Survei diri</h3><div id="surv"></div></div></section><section class="pane" id="p-materi" hidden><div class="card" id="audioguru"><h2 style="margin-top:0">Penjelasan Guru (audio)</h2><p class="small">Durasi ± 2 menit. Tekan tombol putar untuk mendengarkan penjelasan guru.</p><audio controls preload="metadata" style="width:100%" aria-label="Audio penjelasan guru LD7-TP1" src="audio/ld7-tp1-6dc2dd98.mp3"></audio></div><div class="card rv"><div class="ttl"><span class="ibub"><svg class="ic" aria-hidden="true"><use href="#i-bulb"/></svg></span><h2 style="margin:0">Ingat kembali bekalmu</h2></div><div class="grid2"><div class="kc"><b>Dari LD6 (sistem komputer)</b><p>Komputer memiliki perangkat masukan, proses, keluaran, dan penyimpanan; data diwakili kode biner.</p></div><div class="kc"><b>Dari pengalaman sehari-hari</b><p>Kamu pernah memakai Wi-Fi sekolah, hotspot HP, atau Bluetooth untuk earphone. Semua itu bentuk jaringan.</p></div></div></div><div class="card rv"><div class="ttl"><span class="ibub"><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg></span><h2 style="margin:0">Tujuan, indikator, dan peta isi</h2></div><div class="tablebox"><table class="t"><tr><th>ITP: Murid mampu…</th><th>Materi</th><th>Praktik</th><th>Latihan</th></tr><tr><td>1 menjelaskan pengertian, manfaat, dan komponen jaringan komputer</td><td>ITP-1</td><td>Praktik 1</td><td>Soal 1–4, 11</td></tr><tr><td>2 membedakan LAN dan internet berdasarkan jangkauan, dan memahami bahwa Wi-Fi bukan internet</td><td>ITP-2</td><td>Praktik 2, 5</td><td>Soal 5–6, 12</td></tr><tr><td>3 menyebutkan jenis koneksi kabel dan nirkabel beserta contoh dan jangkauannya</td><td>ITP-3</td><td>Praktik 3</td><td>Soal 7–8, 13, 15–16</td></tr><tr><td>4 menjelaskan kelebihan dan kekurangan tiap koneksi serta memilih yang sesuai</td><td>ITP-4</td><td>Praktik 4</td><td>Soal 9–10, 14</td></tr></table></div><p><b>TP:</b> memahami konsep dasar jaringan komputer dan internet serta koneksi perangkat secara kabel maupun nirkabel. <small>Rincian ITP disusun dari struktur materi LD7-TP1 sebelumnya; dokumen pemetaan memuat TP dan materi umumnya.</small></p><p><b>Posisi modul:</b> LD6 Sistem komputer → <b>LD7-TP1 (sekarang)</b> → LD7-TP2 Perangkat jaringan dan alamat IP (Kelas VIII) → LD7-TP3 Komunikasi data pada ponsel → LD7-TP4 Terhubung ke internet dengan aman.</p></div><div class="card rv"><div class="ttl"><span class="ibub"><svg class="ic" aria-hidden="true"><use href="#i-edit"/></svg></span><h2 style="margin:0">Catatan untuk guru: Pembelajaran Mendalam dan TPACK-STEM</h2></div><details style="margin:.7rem 0"><summary><b>Buka atau tutup catatan guru</b></summary><p>Usulan; silakan sesuaikan dengan kondisi kelas.</p><div class="tablebox"><table class="t"><tr><th>Pengalaman belajar</th><th>Kegiatan murid</th><th>Fitur halaman</th><th>Waktu</th></tr><tr><td>Memahami (berkesadaran)</td><td>Menjelaskan jaringan, LAN vs internet, jenis koneksi</td><td>Diagnostik, Materi, peta pikiran, kartu istilah</td><td>± 35 menit</td></tr><tr><td>Mengaplikasi (bermakna)</td><td>Memetakan komponen, memilih koneksi, mensimulasikan Wi-Fi tanpa internet</td><td>Praktik 1–5</td><td>± 55 menit</td></tr><tr><td>Merefleksi (menggembirakan)</td><td>Latihan, refleksi, dan komitmen</td><td>Latihan, Refleksi</td><td>± 30 menit</td></tr></table></div><p>Alokasi pada pemetaan: 3 JP (±120 menit). Praktik memakai simulasi sehingga tidak memerlukan perangkat jaringan sungguhan; bila ada lab, murid dapat mengamati switch dan router nyata.</p><p><b>TPACK-STEM.</b> Content: jaringan, LAN, internet, media kabel dan nirkabel. Pedagogy: simulasi keputusan, klasifikasi, praktik terpandu, refleksi. Technology: halaman interaktif dan perangkat jaringan sekolah. Sains/Teknik/Matematika: gelombang radio, jangkauan dan kecepatan (Mbps), pemilihan solusi teknik berdasarkan kebutuhan.</p><p><b>Berpikir komputasional.</b> Dekomposisi: jaringan dipecah menjadi host, media, dan penghubung. Pengenalan pola: membandingkan koneksi dari jangkauan dan kestabilan. Abstraksi: LAN dan internet sebagai "jaringan lokal" dan "jaringan dari jaringan". Algoritma: urutan memeriksa mengapa situs tidak terbuka.</p><p><b>Dimensi Profil Lulusan.</b> Penalaran kritis (memilih koneksi), kemandirian (memeriksa masalah koneksi), kolaborasi (mendesain jaringan kelompok), kewargaan digital (hati-hati di Wi-Fi umum).</p><p><b>Miskonsepsi.</b> "Wi-Fi sama dengan internet." "Internet sama dengan web." "Bluetooth menjangkau puluhan meter." "Nirkabel selalu lebih baik daripada kabel."</p></details></div><div class="card rv"><div class="ttl"><span class="ibub"><svg class="ic" aria-hidden="true"><use href="#i-bulb"/></svg></span><h2 style="margin:0">Mulai dari pertanyaan</h2></div><ul><li>Bagaimana komputer di laboratorium memakai satu printer yang sama?</li><li>Mengapa HP bisa tersambung ke Wi-Fi, tetapi situs tidak terbuka?</li><li>Mengapa earphone nirkabel hanya bekerja bila HP berada di dekatmu?</li></ul><nav class="jump"><a data-go="a">ITP-1</a><a data-go="b">ITP-2</a><a data-go="c">ITP-3</a><a data-go="d">ITP-4</a><a data-go="peta">Peta pikiran</a><a data-go="gl">Kartu istilah</a></nav></div><div class="card rv" id="a"><div class="ttl"><span class="ibub"><svg class="ic" aria-hidden="true"><use href="#i-cpu"/></svg></span><h2 style="margin:0">ITP-1 · Jaringan komputer dan komponennya</h2></div><p><b>Jaringan komputer</b> adalah dua perangkat atau lebih yang terhubung untuk bertukar data dan berbagi sumber daya seperti file, printer, dan koneksi internet.</p><div class="tablebox"><table class="t"><tr><th>Manfaat</th><th>Contoh</th></tr><tr><td>Berbagi sumber daya</td><td>Satu printer dipakai seluruh komputer di ruang TU</td></tr><tr><td>Berkomunikasi</td><td>Surel, pesan, panggilan video</td></tr><tr><td>Mengakses informasi</td><td>Membuka situs, mencari bahan belajar</td></tr></table></div><div class="tablebox"><table class="t"><tr><th>Jenis</th><th>Komponen</th><th>Fungsi</th></tr><tr><td>Perangkat keras</td><td>Host (komputer, laptop, HP)</td><td>Perangkat pengguna yang terhubung</td></tr><tr><td>Perangkat keras</td><td>Media: kabel atau gelombang radio</td><td>Jalur pembawa data</td></tr><tr><td>Perangkat keras</td><td>Switch dan router</td><td>Menghubungkan perangkat dan jaringan</td></tr><tr><td>Perangkat lunak</td><td>Sistem operasi</td><td>Mengelola pengaturan koneksi</td></tr><tr><td>Perangkat lunak</td><td>Protokol (TCP/IP, HTTP)</td><td>Aturan komunikasi yang disepakati</td></tr><tr><td>Perangkat lunak</td><td>Aplikasi (peramban, surel)</td><td>Layanan untuk pengguna</td></tr></table></div><div class="callout green"><b class="h">Contoh: jaringan laboratorium</b><p>30 komputer (host) dihubungkan kabel UTP (media) ke switch, lalu ke router. Sistem operasi mengatur koneksi, TCP/IP menjadi aturan komunikasi, dan peramban menjadi aplikasinya.</p></div><div class="callout blue"><b class="h">Analogi</b><p>Jaringan seperti jalan raya, protokol seperti rambu lalu lintas, dan data dikirim sebagai "kendaraan" kecil bernama paket.</p></div><details style="margin:.7rem 0"><summary><b>Jawaban ITP-1</b></summary><p>Jaringan komputer: perangkat terhubung untuk bertukar data dan berbagi sumber daya. Manfaat: berbagi printer/file, berkomunikasi, mengakses informasi. Komponen: perangkat keras (host, media, switch, router) dan perangkat lunak (sistem operasi, protokol, aplikasi).</p></details><button class="btn" data-paham="1">Saya paham</button></div><div class="card rv" id="b"><div class="ttl"><span class="ibub"><svg class="ic" aria-hidden="true"><use href="#i-layers"/></svg></span><h2 style="margin:0">ITP-2 · LAN dan internet</h2></div><div class="svgbox"><svg viewBox="0 0 600 190" role="img" aria-label="LAN sekolah terhubung lewat router ke internet" style="max-width:660px"><g style="font:700 12px Calibri,sans-serif;text-anchor:middle"><rect x="20" y="30" width="250" height="130" rx="16" fill="none" stroke="var(--blue)" stroke-width="2.5" stroke-dasharray="7 5"/><text x="145" y="52" fill="var(--blue)">LAN (jaringan lokal)</text><g fill="var(--t-green)" stroke="var(--good)" stroke-width="2"><rect x="35" y="110" width="60" height="34" rx="8"/><rect x="105" y="110" width="60" height="34" rx="8"/><rect x="175" y="110" width="60" height="34" rx="8"/></g><g fill="var(--fg)"><text x="65" y="132">PC 1</text><text x="135" y="132">PC 2</text><text x="205" y="132">Printer</text></g><rect x="100" y="62" width="90" height="30" rx="8" fill="var(--t-blue)" stroke="var(--blue)" stroke-width="2"/><text x="145" y="82" fill="var(--fg)">Switch</text><rect x="320" y="70" width="90" height="40" rx="8" fill="var(--t-orange)" stroke="var(--accent)" stroke-width="2"/><text x="365" y="95" fill="var(--fg)">Router</text><circle cx="520" cy="90" r="46" fill="var(--t-purple)" stroke="var(--purple)" stroke-width="2"/><text x="520" y="94" fill="var(--fg)">Internet</text></g><path d="M190 77H320M410 90H474M65 110V92H100M135 110V92M205 110V92H190" stroke="var(--line2)" stroke-width="3" fill="none"/></svg></div><div class="tablebox"><table class="t"><tr><th>Aspek</th><th>LAN</th><th>Internet</th></tr><tr><td>Jangkauan</td><td>Terbatas: ruang, gedung, kampus</td><td>Global: banyak jaringan di seluruh dunia</td></tr><tr><td>Pengelola</td><td>Biasanya satu pemilik</td><td>Banyak pihak: penyedia layanan dan operator</td></tr><tr><td>Contoh</td><td>Jaringan lab, Wi-Fi rumah</td><td>Situs, surel, mesin pencari</td></tr><tr><td>Penghubung</td><td>Switch (dalam satu jaringan)</td><td>Router (antarjaringan) ke penyedia internet</td></tr></table></div><p><b>Internet</b> adalah "jaringan dari jaringan" yang memakai TCP/IP dan mengirim data berupa <b>paket</b>. Standar TCP/IP mulai dipublikasikan sekitar 1982 dan sistem nama domain (DNS) dipakai sekitar 1984. <b>World Wide Web</b> adalah layanan halaman web di atas internet (HTTP/HTTPS), diperkenalkan Tim Berners-Lee di CERN (1989), bukan internet itu sendiri.</p><div class="tablebox"><table class="t"><tr><th>Istilah jangkauan</th><th>Arti</th></tr><tr><td>LAN</td><td>Satu ruang, gedung, atau kampus</td></tr><tr><td>MAN</td><td>Satu kota</td></tr><tr><td>WAN</td><td>Antarkota atau antarnegara; internet dapat dipandang sebagai WAN terbesar</td></tr><tr><td>Intranet</td><td>Jaringan privat organisasi yang memakai teknologi internet</td></tr></table></div><div class="callout gold"><b class="h">Wi-Fi bukan internet</b><p>Wi-Fi hanya cara menyambung perangkat ke jaringan lokal secara nirkabel. HP bisa tersambung Wi-Fi tetapi tidak bisa membuka situs bila router tidak tersambung ke penyedia internet (lihat Praktik 5).</p></div><details style="margin:.7rem 0"><summary><b>Jawaban ITP-2</b></summary><p>LAN: jangkauan terbatas, contoh lab atau rumah. Internet: jangkauan global, contoh membuka situs. Router menghubungkan LAN ke internet. Wi-Fi bukan internet.</p></details><button class="btn" data-paham="2">Saya paham</button></div><div class="card rv" id="c"><div class="ttl"><span class="ibub"><svg class="ic" aria-hidden="true"><use href="#i-table"/></svg></span><h2 style="margin:0">ITP-3 · Koneksi kabel dan nirkabel</h2></div><div class="tablebox"><table class="t"><tr><th>Koneksi</th><th>Media</th><th>Contoh</th><th>Jangkauan (perkiraan)</th></tr><tr><td>Kabel LAN</td><td>Kabel UTP, serat optik</td><td>Komputer lab ke switch</td><td>UTP sekitar 100 m per segmen</td></tr><tr><td>Wi-Fi</td><td>Gelombang radio</td><td>Laptop dan HP di sekolah</td><td>Puluhan meter di dalam ruangan</td></tr><tr><td>Bluetooth</td><td>Gelombang radio</td><td>HP ke earphone</td><td>Sekitar 10 m</td></tr><tr><td>Seluler</td><td>Gelombang radio lewat menara</td><td>HP di jalan</td><td>Hingga kilometer, bergantung menara</td></tr></table></div><div class="callout blue"><b class="h">Konsep kunci</b><p>Berkabel memakai media fisik; nirkabel memakai gelombang radio. Wi-Fi mengikuti keluarga standar IEEE 802.11. Kabel UTP mendukung kecepatan 10, 100, hingga 1000 Mbps.</p></div><div class="callout gold"><b class="h">Ingat</b><p>Angka jangkauan hanya perkiraan umum; jarak nyata bergantung perangkat, penghalang seperti dinding, dan gangguan sinyal.</p></div><details style="margin:.7rem 0"><summary><b>Jawaban ITP-3</b></summary><p>Berkabel memakai kabel; nirkabel memakai gelombang radio. Jenis: kabel LAN, Wi-Fi, Bluetooth, seluler. Contoh: komputer lab (kabel), laptop di halaman (Wi-Fi), HP–earphone (Bluetooth), HP di jalan (seluler).</p></details><button class="btn" data-paham="3">Saya paham</button></div><div class="card rv" id="d"><div class="ttl"><span class="ibub"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span><h2 style="margin:0">ITP-4 · Kelebihan, kekurangan, dan memilih koneksi</h2></div><div class="tablebox"><table class="t"><tr><th>Koneksi</th><th>Kelebihan</th><th>Kekurangan</th></tr><tr><td>Kabel LAN</td><td>Stabil, cepat, tidak mudah terganggu</td><td>Terikat kabel; pemasangan lebih repot</td></tr><tr><td>Wi-Fi</td><td>Mobilitas tinggi</td><td>Sinyal terganggu penghalang; jarak terbatas</td></tr><tr><td>Bluetooth</td><td>Praktis dan hemat daya jarak dekat</td><td>Jarak pendek; kecepatan terbatas</td></tr><tr><td>Seluler</td><td>Jangkauan luas</td><td>Bergantung sinyal menara dan kuota</td></tr></table></div><div class="tablebox"><table class="t"><tr><th>Kebutuhan</th><th>Pilihan</th></tr><tr><td>Komputer lab tetap, butuh stabil</td><td>Kabel LAN</td></tr><tr><td>Laptop murid di halaman</td><td>Wi-Fi</td></tr><tr><td>HP dengan earphone</td><td>Bluetooth</td></tr><tr><td>HP saat perjalanan</td><td>Seluler</td></tr></table></div><p>Banyak sekolah menggabungkan kabel untuk perangkat tetap dan Wi-Fi untuk perangkat bergerak. Pilih menurut: perangkat tetap atau bergerak, jarak, dan kebutuhan kestabilan.</p><div class="callout purple"><b class="h">Keamanan</b><p>Jaringan nirkabel lebih mudah dijangkau orang lain daripada kabel. Pakai Wi-Fi tepercaya, jangan kirim kata sandi di Wi-Fi terbuka, dan matikan Bluetooth bila tidak dipakai. (Dibahas lebih jauh di LD7-TP4.)</p></div><details style="margin:.7rem 0"><summary><b>Jawaban ITP-4</b></summary><p>Kabel LAN: stabil/cepat, tetapi terikat. Wi-Fi: mobilitas, tetapi sinyal terganggu. Bluetooth: hemat daya jarak dekat, tetapi jarak pendek. Seluler: jangkauan luas, tetapi bergantung sinyal dan kuota.</p></details><button class="btn" data-paham="4">Saya paham</button></div><div class="card rv" id="peta"><div class="ttl"><span class="ibub"><svg class="ic" aria-hidden="true"><use href="#i-map"/></svg></span><h2 style="margin:0">Peta pikiran</h2></div><div class="svgbox"><svg viewBox="0 0 600 300" role="img" aria-label="Peta pikiran dasar jaringan komputer, internet, dan jenis koneksi" style="max-width:660px"><g stroke="var(--line2)" stroke-width="2.5" fill="none"><path d="M300 150L110 60M300 150L490 60M300 150L110 240M300 150L490 240"/></g><circle cx="300" cy="150" r="54" fill="var(--navy)"/><text x="300" y="146" style="font:800 14px Calibri,sans-serif;text-anchor:middle;fill:var(--bg)">Dasar</text><text x="300" y="164" style="font:800 14px Calibri,sans-serif;text-anchor:middle;fill:var(--bg)">jaringan</text><g style="font:700 12px Calibri,sans-serif;text-anchor:middle;fill:var(--fg)"><rect x="30" y="32" width="160" height="56" rx="12" fill="var(--t-blue)"/><text x="110" y="56">ITP-1 Jaringan</text><text x="110" y="73">manfaat &amp; komponen</text><rect x="410" y="32" width="160" height="56" rx="12" fill="var(--t-orange)"/><text x="490" y="56">ITP-2 LAN &amp; internet</text><text x="490" y="73">jangkauan · Wi-Fi ≠ internet</text><rect x="30" y="212" width="160" height="56" rx="12" fill="var(--t-green)"/><text x="110" y="236">ITP-3 Kabel &amp; nirkabel</text><text x="110" y="253">LAN · Wi-Fi · Bluetooth · seluler</text><rect x="410" y="212" width="160" height="56" rx="12" fill="var(--t-purple)"/><text x="490" y="236">ITP-4 Pilih koneksi</text><text x="490" y="253">kelebihan &amp; kekurangan</text></g></svg></div></div><div class="card rv" id="gl"><div class="ttl"><span class="ibub"><svg class="ic" aria-hidden="true"><use href="#i-cards"/></svg></span><h2 style="margin:0">Kartu istilah</h2></div><p>Ketuk kartu untuk membalik.</p><button class="op" id="fc" type="button" style="width:100%;min-height:90px;font-size:1.1rem"></button><div class="btnrow"><button class="btn ghost" id="fp">Sebelumnya</button><span id="fn" style="align-self:center">1 / 13</span><button class="btn ghost" id="fx">Berikutnya</button></div></div><div class="card rv"><div class="ttl"><span class="ibub"><svg class="ic" aria-hidden="true"><use href="#i-cards"/></svg></span><h2 style="margin:0">Studi kasus: jaringan sekolah dan rumah</h2></div><p>Di sekolah, komputer lab membentuk LAN lewat switch dan router ke internet. Di rumah, HP, laptop, dan printer membentuk LAN kecil lewat router. Pagi ini HP Dina tersambung ke Wi-Fi rumah, tetapi video tidak terbuka, sementara mencetak ke printer rumah berhasil.</p><div id="cs"></div></div><div class="card rv"><div class="ttl"><span class="ibub"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span><h2 style="margin:0">Rangkuman inti</h2></div><ul><li>Jaringan komputer: perangkat terhubung untuk bertukar data dan berbagi sumber daya; terdiri atas perangkat keras dan lunak.</li><li>LAN berjangkauan terbatas; internet global (TCP/IP); router menghubungkan LAN ke internet; Wi-Fi bukan internet.</li><li>Kabel: stabil dan cepat tetapi terikat. Nirkabel: Wi-Fi (mobilitas), Bluetooth (jarak dekat), seluler (jangkauan luas).</li><li>Pilih koneksi menurut perangkat, jarak, dan kebutuhan kestabilan.</li></ul></div></section><section class="pane" id="p-praktik" hidden><div class="card rv"><div class="ttl"><span class="ibub"><svg class="ic" aria-hidden="true"><use href="#i-map"/></svg></span><h2 style="margin:0">Praktik 1 · Peta komponen jaringan</h2></div><p>Ketuk tiap komponen untuk melihat jenis dan fungsinya. Misi: buka keenam komponen.</p><div class="btnrow" id="pc1"></div><div class="callout blue" id="po1"><b class="h">Komponen</b><p>Ketuk salah satu komponen.</p></div><div class="score" id="ps1"></div></div><div class="card rv"><div class="ttl"><span class="ibub"><svg class="ic" aria-hidden="true"><use href="#i-layers"/></svg></span><h2 style="margin:0">Praktik 2 · LAN atau internet?</h2></div><p>Tentukan jaringan untuk tiap contoh. Misi: minimal 7 dari 8 benar.</p><div id="pc2"></div></div><div class="card rv"><div class="ttl"><span class="ibub"><svg class="ic" aria-hidden="true"><use href="#i-flask"/></svg></span><h2 style="margin:0">Praktik 3 · Jangkauan koneksi</h2></div><p>Pilih jarak lalu lihat koneksi mana yang umumnya masih bisa dipakai (perkiraan). Misi: coba keempat jarak.</p><div class="btnrow" id="pc3"></div><div id="po3"></div><div class="score" id="ps3"></div></div><div class="card rv"><div class="ttl"><span class="ibub"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span><h2 style="margin:0">Praktik 4 · Pilih koneksi yang tepat</h2></div><p>Tentukan koneksi untuk tiap kebutuhan. Misi: minimal 7 dari 8 benar.</p><div id="pc4"></div></div><div class="card rv"><div class="ttl"><span class="ibub"><svg class="ic" aria-hidden="true"><use href="#i-flask"/></svg></span><h2 style="margin:0">Praktik 5 · Wi-Fi bukan internet</h2></div><p>Ubah dua saklar dan amati hasilnya. Misi: temukan tiga keadaan: tersambung penuh, Wi-Fi tersambung tetapi internet tidak, dan Wi-Fi putus.</p><div class="svgbox"><svg viewBox="0 0 600 170" role="img" aria-label="HP, router, dan penyedia internet" style="max-width:660px"><g style="font:700 12px Calibri,sans-serif;text-anchor:middle"><rect x="30" y="70" width="90" height="40" rx="8" fill="var(--t-green)" stroke="var(--good)" stroke-width="2"/><text x="75" y="95" fill="var(--fg)">HP</text><rect x="255" y="70" width="90" height="40" rx="8" fill="var(--t-blue)" stroke="var(--blue)" stroke-width="2"/><text x="300" y="95" fill="var(--fg)">Router</text><circle cx="520" cy="90" r="46" fill="var(--t-purple)" stroke="var(--purple)" stroke-width="2"/><text x="520" y="94" fill="var(--fg)">Internet</text></g><path id="pW" d="M120 90H255" stroke="var(--good)" stroke-width="5" fill="none"/><path id="pI" d="M345 90H474" stroke="var(--accent)" stroke-width="5" fill="none"/></svg></div><div class="btnrow"><label><input type="checkbox" id="w1" checked> HP tersambung ke Wi-Fi sekolah</label> <label><input type="checkbox" id="w2" checked> Router tersambung ke penyedia internet</label></div><div class="callout blue" id="simout"><b class="h">Hasil</b><p>—</p></div></div></section><section class="pane" id="p-latihan" hidden><div class="card rv"><div class="ttl"><span class="ibub"><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg></span><h2 style="margin:0">Latihan (17 soal, ragam bentuk)</h2></div><div id="quiz"></div><div id="qx"></div><div class="score" id="qs"></div><p><small>Nilai ≥ 75 (minimal 13 benar) menuntaskan latihan.</small></p></div></section><section class="pane" id="p-refleksi" hidden><div class="card rv"><div class="ttl"><span class="ibub"><svg class="ic" aria-hidden="true"><use href="#i-edit"/></svg></span><h2 style="margin:0">Refleksi</h2></div><p>1) Jelaskan jaringan komputer, manfaat, dan komponennya dengan contohmu sendiri. 2) Di mana kamu menemui LAN dan internet di sekolah atau rumah? 3) Tiga perangkat di sekitarmu memakai koneksi apa (kabel atau nirkabel)? 4) Bagian mana yang paling sulit, dan mengapa? 5) Jika merancang jaringan untuk satu ruangan, koneksi apa yang kamu pilih dan mengapa?</p><textarea class="in-t" id="rt" rows="7" style="width:100%" placeholder="Tulis refleksimu…"></textarea><p><b>Penilaian diri</b> (centang yang sudah bisa)</p><div class="btnrow" id="sa"></div><p><b>Komitmenku</b> (ketuk yang akan kamu lakukan)</p><div class="btnrow" id="kom"></div><div class="btnrow"><button class="btn" id="rsave">Simpan refleksi</button></div><div class="prog" id="progBox"></div></div></section><section class="pane" id="p-sumber" hidden><div class="card rv"><div class="ttl"><span class="ibub"><svg class="ic" aria-hidden="true"><use href="#i-link"/></svg></span><h2 style="margin:0">Sumber belajar</h2></div><div class="src"><div class="it"><a href="https://static-sc.cloudapp.web.id/content/pdf/bukuteks/kurikulum21/Informatika_BS_KLS_VIII_Rev.pdf" target="_blank" rel="noopener">Buku Siswa Informatika Kelas VIII</a><br><small>Kelanjutan: perangkat jaringan dan alamat IP</small></div><div class="it"><a href="https://rumah.pendidikan.go.id/ruang/murid" target="_blank" rel="noopener">Rumah Pendidikan · Ruang Murid</a><br><small>Sumber belajar resmi Kemendikdasmen</small></div><div class="it"><a href="https://technav.ieee.org/topic/internet/" target="_blank" rel="noopener">IEEE TechNav · Internet</a><br><small>Sumber dari file LD7-TP1 sebelumnya</small></div><div class="it"><a href="https://lmsspada.kemdikbud.go.id/pluginfile.php/183485/mod_resource/content/1/8%20-%20Internet%2C%20Pengamanan%20dan%20Etika.pdf" target="_blank" rel="noopener">LMS SPADA Kemdikbud · Internet, Pengamanan dan Etika</a><br><small>Sumber dari file LD7-TP1 sebelumnya</small></div><div class="it"><a href="https://lmsspada.kemdikbud.go.id/pluginfile.php/678423/mod_resource/content/1/PERT%203%20PHYSICAL%20LAYER.pdf" target="_blank" rel="noopener">LMS SPADA Kemdikbud · Physical Layer</a><br><small>Sumber dari file LD7-TP1 sebelumnya</small></div><div class="it"><a href="https://lmsspada.kemdiktisaintek.go.id/mod/page/view.php?id=146364" target="_blank" rel="noopener">LMS SPADA Kemdiktisaintek · Jaringan Nirkabel</a><br><small>Sumber dari file LD7-TP1 sebelumnya</small></div><div class="it"><a href="https://www.telkomsel.com/jelajah/jelajah-lifestyle/Mengenal-Jaringan-Nirkabel-Jenis-Kelebihannya" target="_blank" rel="noopener">Telkomsel · Mengenal Jaringan Nirkabel</a><br><small>Sumber dari file LD7-TP1 sebelumnya</small></div><div class="it"><a href="https://gramedia.com/literasi/jaringan-internet/" target="_blank" rel="noopener">Gramedia Literasi · Jaringan Internet</a><br><small>Sumber dari file LD7-TP1 sebelumnya</small></div><div class="it"><a href="https://binus.ac.id/semarang/information-systems/?p=514" target="_blank" rel="noopener">Binus · Internet sebagai Network of Networks</a><br><small>Sumber dari file LD7-TP1 sebelumnya</small></div><div class="it"><a href="https://buku.kemendikdasmen.go.id" target="_blank" rel="noopener">buku.kemendikdasmen.go.id</a><br><small>Sumber dari file LD7-TP1 sebelumnya</small></div><div class="it"><a href="https://belajar.id" target="_blank" rel="noopener">Rumah Pendidikan (belajar.id)</a><br><small>Sumber dari file LD7-TP1 sebelumnya</small></div><div class="it"><a href="https://bebras.or.id" target="_blank" rel="noopener">bebras.or.id</a><br><small>Sumber dari file LD7-TP1 sebelumnya</small></div><div class="it"><a href="https://www.csunplugged.org" target="_blank" rel="noopener">CS Unplugged</a><br><small>Sumber dari file LD7-TP1 sebelumnya</small></div></div><p><small>Sebagian tautan belum diuji langsung dan nomor bab dapat berbeda antaredisi buku; periksa sebelum dibagikan kepada murid.</small></p></div></section></main>
+<footer class="rv in"><b>LD7-TP1</b> · Herman Jaya, S.Pd. · SMP Negeri 4 Rantau Panjang</footer><div class="toast" id="toast"></div>
+<script>
+(function(){"use strict";var $=function(s,r){return(r||document).querySelector(s)},$$=function(s,r){return[].slice.call((r||document).querySelectorAll(s))};var K="ld7tp1.";
+function sg(k,d){try{var v=localStorage.getItem(K+k);return v===null?d:JSON.parse(v)}catch(e){return d}}function ss(k,v){try{localStorage.setItem(K+k,JSON.stringify(v))}catch(e){}}
+function toast(m){var t=$("#toast");t.textContent=m;t.classList.add("on");setTimeout(function(){t.classList.remove("on")},1800)}
+var th=sg("theme",null);if(th)document.documentElement.setAttribute("data-theme",th);
+$("#thm").onclick=function(){var d=document.documentElement.getAttribute("data-theme")==="dark"||(!document.documentElement.getAttribute("data-theme")&&matchMedia("(prefers-color-scheme: dark)").matches);var t=d?"light":"dark";document.documentElement.setAttribute("data-theme",t);ss("theme",t)};
+var P=[["diag","Diagnostik"],["p1","ITP-1"],["p2","ITP-2"],["p3","ITP-3"],["p4","ITP-4"],["pr1","Praktik 1"],["pr2","Praktik 2"],["pr3","Praktik 3"],["pr4","Praktik 4"],["pr5","Praktik 5"],["quiz","Latihan"],["ref","Refleksi"]],done=sg("done",{});
+function upd(){var n=P.filter(function(p){return done[p[0]]}).length;$("#hpTxt").textContent=n+" / "+P.length;$("#hpBar").style.width=n/P.length*100+"%";$("#progBox").innerHTML=P.map(function(p){return"<div class='r'><b>"+p[1]+"</b><span>"+(done[p[0]]?"✓":"–")+"</span></div>"}).join("")}
+function mark(k){if(!done[k]){done[k]=1;ss("done",done);upd();toast("Kemajuan tersimpan ✓")}}
+$("#hpTxt").parentNode.parentNode.querySelector(".row span").textContent="Kemajuan belajarmu";
+$$("[data-paham]").forEach(function(b){b.onclick=function(){mark("p"+b.dataset.paham);b.textContent="Sudah paham ✓"}});
+var T=["diagnostik","materi","praktik","latihan","refleksi","sumber"];
+function show(t){T.forEach(function(n){$("#p-"+n).hidden=n!==t});$$("#tabs button").forEach(function(b){b.setAttribute("aria-selected",b.dataset.t===t)});$$(".rv").forEach(function(e){e.classList.add("in")});window.scrollTo(0,0)}
+$$("#tabs button").forEach(function(b){b.onclick=function(){show(b.dataset.t)}});
+$$("[data-go]").forEach(function(a){a.onclick=function(e){e.preventDefault();var el=document.getElementById(a.dataset.go);if(el)el.scrollIntoView({behavior:"smooth"})}});
+setTimeout(function(){$$(".rv").forEach(function(e){e.classList.add("in")})},50);
+function mc(box,q,cb){var d=document.createElement("div");d.className="q";d.innerHTML="<div class='qt'>"+q.q+"</div><div class='ops'></div><div class='fb'></div>";var ops=$(".ops",d);q.o.forEach(function(t,i){var b=document.createElement("button");b.className="op";b.type="button";b.innerHTML="<span class='l'>"+"ABCD"[i]+"</span> "+t;b.onclick=function(){$$(".op",d).forEach(function(x,j){x.disabled=true;if(j===q.a)x.classList.add("right")});if(i!==q.a){b.classList.add("wrong");b.setAttribute("aria-pressed","true")}$(".fb",d).textContent=(i===q.a?"Benar. ":"Belum tepat. ")+q.e;cb(i===q.a)};ops.appendChild(b)});box.appendChild(d)}
+var DG=[{"q": "Wi-Fi sekolah adalah contoh…", "o": ["Kabel LAN", "Jaringan lokal nirkabel", "Internet itu sendiri", "Perangkat lunak"], "a": 1, "e": "Wi-Fi menyambungkan perangkat ke jaringan lokal secara nirkabel."}, {"q": "Manfaat utama jaringan komputer adalah…", "o": ["Mengganti baterai", "Berbagi sumber daya dan bertukar data", "Menambah memori", "Mengecilkan layar"], "a": 1, "e": "Contoh: berbagi printer, file, dan koneksi internet."}, {"q": "Perangkat yang menghubungkan LAN ke internet adalah…", "o": ["Switch", "Router", "Printer", "Mouse"], "a": 1, "e": "Router menghubungkan antarjaringan."}, {"q": "HP dihubungkan ke earphone tanpa kabel memakai…", "o": ["Bluetooth", "Kabel UTP", "Serat optik", "Modem kabel"], "a": 0, "e": "Bluetooth untuk jarak dekat."}, {"q": "Kabel UTP umumnya dipakai di…", "o": ["LAN berkabel", "Menara seluler", "Bluetooth", "Satelit"], "a": 0, "e": "UTP menghubungkan komputer ke switch."}],QZ=[{"q": "1. Perangkat yang menghubungkan LAN ke internet adalah…", "o": ["Router", "Printer", "Earphone", "Monitor"], "a": 0, "e": "Router menghubungkan antarjaringan."}, {"q": "2. Jaringan komputer terdiri atas…", "o": ["Perangkat keras saja", "Perangkat lunak saja", "Perangkat keras dan lunak", "Kabel saja"], "a": 2, "e": "Ada host, media, switch, router, juga sistem operasi, protokol, aplikasi."}, {"q": "3. Aturan komunikasi yang disepakati disebut…", "o": ["Protokol", "Host", "Paket", "Switch"], "a": 0, "e": "Contoh: TCP/IP dan HTTP."}, {"q": "4. Contoh <b>host</b> adalah…", "o": ["Router", "Laptop murid", "Kabel UTP", "Tiang menara"], "a": 1, "e": "Host adalah perangkat pengguna."}, {"q": "5. Jangkauan jaringan di satu gedung sekolah disebut…", "o": ["LAN", "WAN global", "Internet", "Intranet kota"], "a": 0, "e": "LAN: ruang, gedung, atau kampus."}, {"q": "6. HP tersambung Wi-Fi tetapi situs tidak terbuka. Penyebab paling mungkin…", "o": ["Router belum tersambung ke penyedia internet", "Layar kotor", "Bluetooth aktif", "Baterai penuh"], "a": 0, "e": "Wi-Fi bukan internet."}, {"q": "7. Koneksi nirkabel jarak dekat sekitar 10 m adalah…", "o": ["Kabel UTP", "Bluetooth", "Serat optik", "Seluler"], "a": 1, "e": "Bluetooth umum dipakai sekitar 10 m."}, {"q": "8. Jaringan seluler menjangkau lewat…", "o": ["Menara operator", "Kabel UTP", "Port USB", "Switch kelas"], "a": 0, "e": "Gelombang radio lewat menara."}, {"q": "9. Benar atau salah: kabel LAN cenderung lebih stabil daripada Wi-Fi.", "o": ["Benar", "Salah"], "a": 0, "e": "Kabel tidak mudah terganggu sinyal radio."}, {"q": "10. Benar atau salah: Wi-Fi dan internet adalah hal yang sama.", "o": ["Benar", "Salah"], "a": 1, "e": "Wi-Fi hanya cara menyambung ke jaringan lokal."}],CS={"o": ["Wi-Fi rumah tersambung, tetapi router belum tersambung ke penyedia internet", "Printer rusak total", "Kabel LAN putus di sekolah", "Bluetooth mati"], "a": 0, "e": "Mencetak berhasil (LAN aktif), video gagal (tidak ada jalur ke internet)."};var dn=0;
+DG.forEach(function(q){mc($("#diag"),q,function(){if(++dn===DG.length)mark("diag")})});
+var qn=0,qc=0;QZ.forEach(function(q){mc($("#quiz"),q,function(ok){sc(ok)})});
+mc($("#cs"),{q:"Penyebab <b>paling mungkin</b> masalah Dina adalah…",o:CS.o,a:CS.a,e:CS.e},function(){mark("p1")});
+function setq(b,txt){b.textContent=txt}
+function rows(id,items,labels,need,key){var box=$("#"+id),ok=0,dn=0,s=document.createElement("div");s.className="score";items.forEach(function(it){var r=document.createElement("div");r.className="q";r.innerHTML="<div class='qt'>"+it[0]+"</div><div class='ops'></div><div class='fb'></div>";labels.forEach(function(l,i){var b=document.createElement("button");b.className="op";b.type="button";b.textContent=l;b.onclick=function(){$$(".op",r).forEach(function(x){x.disabled=true});var g=i===it[1];if(g){b.classList.add("right");ok++}else{b.classList.add("wrong");b.setAttribute("aria-pressed","true");$$(".op",r)[it[1]].classList.add("right")}$(".fb",r).textContent=(g?"Benar. ":"Belum tepat. ")+it[2];dn++;s.textContent="Benar: "+ok+" / "+items.length;if(dn===items.length&&ok>=need)mark(key)};$(".ops",r).appendChild(b)});box.appendChild(r)});box.appendChild(s)}
+var CM=[["Host", "perangkat keras", "komputer, laptop, atau HP yang dipakai pengguna."], ["Media", "perangkat keras", "kabel atau gelombang radio pembawa data."], ["Switch", "perangkat keras", "menghubungkan perangkat dalam satu jaringan."], ["Router", "perangkat keras", "menghubungkan LAN ke jaringan lain, termasuk internet."], ["Protokol", "perangkat lunak", "aturan komunikasi, misalnya TCP/IP dan HTTP."], ["Aplikasi jaringan", "perangkat lunak", "peramban atau surel yang dipakai pengguna."]];var seen1={};CM.forEach(function(c,i){var b=document.createElement("button");b.className="btn ghost";b.type="button";b.textContent=c[0];b.onclick=function(){$("#po1 p").innerHTML="<b>"+c[0]+"</b> ("+c[1]+"): "+c[2];seen1[i]=1;var n=Object.keys(seen1).length;$("#ps1").textContent="Dibuka: "+n+" / "+CM.length;if(n===CM.length)mark("pr1")};$("#pc1").appendChild(b)});
+rows("pc2",[["Komputer lab memakai satu printer bersama", 0, "Satu ruang: LAN."], ["Membuka situs berita dari server luar negeri", 1, "Menjangkau banyak jaringan: internet."], ["Dua laptop berbagi file di satu ruangan", 0, "LAN."], ["Mengirim surel ke teman di kota lain", 1, "Lewat internet."], ["Wi-Fi rumah menyambungkan HP dan printer", 0, "LAN rumah."], ["Menonton video dari platform daring", 1, "Data dari internet."], ["Jaringan antarlantai satu gedung sekolah", 0, "Gedung: LAN."], ["Mencari bahan belajar lewat mesin pencari", 1, "Layanan internet."]],["LAN","Internet"],7,"pr2");
+var DS=[5,50,500,5000],CN=[["Kabel UTP", [1, 1, 0, 0]], ["Wi-Fi", [1, 0.5, 0, 0]], ["Bluetooth", [1, 0, 0, 0]], ["Seluler", [1, 1, 1, 1]]],seen3={};DS.forEach(function(d,i){var b=document.createElement("button");b.className="btn ghost";b.type="button";b.textContent=d+" m";b.onclick=function(){var h="<div class='tablebox'><table class='t'><tr><th>Koneksi</th><th>Pada "+d+" m</th></tr>";CN.forEach(function(c){var v=c[1][i];h+="<tr><td>"+c[0]+"</td><td>"+(v===1?"✓ umumnya bisa":v===0.5?"~ tergantung kondisi":"✗ biasanya tidak")+"</td></tr>"});$("#po3").innerHTML=h+"</table></div>";seen3[i]=1;var n=Object.keys(seen3).length;$("#ps3").textContent="Jarak dicoba: "+n+" / 4";if(n===4)mark("pr3")};$("#pc3").appendChild(b)});
+rows("pc4",[["Komputer lab tetap yang butuh stabil", 0, "Kabel LAN stabil."], ["Laptop murid di halaman sekolah", 1, "Wi-Fi memberi mobilitas."], ["HP ke earphone nirkabel", 2, "Bluetooth jarak dekat."], ["HP saat naik angkutan", 3, "Seluler lewat menara."], ["Server sekolah yang harus cepat dan andal", 0, "Kabel."], ["Tablet berpindah antarruang kelas", 1, "Wi-Fi."], ["Speaker nirkabel di meja yang sama", 2, "Bluetooth."], ["Mengirim pesan di desa tanpa Wi-Fi", 3, "Seluler."]],["Kabel LAN","Wi-Fi","Bluetooth","Seluler"],7,"pr4");
+var st={};function sim(){var w=$("#w1").checked,n=$("#w2").checked;$("#pW").style.opacity=w?1:.15;$("#pI").style.opacity=n?1:.15;$("#simout p").innerHTML=w&&n?"<b>Tersambung ke internet.</b> HP masuk LAN lewat router, dan router tersambung ke penyedia internet, sehingga situs terbuka.":w?"<b>Wi-Fi tersambung, tetapi internet tidak.</b> HP hanya masuk jaringan lokal. Situs luar tidak terbuka, tetapi printer lokal masih bisa dipakai.":n?"<b>Wi-Fi putus.</b> HP tidak masuk jaringan lokal sehingga tidak bisa memakai internet lewat router.":"<b>Semua putus.</b> Periksa Wi-Fi dan router.";st[w&&n?"a":w?"b":"c"]=1;if(st.a&&st.b&&st.c)mark("pr5")}
+$$("#w1,#w2").forEach(function(c){c.onchange=sim});sim();
+function sc(ok){qn++;if(ok)qc++;$("#qs").textContent="Skor: "+qc+" dari "+qn+" soal dijawab";if(qn===17){$("#qs").textContent+=" · "+Math.round(qc/17*100)+(qc/17>=0.75?" (tuntas)":" (ulangi bagian yang belum tepat)");mark("quiz")}}
+var QX={"multi": [{"q": "11. Pilih SEMUA yang termasuk perangkat keras jaringan.", "o": ["Switch", "Router", "Protokol TCP/IP", "Kabel UTP", "Peramban"], "a": [0, 1, 3], "e": "Protokol dan peramban adalah perangkat lunak."}, {"q": "12. Pilih SEMUA pernyataan yang benar tentang internet.", "o": ["Jaringan global dari banyak jaringan", "Memakai TCP/IP", "Sama dengan Wi-Fi", "Web adalah salah satu layanannya"], "a": [0, 1, 3], "e": "Wi-Fi bukan internet."}, {"q": "13. Pilih SEMUA koneksi nirkabel.", "o": ["Wi-Fi", "Bluetooth", "Kabel UTP", "Seluler", "Serat optik"], "a": [0, 1, 3], "e": "UTP dan serat optik adalah media kabel."}], "match": {"q": "14. Jodohkan perangkat dengan fungsinya.", "p": [["Switch", "Menghubungkan perangkat dalam satu jaringan"], ["Router", "Menghubungkan LAN ke internet"], ["Protokol", "Aturan komunikasi"], ["Host", "Perangkat pengguna"]]}, "order": {"q": "15. Urutkan alur data dari HP ke situs (1 = pertama).", "it": ["HP", "Router", "Penyedia internet", "Server situs"]}, "fill": [{"q": "16. Perkiraan jangkauan Bluetooth: … meter.", "a": 10, "e": "Sekitar 10 m."}, {"q": "17. Kabel UTP umumnya hingga sekitar … meter per segmen.", "a": 100, "e": "Sekitar 100 m."}]},qx=$("#qx");
+QX.multi.forEach(function(q){var d=document.createElement("div");d.className="q";d.innerHTML="<div class='qt'>"+q.q+"</div><div class='ops'></div><div class='fb'></div>";var cb=[];q.o.forEach(function(t,i){var l=document.createElement("label");l.className="op";l.innerHTML="<input type='checkbox'> "+t;cb.push(l.firstChild);$(".ops",d).appendChild(l)});var bt=document.createElement("button");bt.className="btn";bt.type="button";bt.textContent="Periksa";bt.onclick=function(){var g=cb.every(function(c,i){return c.checked===(q.a.indexOf(i)>=0)});cb.forEach(function(c){c.disabled=true});bt.disabled=true;$(".fb",d).textContent=(g?"Benar. ":"Belum tepat. ")+q.e;sc(g)};d.appendChild(bt);qx.appendChild(d)});
+(function(){var m=QX.match,d=document.createElement("div");d.className="q";d.innerHTML="<div class='qt'>"+m.q+"</div><div class='fb'></div>";var defs=m.p.map(function(p){return p[1]}).slice().reverse(),sel=[];m.p.forEach(function(p){var r=document.createElement("div");r.style.margin=".3rem 0";r.innerHTML="<b>"+p[0]+"</b> → ";var s=document.createElement("select");s.innerHTML="<option value=''>pilih…</option>"+defs.map(function(x){return"<option>"+x+"</option>"}).join("");sel.push(s);r.appendChild(s);d.appendChild(r)});var bt=document.createElement("button");bt.className="btn";bt.type="button";bt.textContent="Periksa";bt.onclick=function(){var g=sel.every(function(s,i){return s.value===m.p[i][1]});bt.disabled=true;$(".fb",d).textContent=g?"Benar semua.":"Belum tepat. Kunci: "+m.p.map(function(p){return p[0]+" = "+p[1]}).join("; ");sc(g)};d.appendChild(bt);qx.appendChild(d)})();
+(function(){var o=QX.order,d=document.createElement("div");d.className="q";d.innerHTML="<div class='qt'>"+o.q+"</div><div class='fb'></div>";var idx=[2,0,3,1],sel=[];idx.forEach(function(i){var r=document.createElement("div");r.style.margin=".3rem 0";var s=document.createElement("select");s.innerHTML="<option value=''>no.</option><option>1</option><option>2</option><option>3</option><option>4</option>";sel.push([s,i]);r.appendChild(s);r.appendChild(document.createTextNode(" "+o.it[i]));d.appendChild(r)});var bt=document.createElement("button");bt.className="btn";bt.type="button";bt.textContent="Periksa";bt.onclick=function(){var g=sel.every(function(x){return +x[0].value===x[1]+1});bt.disabled=true;$(".fb",d).textContent=g?"Benar.":"Belum tepat. Urutan: "+o.it.join(" → ");sc(g)};d.appendChild(bt);qx.appendChild(d)})();
+QX.fill.forEach(function(q){var d=document.createElement("div");d.className="q";d.innerHTML="<div class='qt'>"+q.q+"</div><input class='in-t' type='number' style='width:8rem'> <button class='btn' type='button'>Periksa</button><div class='fb'></div>";var bt=$("button",d),ip=$("input",d);bt.onclick=function(){if(ip.value==="")return;var g=+ip.value===q.a;bt.disabled=true;ip.disabled=true;$(".fb",d).textContent=(g?"Benar. ":"Belum tepat. ")+q.e;sc(g)};qx.appendChild(d)});
+var SV=["Aku sudah dapat menjelaskan jaringan komputer dan komponennya.","Aku dapat membedakan LAN dan internet.","Aku dapat memilih koneksi yang tepat untuk suatu kebutuhan."];SV.forEach(function(q){var d=document.createElement("div");d.className="q";d.innerHTML="<div class='qt'>"+q+"</div><div class='ops'></div>";["Ya, sudah","Sebagian","Belum"].forEach(function(l){var b=document.createElement("button");b.className="op";b.type="button";b.textContent=l;b.onclick=function(){$$(".op",d).forEach(function(x){x.classList.remove("sel")});b.classList.add("sel")};$(".ops",d).appendChild(b)});$("#surv").appendChild(d)});
+var GL=[["Jaringan komputer", "Dua perangkat atau lebih yang terhubung untuk bertukar data dan berbagi sumber daya."], ["Host", "Perangkat pengguna yang terhubung ke jaringan."], ["Protokol", "Aturan komunikasi yang disepakati agar perangkat saling mengerti."], ["Switch", "Menghubungkan perangkat dalam satu jaringan lokal."], ["Router", "Menghubungkan antarjaringan, misalnya LAN ke internet."], ["LAN", "Jaringan lokal berjangkauan terbatas: ruang, gedung, kampus."], ["Internet", "Jaringan global dari jaringan-jaringan yang memakai TCP/IP."], ["World Wide Web", "Layanan halaman web di atas internet, diakses lewat peramban."], ["Paket", "Potongan kecil data yang dikirim lewat jaringan."], ["Kabel UTP", "Kabel jaringan berpilin; umumnya sekitar 100 m per segmen."], ["Wi-Fi", "Koneksi nirkabel jaringan lokal lewat gelombang radio (IEEE 802.11)."], ["Bluetooth", "Koneksi nirkabel jarak dekat, sekitar 10 m."], ["Jaringan seluler", "Koneksi nirkabel lewat menara operator untuk jangkauan luas."]],gi=0,gf=false;function gs(){$("#fc").textContent=gf?GL[gi][1]:GL[gi][0];$("#fn").textContent=(gi+1)+" / "+GL.length}$("#fc").onclick=function(){gf=!gf;gs()};$("#fp").onclick=function(){gi=(gi+GL.length-1)%GL.length;gf=false;gs()};$("#fx").onclick=function(){gi=(gi+1)%GL.length;gf=false;gs()};gs();
+var SA=["Menjelaskan jaringan komputer dan komponennya","Membedakan LAN dan internet","Menyebutkan jenis koneksi kabel dan nirkabel","Memilih koneksi sesuai kebutuhan"],KM=["Memeriksa jenis koneksi di rumah","Menjelaskan Wi-Fi bukan internet kepada keluarga","Memilih Wi-Fi tepercaya"],sa=[],km=[];
+SA.forEach(function(x){var l=document.createElement("label");l.innerHTML="<input type='checkbox'> "+x+" ";sa.push(l.firstChild);$("#sa").appendChild(l)});
+KM.forEach(function(x){var b=document.createElement("button");b.className="op";b.type="button";b.textContent=x;b.onclick=function(){b.classList.toggle("sel")};km.push(b);$("#kom").appendChild(b)});
+
+$("#rt").value=sg("ref","");$("#rsave").onclick=function(){ss("ref",$("#rt").value);if($("#rt").value.trim())mark("ref");toast("Refleksi tersimpan")};upd();
+})();
+</script></body></html>

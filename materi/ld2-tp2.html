@@ -1,0 +1,1360 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>LD2-TP2 Menilai Kredibilitas Sumber Informasi</title>
+<meta name="claude:search" content="Materi ajar interaktif Informatika Kelas VII tentang menilai kredibilitas sumber informasi digital. Murid mengerjakan diagnostik, membaca materi, berlatih membedah halaman web dan membaca lateral, menjawab latihan, lalu refleksi. Modul literasi digital LD2-TP2.">
+<meta name="description" content="Materi ajar interaktif Informatika Kelas VII (Fase D): menilai kredibilitas sumber informasi digital secara kritis.">
+<meta name="author" content="Herman Jaya, S.Pd., SMP Negeri 4 Rantau Panjang">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231F4E79'/%3E%3Cpath d='M8 17l6 6 11-13' fill='none' stroke='%23FFC857' stroke-width='4'/%3E%3C/svg%3E">
+<style>
+:root{
+  --fs:10pt;
+  --bg:#F1F5FA;--surface:#FFFFFF;--fg:#17222E;--muted:#4F5E6E;--line:#D1DBE6;--line2:#B0BFCF;
+  --navy:#1F4E79;--accent:#C9561A;--blue:#1F6FD0;--good:#1D7A3C;--bad:#B8321F;--gold:#9A5F08;--purple:#6B3FA0;
+  --doc:#1F5FA8;--sheet:#1D7A3C;--slide:#C9561A;
+  --t-navy:#E6EFF8;--t-orange:#FDEBDD;--t-blue:#DCEBFA;--t-green:#DDF2E3;--t-purple:#EDE3F7;--t-bad:#FBE3DF;--t-gold:#FFF3D6;
+  --t-doc:#DCE9F8;--t-sheet:#DDF2E3;--t-slide:#FDEBDD;
+  --head:#E5EBF1;--btn:#1F4E79;--btn-fg:#FFFFFF;--hero:#1F4E79;--hero2:#16395B;--hero-fg:#FFFFFF;--hero-sub:#CFE0F1;
+  --code-bg:#E9EEF4;--focus:#E8702A;--shadow:0 2px 12px rgba(20,40,70,.09);
+  --font:Calibri,Carlito,"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,"Liberation Sans",sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0F141B;--surface:#171F29;--fg:#E7ECF3;--muted:#9BA8BA;--line:#2D3846;--line2:#44536A;
+    --navy:#8EBBE8;--accent:#F28F52;--blue:#74AEF2;--good:#62C885;--bad:#F27D6C;--gold:#E8B54C;--purple:#B79BE6;
+    --doc:#78B0F0;--sheet:#62C885;--slide:#F28F52;
+    --t-navy:#1C2938;--t-orange:#3A2A1F;--t-blue:#1B3250;--t-green:#1B3426;--t-purple:#2E2641;--t-bad:#3D2321;--t-gold:#3A3017;
+    --t-doc:#1B3250;--t-sheet:#1B3426;--t-slide:#3A2A1F;
+    --head:#212B37;--btn:#2F6AA3;--hero:#173352;--hero2:#0F2338;--hero-sub:#B7CCE3;--code-bg:#212B37;--focus:#F28F52;--shadow:none;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0F141B;--surface:#171F29;--fg:#E7ECF3;--muted:#9BA8BA;--line:#2D3846;--line2:#44536A;
+  --navy:#8EBBE8;--accent:#F28F52;--blue:#74AEF2;--good:#62C885;--bad:#F27D6C;--gold:#E8B54C;--purple:#B79BE6;
+  --doc:#78B0F0;--sheet:#62C885;--slide:#F28F52;
+  --t-navy:#1C2938;--t-orange:#3A2A1F;--t-blue:#1B3250;--t-green:#1B3426;--t-purple:#2E2641;--t-bad:#3D2321;--t-gold:#3A3017;
+  --t-doc:#1B3250;--t-sheet:#1B3426;--t-slide:#3A2A1F;
+  --head:#212B37;--btn:#2F6AA3;--hero:#173352;--hero2:#0F2338;--hero-sub:#B7CCE3;--code-bg:#212B37;--focus:#F28F52;--shadow:none;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{font-size:var(--fs);-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:62px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 1rem/1.62 var(--font);
+  padding:0 max(14px,env(safe-area-inset-right,0px)) 60px max(14px,env(safe-area-inset-left,0px));overflow-wrap:break-word}
+.wrap{max-width:940px;margin:0 auto}
+h1,h2,h3,h4{margin:0;font-family:var(--font);text-wrap:balance;line-height:1.25}
+h1{font-size:1.85rem;color:var(--hero-fg)}
+h2{font-size:1.3rem;color:var(--navy);margin-bottom:.5rem}
+h3{font-size:1.1rem;color:var(--navy);margin:1rem 0 .4rem}
+h4{font-size:1.02rem;color:var(--navy)}
+p{margin:0 0 .6rem}
+b,strong{font-weight:700}
+small,.small{font-size:.88rem;color:var(--muted)}
+a{color:var(--blue)}
+code,.k{font-family:Consolas,"Liberation Mono",monospace;font-size:.92em;background:var(--code-bg);color:var(--navy);padding:0 .3rem;border-radius:4px;white-space:nowrap}
+kbd{font-family:inherit;font-size:.86rem;font-weight:700;background:var(--surface);border:1.5px solid var(--line2);border-bottom-width:3px;border-radius:6px;padding:0 6px;color:var(--navy);white-space:nowrap}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.ic{width:1.25em;height:1.25em;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.25em;flex:none}
+ul,ol{margin:.3rem 0 .6rem;padding-left:1.3rem}
+li{margin:.2rem 0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ===== hero ===== */
+.hero{background:linear-gradient(135deg,var(--hero) 0%,var(--hero2) 100%);color:var(--hero-fg);margin:0 calc(-1 * max(14px,env(safe-area-inset-left,0px)));padding:24px max(14px,env(safe-area-inset-left,0px)) 20px;border-bottom:4px solid var(--accent);position:relative;overflow:hidden}
+.hero .in{max-width:940px;margin:0 auto;position:relative;z-index:1}
+.hero .txt{max-width:560px;position:relative;z-index:2}
+.hart{position:absolute;right:-10px;top:6px;width:min(340px,38%);pointer-events:none;z-index:0}
+@media (max-width:700px){.hart{opacity:.28;width:70%;right:-30px;top:60px}}
+.eyebrow{font-size:.84rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--hero-sub);margin:0 0 .4rem;padding-right:50px}
+.hero .tp{margin:.7rem 0 0;color:var(--hero-fg);font-size:1.04rem}
+.hero .sub{color:var(--hero-sub);margin-top:.5rem;font-size:.94rem}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.chips span{font-size:.82rem;font-weight:700;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.12);border-radius:999px;padding:1px 11px}
+.tools{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.tools button{min-height:42px;padding:0 14px;border:1.5px solid rgba(255,255,255,.55);background:rgba(255,255,255,.12);color:#fff;border-radius:8px;font-weight:700;display:inline-flex;align-items:center;gap:6px}
+.tools button:hover{background:rgba(255,255,255,.24)}
+.heroprog{margin-top:14px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);border-radius:10px;padding:10px 12px;max-width:520px}
+.heroprog .row{display:flex;justify-content:space-between;gap:8px;font-weight:700;font-size:.94rem}
+.heroprog .bar{background:rgba(255,255,255,.25);margin-top:6px}
+.heroprog .bar i{background:#FFC857}
+.thm{position:absolute;right:0;top:0;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.14);color:var(--hero-fg);cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:3}
+.thm .ic{width:20px;height:20px}
+.fl1{animation:fl 6s ease-in-out infinite}.fl2{animation:fl 7s ease-in-out -2s infinite}.fl3{animation:fl 8s ease-in-out -4s infinite}
+@keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.blink{animation:bl 1.1s steps(2) infinite}
+@keyframes bl{50%{opacity:0}}
+
+/* ===== tabs ===== */
+nav.tabs{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);margin:0 calc(-1 * max(14px,env(safe-area-inset-left,0px)));padding:0 max(14px,env(safe-area-inset-left,0px))}
+nav.tabs .in{max-width:940px;margin:0 auto;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+nav.tabs .in::-webkit-scrollbar{display:none}
+nav.tabs button{display:inline-flex;align-items:center;gap:6px;padding:0 13px;min-height:50px;background:none;border:0;border-bottom:3px solid transparent;color:var(--muted);font-weight:700;white-space:nowrap}
+nav.tabs button[aria-selected="true"]{color:var(--navy);border-bottom-color:var(--accent)}
+nav.tabs button:hover{color:var(--navy)}
+#rbar{position:fixed;left:0;top:0;height:3px;width:0;background:var(--accent);z-index:50}
+main{padding-top:16px}
+section.pane[hidden]{display:none}
+section.pane{animation:pin .35s ease}
+@keyframes pin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* ===== kartu & komponen dasar ===== */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:15px 17px;margin-bottom:15px;box-shadow:var(--shadow)}
+.card.itp{border-left:6px solid var(--navy)}
+.card.lab{border-left:6px solid var(--accent)}
+.card.doc{border-left:6px solid var(--doc)}.card.sheet{border-left:6px solid var(--sheet)}.card.slide{border-left:6px solid var(--slide)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.ttl{display:flex;gap:10px;align-items:center}
+.ibub{width:40px;height:40px;border-radius:12px;background:var(--t-navy);color:var(--navy);display:grid;place-items:center;flex:none}
+.ibub .ic{width:23px;height:23px}
+.ibub.o{background:var(--t-orange);color:var(--accent)}.ibub.g{background:var(--t-green);color:var(--good)}.ibub.p{background:var(--t-purple);color:var(--purple)}.ibub.d{background:var(--t-doc);color:var(--doc)}
+.pill{display:inline-block;font-size:.8rem;font-weight:700;padding:1px 9px;border-radius:12px;background:var(--t-navy);color:var(--navy)}
+.pill.ok{background:var(--t-green);color:var(--good)}.pill.o{background:var(--t-orange);color:var(--accent)}.pill.d{background:var(--t-doc);color:var(--doc)}
+.btn{min-height:42px;background:var(--btn);color:var(--btn-fg);border:0;border-radius:9px;padding:0 15px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:transform .12s,filter .12s}
+.btn:hover{filter:brightness(1.1)}.btn:active{transform:scale(.97)}
+.btn.ghost{background:transparent;color:var(--navy);border:1.5px solid var(--line2)}
+.btn.small{min-height:38px;padding:0 11px;font-size:.9rem}
+.btn.warn{background:var(--accent);color:#fff}
+.btn[aria-pressed="true"]{background:var(--good);color:#fff}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.tablebox{overflow-x:auto;margin:6px 0 10px;-webkit-overflow-scrolling:touch}
+table.t{border-collapse:collapse;width:100%;min-width:300px}
+table.t th,table.t td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+table.t th{background:var(--head)}
+table.t td.n{text-align:right}table.t td.c{text-align:center}
+.callout{border-left:5px solid var(--accent);background:var(--t-orange);padding:9px 13px;border-radius:0 9px 9px 0;margin:10px 0}
+.callout.blue{border-left-color:var(--blue);background:var(--t-blue)}
+.callout.green{border-left-color:var(--good);background:var(--t-green)}
+.callout.gold{border-left-color:var(--gold);background:var(--t-gold)}
+.callout.purple{border-left-color:var(--purple);background:var(--t-purple)}
+.callout b.h{display:block;margin-bottom:2px}
+.callout>*:last-child{margin-bottom:0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:8px 0}
+.kc{border:1px solid var(--line);border-top:4px solid var(--c,var(--navy));border-radius:11px;padding:10px 12px;background:var(--surface)}
+.kc>b{display:block;color:var(--c,var(--navy));margin-bottom:2px}
+.kc p{margin:0;font-size:.96rem}
+.kc .ex{display:block;font-size:.88rem;color:var(--muted);margin-top:4px}
+.c-blue{--c:var(--doc)}.c-green{--c:var(--sheet)}.c-gold{--c:var(--gold)}.c-red{--c:var(--bad)}.c-orange{--c:var(--slide)}.c-navy{--c:var(--navy)}.c-purple{--c:var(--purple)}
+
+/* accordion */
+details.acc{background:var(--surface);border:1px solid var(--line);border-radius:11px;margin:10px 0;overflow:hidden}
+details.acc>summary{list-style:none;display:flex;align-items:center;gap:8px;padding:0 14px;min-height:48px;font-weight:700;cursor:pointer}
+details.acc>summary::-webkit-details-marker{display:none}
+details.acc>summary::after{content:"";margin-left:auto;width:9px;height:9px;border-right:3px solid var(--muted);border-bottom:3px solid var(--muted);transform:rotate(45deg);transition:transform .2s;flex:none;margin-right:3px}
+details.acc[open]>summary::after{transform:rotate(-135deg)}
+details.acc[open]>summary{border-bottom:1px solid var(--line)}
+details.acc>.body{padding:10px 14px 12px}
+details.acc>.body>*:first-child{margin-top:0}details.acc>.body>*:last-child{margin-bottom:0}
+details.ans{border-left:5px solid var(--good);background:var(--t-green)}
+details.ans .ic{color:var(--good)}
+details.ref{border-left:5px solid var(--blue);background:var(--t-blue)}
+details.ref .ic{color:var(--blue)}
+.accbar{display:flex;gap:8px;justify-content:flex-end;margin:4px 0}
+
+/* peta konsep (HTML) */
+.cmap{display:flex;flex-direction:column;gap:10px;margin:8px 0}
+.cm-root{text-align:center;background:var(--navy);color:var(--surface);border-radius:12px;padding:10px;font-weight:700}
+.cm-br{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.cm-b{border:2px solid var(--c);border-radius:12px;padding:10px 12px;background:var(--surface)}
+.cm-b h4{color:var(--c)}
+.cm-b ul{margin:.3rem 0 .4rem;padding-left:1.1rem}
+.cm-b a{font-size:.88rem;font-weight:700;cursor:pointer}
+
+/* peta pikiran SVG */
+.svgbox{margin:8px 0;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.svgbox svg{display:block;margin:0 auto;max-width:100%;height:auto}
+.svgbox.min svg{min-width:600px}
+.svgbox text{font:600 13px var(--font);fill:var(--fg);text-anchor:middle}
+.svgbox text.s{font-size:11.5px;font-weight:500;fill:var(--muted)}
+.svgbox text.h{font-weight:800}
+.mm .ln{fill:none;stroke-width:2.5;opacity:.55;transition:opacity .2s,stroke-width .2s}
+.mm .nd{cursor:pointer;outline:none}
+.mm .nd rect{stroke-width:2;fill:var(--surface);transition:fill .2s,transform .2s}
+.mm .nd text{font-size:12.5px;pointer-events:none}
+.mm .nd:hover rect,.mm .nd:focus-visible rect{fill:var(--t-gold)}
+.mm .nd.on rect{fill:var(--t-orange);stroke-width:3}
+.mm .dim{opacity:.28}
+.mm .nd.main rect{fill:var(--c);stroke:var(--c)}
+.mm .nd.main text{fill:#fff;font-weight:800;font-size:13.5px}
+.mm .root circle{fill:var(--navy);stroke:var(--accent);stroke-width:4}
+.mm .root text{fill:#fff;font-weight:800;font-size:13.5px}
+.mminfo{border:1.5px solid var(--navy);background:var(--t-navy);border-radius:11px;padding:9px 13px;min-height:4.6em}
+.mminfo b.t{color:var(--navy)}
+
+/* anatomi jendela */
+.win .wbg{fill:var(--surface);stroke:var(--line2);stroke-width:2}
+.win .wbar{fill:var(--c0,var(--doc))}
+.win .wtab{fill:var(--head)}
+.win .wrib{fill:var(--t-navy);stroke:var(--line)}
+.win .wpg{fill:#fff;stroke:var(--line2)}
+.win .wgray{fill:var(--head)}
+.win .wln{stroke:var(--line2);stroke-width:3;stroke-linecap:round}
+.win .wtx{font:600 10.5px var(--font);fill:var(--fg);text-anchor:start}
+.win .wtx.c{text-anchor:middle}
+.win .wtx.r{text-anchor:end}
+.win .wtx.w{fill:#fff}
+.win .wtx.g{fill:var(--muted);font-weight:500}
+.win .cell{fill:var(--surface);stroke:var(--line2)}
+.win .hdr{fill:var(--head);stroke:var(--line2)}
+.win .hs{cursor:pointer;outline:none}
+.win .hs rect.hit{fill:transparent;stroke:transparent;stroke-width:3;rx:5;transition:.2s}
+.win .hs:hover rect.hit,.win .hs:focus-visible rect.hit{fill:rgba(232,112,42,.15);stroke:var(--accent)}
+.win .hs.on rect.hit{fill:rgba(232,112,42,.22);stroke:var(--accent);stroke-dasharray:6 3;animation:dash 1s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-18}}
+.win .bdg{fill:var(--accent)}
+.win .bdgt{font:800 11px var(--font);fill:#fff;text-anchor:middle}
+
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.seg button{min-height:40px;padding:0 13px;border:1.5px solid var(--line2);border-radius:20px;background:var(--surface);font-weight:700;color:var(--navy);display:inline-flex;align-items:center;gap:6px}
+.seg button[aria-pressed="true"]{background:var(--navy);color:var(--surface);border-color:var(--navy)}
+.seg button.d[aria-pressed="true"]{background:var(--doc);border-color:var(--doc);color:#fff}
+.seg button.s[aria-pressed="true"]{background:var(--sheet);border-color:var(--sheet);color:#fff}
+.seg button.p[aria-pressed="true"]{background:var(--slide);border-color:var(--slide);color:#fff}
+[data-theme="dark"] .seg button[aria-pressed="true"].d,[data-theme="dark"] .seg button[aria-pressed="true"].s,[data-theme="dark"] .seg button[aria-pressed="true"].p{color:#0F141B}
+.dayinfo{border:1.5px solid var(--navy);background:var(--t-navy);border-radius:11px;padding:8px 13px;min-height:5em}
+.dayinfo b.t{color:var(--navy)}
+.tag{display:inline-block;font-size:.76rem;font-weight:800;border-radius:999px;padding:1px 9px;margin-right:4px}
+.tag.d{background:var(--t-doc);color:var(--doc)}.tag.s{background:var(--t-sheet);color:var(--sheet)}.tag.p{background:var(--t-slide);color:var(--slide)}
+
+/* tiga pilar */
+.pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:10px 0}
+.pil{border:1px solid var(--line);border-top:6px solid var(--c);border-radius:13px;padding:12px 14px;background:var(--surface);transition:transform .2s,box-shadow .2s}
+.pil:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.pil .big{display:flex;gap:10px;align-items:center;margin-bottom:6px}
+.pil .big svg{width:46px;height:46px;flex:none}
+.pil h4{color:var(--c)}
+.pil ul{padding-left:1.1rem;margin:.3rem 0}
+
+/* alur kerja */
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:8px;margin:8px 0}
+.step{border:1.5px solid var(--navy);border-radius:11px;padding:8px;background:var(--t-navy);text-align:center;font-size:.94rem}
+.step .n{width:27px;height:27px;border-radius:50%;background:var(--navy);color:var(--surface);font-weight:700;display:flex;align-items:center;justify-content:center;margin:0 auto 4px}
+.step b{display:block;color:var(--navy)}
+.step.o{border-color:var(--accent);background:var(--t-orange)}.step.o .n{background:var(--accent)}.step.o b{color:var(--accent)}
+.step.g{border-color:var(--good);background:var(--t-green)}.step.g .n{background:var(--good)}.step.g b{color:var(--good)}
+.flowsvg .arr{fill:none;stroke:var(--accent);stroke-width:4;stroke-dasharray:10 8;animation:dash 1.2s linear infinite;stroke-linecap:round}
+.flowsvg .box{stroke-width:3;fill:var(--surface)}
+.flowsvg text{font:700 13px var(--font);fill:var(--fg);text-anchor:middle}
+.flowsvg text.s{font:500 11.5px var(--font);fill:var(--muted)}
+
+/* timeline TM */
+.tl{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:8px 0}
+.tl .tm{border:1.5px solid var(--line2);border-radius:12px;padding:10px 12px;background:var(--surface);position:relative}
+.tl .tm.now{border-color:var(--accent);background:var(--t-orange)}
+.tl .tm b.n{display:inline-block;background:var(--navy);color:var(--surface);border-radius:8px;padding:0 9px;margin-bottom:4px}
+.tl .tm.now b.n{background:var(--accent);color:#fff}
+
+/* perbandingan */
+.cmpgrid th.hd{white-space:nowrap}
+table.t td.yes{color:var(--good);font-weight:700}
+table.t td.no{color:var(--bad);font-weight:700}
+
+/* tipe data / chips */
+.dataraw{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.dataraw span{background:var(--t-navy);border:1.5px solid var(--navy);border-radius:8px;padding:2px 12px;font-weight:700}
+.info{display:none;background:var(--t-green);border:2px solid var(--good);border-radius:10px;padding:8px 12px;margin-top:6px}
+.info.show{display:block}
+.status{margin:8px 0;padding:8px 12px;border-radius:9px;background:var(--t-navy);display:grid;gap:2px;min-height:3.2em}
+.msg{margin-top:6px;padding:7px 11px;border-radius:9px;background:var(--t-bad);display:none}
+.msg.show{display:block}.msg.okk{background:var(--t-green)}
+.note{background:var(--t-orange);border:2px dashed var(--accent);border-radius:10px;padding:10px 12px;font-style:italic}
+
+/* kartu hafalan */
+.fc{perspective:1000px;margin:10px 0}
+.fcard{position:relative;display:block;width:100%;min-height:210px;transform-style:preserve-3d;transition:transform .55s;cursor:pointer;text-align:center;background:none;border:0;padding:0}
+.fcard.flip{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:15px;padding:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border:2px solid var(--navy);overflow:auto}
+.face.front{background:var(--surface)}
+.face.front .term{font-size:1.6rem;font-weight:800;color:var(--navy)}
+.face.back{background:var(--navy);color:var(--surface);transform:rotateY(180deg)}
+.face .hint{font-size:.86rem;color:var(--muted)}
+.face.back .ex{font-size:.92rem;opacity:.92}
+.fcnav{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.fcnav .btn{flex:1 1 90px}
+
+/* ===== praktik umum ===== */
+.fld{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin:8px 0}
+.fld label{display:flex;flex-direction:column;gap:3px;font-weight:700;font-size:.9rem;color:var(--muted)}
+.fld input,.fld select,.in-t{min-height:42px;border:1.5px solid var(--line2);border-radius:8px;padding:0 10px;background:var(--surface);color:var(--fg)}
+textarea.in-t{min-height:80px;width:100%;padding:8px 10px;line-height:1.5;resize:vertical}
+.tin{width:100%;min-width:0;min-height:40px;border:1.5px solid var(--line2);border-radius:6px;padding:0 8px;background:var(--surface);text-align:left}
+.tin.ok{border-color:var(--good);background:var(--t-green)}.tin.no{border-color:var(--bad);background:var(--t-bad)}
+.bar{height:10px;background:var(--head);border-radius:5px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--good);width:0;transition:width .35s}
+.chal{list-style:none;padding:0;margin:8px 0}
+.chal li{display:flex;gap:8px;align-items:flex-start;padding:6px 10px;border:1px solid var(--line);border-radius:9px;margin:4px 0;background:var(--surface);transition:background .25s,border-color .25s}
+.chal .ck{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid var(--line2);display:flex;align-items:center;justify-content:center;color:transparent;margin-top:1px;transition:.25s}
+.chal .ck .ic{width:14px;height:14px;stroke-width:3.5}
+.chal li.done{background:var(--t-green);border-color:var(--good)}
+.chal li.done .ck{background:var(--good);border-color:var(--good);color:#fff;transform:scale(1.1)}
+.chal li.bonus .tx::before{content:"\2605  ";color:var(--gold)}
+.labgrid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(220px,1fr);gap:14px;align-items:start}
+@media (max-width:760px){.labgrid{grid-template-columns:1fr}}
+.donebadge{display:none}.card.isdone .donebadge{display:inline-block}
+
+/* editor dokumen */
+.dtool{display:flex;gap:4px;flex-wrap:wrap;background:var(--t-doc);border:1px solid var(--line2);border-radius:10px 10px 0 0;padding:6px;border-bottom:0}
+.dtool button{min-width:40px;min-height:38px;border:1.5px solid var(--line2);border-radius:7px;background:var(--surface);color:var(--fg);font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:0 8px}
+.dtool button:hover{border-color:var(--doc)}
+.dtool button.act{background:var(--doc);color:#fff;border-color:var(--doc)}
+.dtool .sp{width:1px;background:var(--line2);margin:2px 3px}
+.dpage{background:var(--head);border:1px solid var(--line2);border-radius:0 0 10px 10px;padding:12px;max-height:520px;overflow:auto}
+.dpaper{background:#fff;color:#111;min-height:340px;max-width:620px;margin:0 auto;padding:22px 26px;border-radius:3px;box-shadow:0 2px 10px rgba(0,0,0,.2);font-family:Calibri,Carlito,"Segoe UI",sans-serif;font-size:11pt;line-height:1.5;outline:none}
+.dpaper:focus{box-shadow:0 0 0 3px var(--focus),0 2px 10px rgba(0,0,0,.2)}
+.dpaper h1{font-size:1.6rem;color:#1F3864;margin:0 0 .5rem}
+.dpaper h2{font-size:1.25rem;color:#2F5496;margin:.8rem 0 .3rem}
+.dpaper table{border-collapse:collapse;width:100%;margin:.5rem 0}
+.dpaper td,.dpaper th{border:1px solid #888;padding:4px 8px}
+.dpaper p{color:#111}
+.dstat{display:flex;gap:12px;flex-wrap:wrap;font-size:.86rem;color:var(--muted);padding:5px 4px}
+
+/* spreadsheet */
+.fbar{display:flex;gap:6px;align-items:center;margin:6px 0}
+.fbar .nb{width:76px;text-align:center;font-weight:700;color:var(--sheet);min-height:38px;border:1.5px solid var(--line2);border-radius:6px;background:var(--surface);padding:0 4px}
+.fbar .fx{font-weight:800;font-style:italic;color:var(--sheet);padding:0 4px}
+.fbar input.fi{flex:1;min-width:0;min-height:38px;border:1.5px solid var(--line2);border-radius:6px;padding:0 9px;background:var(--surface);font-family:Consolas,"Liberation Mono",monospace;font-size:.95rem}
+.sheetbox{overflow:auto;border:1px solid var(--line2);border-radius:8px;background:var(--surface);max-height:420px;-webkit-overflow-scrolling:touch}
+table.sh{border-collapse:collapse;font-size:.94rem;width:100%}
+table.sh th{background:var(--head);border:1px solid var(--line2);font-weight:700;color:var(--muted);padding:2px 6px;position:sticky;top:0;z-index:1;min-width:76px}
+table.sh th.rh{position:sticky;left:0;z-index:2;min-width:34px;width:34px;text-align:center}
+table.sh th.on{background:var(--t-sheet);color:var(--sheet)}
+table.sh td{border:1px solid var(--line);padding:0;height:34px}
+table.sh td input{width:100%;height:100%;min-height:32px;border:0;background:transparent;padding:0 7px;color:var(--fg);outline:none}
+table.sh td.sel{outline:3px solid var(--sheet);outline-offset:-2px;background:var(--t-sheet)}
+table.sh td.num input{text-align:right}
+table.sh td.err input{color:var(--bad);font-weight:700}
+table.sh td.hdrc input{font-weight:700}
+table.sh td.fm input{color:var(--navy)}
+.chartbox{border:1px solid var(--line);border-radius:10px;padding:8px;background:var(--surface);margin-top:8px}
+.chartbox svg{display:block;width:100%;max-width:620px;margin:0 auto;height:auto}
+.chartbox .b{transition:height .4s,y .4s}
+.chartbox text{font:600 11px var(--font);fill:var(--fg)}
+
+/* slide editor */
+.sgrid>*,.labgrid>*{min-width:0}
+.sgrid{display:grid;grid-template-columns:130px minmax(0,1fr);gap:10px}
+@media (max-width:640px){.sgrid{grid-template-columns:1fr}}
+.film{display:flex;flex-direction:column;gap:8px;max-height:360px;overflow:auto;padding:2px}
+@media (max-width:640px){.film{flex-direction:row;max-height:none;overflow-x:auto}}
+.thumb{flex:none;width:120px;aspect-ratio:16/9;border:2px solid var(--line2);border-radius:6px;overflow:hidden;position:relative;cursor:pointer;background:#fff;padding:0}
+.thumb.on{border-color:var(--slide);box-shadow:0 0 0 2px var(--t-slide)}
+.thumb .no{position:absolute;left:3px;top:2px;font-size:.7rem;font-weight:800;background:var(--slide);color:#fff;border-radius:4px;padding:0 4px;z-index:2}
+.thumb{container-type:inline-size}.thumb .sl{position:absolute;inset:0}
+.stage{aspect-ratio:16/9;width:100%;border:1px solid var(--line2);border-radius:8px;overflow:hidden;position:relative;container-type:inline-size}
+.sl{--bg1:#fff;--fg1:#1b2430;--ac1:#C9561A;background:var(--bg1);color:var(--fg1);width:100%;height:100%;padding:6cqw 7cqw;display:flex;flex-direction:column;justify-content:center;font-family:Calibri,Carlito,"Segoe UI",sans-serif;position:relative}
+.sl.th-biru{--bg1:#EAF1FB;--fg1:#10294a;--ac1:#1F5FA8}
+.sl.th-hijau{--bg1:#E8F5EC;--fg1:#10361e;--ac1:#1D7A3C}
+.sl.th-gelap{--bg1:#16212e;--fg1:#f1f5f9;--ac1:#FFC857}
+.sl .stt{font-size:6.4cqw;font-weight:800;color:var(--ac1);line-height:1.15;margin:0 0 2.5cqw}
+.sl.lay-judul{text-align:center;align-items:center}
+.sl.lay-judul .stt{font-size:8.5cqw}
+.sl .ssub{font-size:3.6cqw;opacity:.9}
+.sl ul{margin:0;padding-left:5cqw;font-size:3.9cqw;line-height:1.4}
+.sl li{margin:.6cqw 0}
+.sl.lay-dua .cols{display:grid;grid-template-columns:1fr 1fr;gap:4cqw}
+.sl .bar2{position:absolute;left:0;top:0;bottom:0;width:1.6cqw;background:var(--ac1)}
+.sl.lay-judul .bar2{width:100%;height:1.8cqw;top:auto;bottom:0}
+.sl .pic{width:100%;aspect-ratio:4/3;border-radius:1.5cqw;background:var(--ac1);opacity:.85;display:grid;place-items:center;color:#fff;font-size:3.2cqw;font-weight:700}
+.sshow{position:fixed;inset:0;background:#000;z-index:100;display:none;align-items:center;justify-content:center;flex-direction:column}
+.sshow.on{display:flex}
+.sshow .stage{width:min(96vw,calc(96vh * 16 / 9));border:0;border-radius:0}
+.sshow .ctl{color:#fff;margin-top:10px;display:flex;gap:10px;align-items:center;font-weight:700;flex-wrap:wrap;justify-content:center}
+.sshow .ctl button{min-height:42px;min-width:44px;border-radius:8px;border:1.5px solid #fff;background:rgba(255,255,255,.12);color:#fff;font-weight:700;padding:0 12px}
+.tr-pudar{animation:trp .6s ease}.tr-geser{animation:trg .5s ease}.tr-zoom{animation:trz .5s ease}
+@keyframes trp{from{opacity:0}to{opacity:1}}
+@keyframes trg{from{transform:translateX(100%)}to{transform:none}}
+@keyframes trz{from{transform:scale(.5);opacity:0}to{transform:none;opacity:1}}
+.anim-muncul li{opacity:0;animation:trp .5s forwards}
+.anim-muncul li:nth-child(1){animation-delay:.3s}.anim-muncul li:nth-child(2){animation-delay:.8s}.anim-muncul li:nth-child(3){animation-delay:1.3s}.anim-muncul li:nth-child(4){animation-delay:1.8s}.anim-muncul li:nth-child(5){animation-delay:2.3s}.anim-muncul li:nth-child(6){animation-delay:2.8s}.anim-muncul li:nth-child(n+7){animation-delay:3.2s}
+
+/* skenario */
+.sc{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;background:var(--surface)}
+.sc .tx{font-weight:700;margin-bottom:6px}
+.sc .bt{display:flex;gap:6px;flex-wrap:wrap}
+.sc .bt button{flex:1 1 150px;min-height:44px;border:1.5px solid var(--line2);border-radius:9px;background:var(--surface);font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.sc .bt button.d:hover{border-color:var(--doc)}.sc .bt button.s:hover{border-color:var(--sheet)}.sc .bt button.p:hover{border-color:var(--slide)}
+.sc .why{display:none;margin-top:6px;font-size:.94rem}
+.sc.ok{border-color:var(--good);background:var(--t-green)}.sc.no{border-color:var(--bad);background:var(--t-bad)}
+.sc.ok .why,.sc.no .why{display:block}
+.sc .bt button.right{border-color:var(--good);background:var(--t-green)}.sc .bt button.wrong{border-color:var(--bad);background:var(--t-bad)}
+
+/* pintasan */
+.keyq{text-align:center;padding:16px 10px;border:2px dashed var(--line2);border-radius:14px;background:var(--surface)}
+.keyq .act{font-size:1.25rem;font-weight:800;color:var(--navy)}
+.keyq .combo{margin-top:8px;display:flex;gap:6px;justify-content:center;min-height:42px}
+.keyq .combo kbd{font-size:1.1rem;padding:3px 12px}
+.keyq.ok{border-color:var(--good);background:var(--t-green)}.keyq.no{border-color:var(--bad);background:var(--t-bad);animation:shk .3s}
+@keyframes shk{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+
+/* kuis */
+.q{border:1px solid var(--line);border-radius:12px;padding:10px 13px;margin-bottom:10px;background:var(--surface)}
+.q.ok{border-color:var(--good);background:var(--t-green)}.q.no{border-color:var(--bad);background:var(--t-bad)}
+.q .qt{font-weight:700;margin-bottom:6px}
+.q .lv{font-size:.74rem;font-weight:800;border-radius:999px;padding:0 8px;margin-left:4px;background:var(--t-navy);color:var(--navy);vertical-align:1px}
+.q .op{display:flex;gap:10px;align-items:center;width:100%;min-height:44px;text-align:left;border:1.5px solid var(--line2);border-radius:9px;background:var(--surface);padding:4px 10px;margin:4px 0}
+.q .op .l{width:27px;height:27px;border-radius:50%;background:var(--head);display:grid;place-items:center;font-weight:700;flex:none}
+.q .op:hover:not(:disabled){border-color:var(--blue)}
+.q .op.right{border-color:var(--good);background:var(--t-green)}.q .op.wrong{border-color:var(--bad);background:var(--t-bad)}
+.q .op:disabled{cursor:default;opacity:1;color:inherit}
+.q .op[aria-pressed="true"]{border-color:var(--blue);background:var(--t-blue)}
+.q .op.right[aria-pressed="true"]{border-color:var(--good);background:var(--t-green)}
+.q .op.wrong[aria-pressed="true"]{border-color:var(--bad);background:var(--t-bad)}
+.q .fb{display:none;margin-top:6px;font-size:.95rem}.q .fb.show{display:block}
+.q .fld{margin:4px 0}
+.score{font-size:1.5rem;font-weight:800;color:var(--navy)}
+.mrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0;padding:6px 8px;border:1px solid var(--line);border-radius:9px;background:var(--surface)}
+.mrow>span{flex:1 1 220px}.mrow select{flex:1 1 200px}
+select.msel{min-height:42px;border:1.5px solid var(--line2);border-radius:8px;background:var(--surface);color:var(--fg);padding:0 8px;font:inherit;max-width:100%}
+select.msel.okf{border-color:var(--good);background:var(--t-green)}select.msel.nof{border-color:var(--bad);background:var(--t-bad)}
+.ar{display:flex;align-items:center;gap:6px;border:1.5px solid var(--navy);background:var(--t-navy);border-radius:9px;padding:3px 6px;margin:4px 0}
+.ar .no{width:26px;height:26px;border-radius:50%;background:var(--navy);color:var(--surface);display:grid;place-items:center;font-weight:700;font-size:.85rem;flex:none}
+.ar .nm{flex:1;font-weight:600}
+.ar button{min-width:42px;min-height:38px;border:1.5px solid var(--line2);border-radius:6px;background:var(--surface);font-weight:700;color:var(--navy)}
+.ar.ok{border-color:var(--good);background:var(--t-green)}.ar.bad{border-color:var(--bad);background:var(--t-bad)}
+.rub .chal li{cursor:pointer}
+.timer{font-size:1.6rem;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums}
+.sub[hidden]{display:none}
+.jump{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}
+.jump a{min-height:38px;display:inline-flex;align-items:center;padding:0 13px;border:1.5px solid var(--line2);border-radius:19px;background:var(--surface);color:var(--navy);font-weight:700;font-size:.9rem;text-decoration:none;cursor:pointer}
+.jump a:hover{border-color:var(--navy)}
+
+/* refleksi */
+.prog{display:grid;gap:10px}
+.prog .r{display:grid;grid-template-columns:170px 1fr 56px;gap:8px;align-items:center}
+@media (max-width:520px){.prog .r{grid-template-columns:1fr 1fr 48px}}
+.rate{display:grid;gap:8px;margin:8px 0}
+.rate .rw{border:1px solid var(--line);border-radius:11px;padding:8px 11px;background:var(--surface)}
+.rate .ch{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+.rate .ch label{flex:1 1 90px;display:flex;justify-content:center;align-items:center;min-height:40px;border:1.5px solid var(--line2);border-radius:9px;cursor:pointer;font-weight:700;text-align:center;font-size:.9rem;padding:0 6px}
+.rate .ch input{position:absolute;opacity:0;pointer-events:none}
+.rate .ch label:has(input:checked){background:var(--navy);color:var(--surface);border-color:var(--navy)}
+.rate .ch label:has(input:focus-visible){outline:3px solid var(--focus)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:8px 0}
+.stat{background:var(--t-blue);border-radius:11px;padding:8px 11px}
+.stat small{display:block}.stat b{font-size:1.2rem;color:var(--navy)}
+.src{display:grid;gap:8px}
+.src .it{border:1px solid var(--line);border-radius:11px;padding:8px 13px;background:var(--surface)}
+.src .it a{font-weight:700;overflow-wrap:anywhere}
+.src .it small{display:block;margin-top:2px}
+.search{display:flex;gap:6px;align-items:center;margin:6px 0}
+.search input{flex:1;min-height:42px;border:1.5px solid var(--line2);border-radius:9px;padding:0 10px;background:var(--surface)}
+
+.toast{width:max-content;position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom,0px));transform:translate(-50%,40px);background:var(--navy);color:var(--surface);padding:9px 16px;border-radius:24px;font-weight:700;opacity:0;pointer-events:none;transition:.3s;z-index:120;max-width:92vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+#top{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(70px,env(safe-area-inset-bottom,0px));width:46px;height:46px;border-radius:50%;border:0;background:var(--navy);color:var(--surface);display:none;place-items:center;z-index:30;box-shadow:0 3px 10px rgba(0,0,0,.25);padding:0}
+#top.on{display:grid}
+footer{margin-top:20px;text-align:center;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line);padding-top:14px}
+footer b{color:var(--navy)}
+.noscript{background:var(--t-bad);padding:12px;margin:12px 0;border-radius:8px}
+
+/* animasi muncul */
+.js .rv{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease}
+.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion: reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .js .rv{opacity:1;transform:none}
+}
+@media print{
+  nav.tabs,.tools,#top,#rbar,.btnrow,.toast,.heroprog,.accbar,.fld,.hart,.thm,.dtool,.fbar{display:none!important}
+  body{background:#fff;color:#000;padding:0;font-size:11pt}
+  .hero{background:#fff;color:#000;border-bottom:2px solid #000}
+  h1,.hero .tp,.hero .sub,.eyebrow{color:#000}
+  .card,details.acc{break-inside:avoid;box-shadow:none}
+  section.pane[hidden]{display:block!important}
+  .sub[hidden]{display:block!important}
+  .js .rv{opacity:1!important;transform:none!important}
+  .svgbox{overflow:visible}
+  details.acc:not([open])>.body{display:block}
+}
+
+/* ===== tambahan LD5-TP5 ===== */
+:root{--rose:#B02A63;--t-rose:#FBE3EE;--ty-t:#1F5FA8;--ty-a:#1D7A3C;--ty-g:#C9561A;--ty-u:#6B3FA0;--ty-v:#B02A63}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--rose:#F08DB5;--t-rose:#3A2230;--ty-t:#78B0F0;--ty-a:#62C885;--ty-g:#F28F52;--ty-u:#B79BE6;--ty-v:#F08DB5}}
+:root[data-theme="dark"]{--rose:#F08DB5;--t-rose:#3A2230;--ty-t:#78B0F0;--ty-a:#62C885;--ty-g:#F28F52;--ty-u:#B79BE6;--ty-v:#F08DB5}
+.lnkflow{animation:dash 1.4s linear infinite}
+.tyb{display:inline-block;font-weight:800;font-size:.84rem;border-radius:999px;padding:1px 10px;color:var(--surface);background:var(--c,var(--navy));white-space:nowrap}
+.ty-t{--c:var(--ty-t)}.ty-a{--c:var(--ty-a)}.ty-g{--c:var(--ty-g)}.ty-u{--c:var(--ty-u)}.ty-v{--c:var(--ty-v)}
+.mm .nd.main text{fill:#fff}
+:root[data-theme="dark"] .mm .nd.main text,:root[data-theme="dark"] .mm .nd.main rect+text{fill:#10151C}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .mm .nd.main text{fill:#10151C}}
+.dataraw button{background:var(--t-navy);border:1.5px solid var(--navy);border-radius:8px;padding:2px 12px;font-weight:700;min-height:38px;color:var(--fg)}
+.dataraw button:hover{background:var(--t-gold)}
+.dataraw button[aria-pressed="true"]{background:var(--navy);color:var(--surface)}
+.dataraw button .m{font-family:Consolas,"Liberation Mono",monospace;font-weight:600}
+.info b.t{color:var(--navy)}
+.fcard .face{white-space:pre-line}
+.fld .seg{margin:0}
+.olegrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin:8px 0;align-items:start}
+.olegrid>*{min-width:0}
+.mini{border:1.5px solid var(--line2);border-radius:11px;padding:8px 10px;background:var(--surface)}
+.mini .mh{font-weight:800;font-size:.9rem;color:var(--navy);margin-bottom:6px}
+.mini.sheet{border-color:var(--sheet)}.mini.sheet .mh{color:var(--sheet)}
+table.mt{border-collapse:collapse;width:100%;font-size:.94rem}
+table.mt th,table.mt td{border:1px solid var(--line2);padding:4px 8px;text-align:left}
+table.mt th{background:var(--head);font-weight:700;text-align:center}
+table.mt td.r{text-align:right}
+table.mt td.big{font-size:1.05rem;font-weight:700}
+table.mt td.res{background:var(--t-gold);font-weight:700}
+table.t.chk td{cursor:pointer;transition:background .15s}
+table.t.chk td:hover{background:var(--t-gold)}
+table.t.chk td[data-m]{font-weight:700}
+table.t.chk td[data-m="l"]{background:var(--t-blue);outline:2px solid var(--doc);outline-offset:-2px}
+table.t.chk td[data-m="s"]{background:var(--t-bad);outline:2px solid var(--bad);outline-offset:-2px}
+table.t.chk td[data-m="g"]{background:var(--t-purple);outline:2px solid var(--purple);outline-offset:-2px}
+table.t.chk td[data-m="k"]{background:var(--t-gold);outline:2px solid var(--gold);outline-offset:-2px}
+table.t.chk td .mk{display:inline-block;font-size:.72rem;font-weight:800;margin-left:6px;padding:0 6px;border-radius:8px;background:var(--surface);color:var(--fg);border:1px solid var(--line2)}
+table.t.chk td.okc{box-shadow:inset 0 0 0 3px var(--good)}
+table.t.chk td.nok{box-shadow:inset 0 0 0 3px var(--bad);text-decoration:line-through}
+table.t.chk td.miss{box-shadow:inset 0 0 0 3px var(--accent);border-style:dashed}
+table.t.chk tr.gone{display:none}
+.sizebar{position:relative;height:22px;border:1.5px solid var(--line2);border-radius:11px;background:var(--surface);overflow:hidden;margin:8px 0;max-width:640px}
+.sizebar i{display:block;height:100%;width:0;background:var(--good);transition:width .35s,background .35s}
+.sizebar i.over{background:var(--bad)}
+.sizebar .lim{position:absolute;right:8px;top:0;font-size:.78rem;font-weight:800;line-height:19px;color:var(--fg)}
+.sc .bt button:disabled{opacity:1;cursor:default}
+.sc .tx .no{display:inline-block;font-size:.78rem;font-weight:800;border-radius:8px;padding:0 7px;margin-right:6px;background:var(--t-navy);color:var(--navy)}
+.sc .why{font-weight:400}
+.fmtgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:10px;margin:8px 0}
+.fmtgrid .kc small{display:block;color:var(--muted);margin-top:4px}
+.fmtgrid .kc .ext{font-family:Consolas,"Liberation Mono",monospace;font-weight:800}
+.badge2{display:inline-block;font-size:.74rem;font-weight:800;border-radius:8px;padding:0 7px;margin:2px 3px 0 0;background:var(--t-navy);color:var(--navy)}
+.badge2.g{background:var(--t-green);color:var(--good)}.badge2.o{background:var(--t-orange);color:var(--accent)}.badge2.r{background:var(--t-bad);color:var(--bad)}
+.accbar{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}
+.mx{font-family:Consolas,"Liberation Mono",monospace}
+.info.bad{background:var(--t-bad);border-color:var(--bad)}
+.info.mid{background:var(--t-gold);border-color:var(--gold)}
+.fld .lbx{display:flex;flex-direction:column;gap:3px;font-weight:700;font-size:.9rem;color:var(--muted)}
+
+/* ===== tambahan LD5-TP1 ===== */
+.psep{font-family:Consolas,"Liberation Mono",monospace;font-weight:800;color:var(--muted);align-self:center}
+.tree,.tree ul{list-style:none;margin:0;padding-left:18px}
+.tree{padding-left:2px}
+.tree li{position:relative;margin:3px 0;font-size:.95rem}
+.tree li>span{display:inline-block;padding:1px 8px 1px 22px;border-radius:7px;position:relative;font-weight:600}
+.tree li.fd>span{background:var(--t-gold)}
+.tree li.fl>span{background:var(--t-blue);font-family:Consolas,"Liberation Mono",monospace;font-size:.88rem}
+.tree li.more>span{background:transparent;color:var(--muted);font-style:italic}
+.tree li.fd>span::before{content:"";position:absolute;left:5px;top:50%;width:12px;height:9px;margin-top:-4px;border-radius:2px;background:#E8B54C;border:1.5px solid #B8860B}
+.tree li.fl>span::before{content:"";position:absolute;left:6px;top:50%;width:9px;height:12px;margin-top:-6px;border-radius:2px;background:#CFE3F7;border:1.5px solid #5B8FB5}
+.tree li.more>span::before{display:none}
+.fx{border:1.5px solid var(--line2);border-radius:11px;background:var(--surface);overflow:hidden;margin:8px 0}
+.fx-bar{display:flex;flex-wrap:wrap;gap:6px;padding:8px;background:var(--head);border-bottom:1px solid var(--line2);align-items:flex-end}
+.fx-in{display:flex;flex-direction:column;gap:2px;font-size:.78rem;font-weight:700;color:var(--muted)}
+.fx-in input,.fx-in select{font:inherit;font-size:.95rem;font-weight:500;color:var(--fg);background:var(--surface);border:1.5px solid var(--line2);border-radius:8px;padding:4px 8px;min-height:36px;max-width:100%}
+.fx-bar button:disabled{opacity:.45;cursor:not-allowed}
+.fx-addr{padding:6px 10px;background:var(--surface);border-bottom:1px solid var(--line);font-weight:600;min-height:2.1em}
+.fx-body{display:grid;grid-template-columns:minmax(130px,30%) minmax(0,1fr);min-height:240px}
+.fx-nav{border-right:1px solid var(--line2);padding:6px 0;overflow:auto;max-height:340px;background:var(--head)}
+.fx-nav .nv{display:flex;align-items:center;gap:6px;width:100%;text-align:left;background:transparent;border:0;border-left:3px solid transparent;padding:5px 8px;font:inherit;font-size:.9rem;color:var(--fg);cursor:pointer;min-height:32px}
+.fx-nav .nv:hover{background:var(--t-gold)}
+.fx-nav .nv.on{background:var(--t-orange);border-left-color:var(--accent);font-weight:700}
+.fx-list{padding:4px 0;overflow:auto;max-height:340px;min-width:0}
+.fi{display:grid;grid-template-columns:20px minmax(0,2.2fr) minmax(0,1.5fr) minmax(0,1.1fr) 62px;gap:6px;align-items:center;width:100%;text-align:left;background:transparent;border:0;border-bottom:1px solid var(--line);padding:5px 10px;font:inherit;font-size:.9rem;color:var(--fg);cursor:pointer;min-height:34px}
+.fi .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.fi .c2,.fi .c3,.fi .c4{color:var(--muted);font-size:.82rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fi .c4{text-align:right}
+.fi:hover{background:var(--t-gold)}
+.fi.sel{background:var(--t-orange);outline:2px solid var(--accent);outline-offset:-2px}
+.fi.cut{opacity:.5}
+.fi.hd{cursor:default;font-weight:800;color:var(--muted);background:var(--head);min-height:28px}
+.fi.hd:hover{background:var(--head)}
+.fi.hd .nm{color:var(--muted)}
+.fi.binrow{grid-template-columns:20px minmax(0,1.6fr) minmax(0,1.4fr) auto;cursor:default}
+.fi.binrow:hover{background:transparent}
+.ico{display:inline-block;width:14px;height:11px;border-radius:2px}
+.ico.fd{background:#E8B54C;border:1.5px solid #B8860B}
+.ico.fl{width:11px;height:14px;background:#CFE3F7;border:1.5px solid #5B8FB5}
+.ico.bn{background:#9AA7B5;border:1.5px solid #5A6878;border-radius:2px 2px 4px 4px}
+.fx-nav .ico{flex:none}
+.fx-empty{padding:12px;color:var(--muted);text-align:center}
+.fx-stat{padding:6px 10px;border-top:1px solid var(--line2);background:var(--head);font-size:.85rem;color:var(--muted);overflow:hidden;text-overflow:ellipsis}
+@media (max-width:620px){.fi{grid-template-columns:20px minmax(0,1fr) 58px}.fi .c2,.fi .c3{display:none}.fx-body{grid-template-columns:minmax(120px,40%) minmax(0,1fr)}.fx-nav .nv{font-size:.8rem;padding-right:4px;gap:4px}.fi.binrow{grid-template-columns:20px minmax(0,1fr) auto}.fi.binrow .c2{display:none}}
+.chk8{list-style:none;margin:8px 0;padding:0;display:grid;gap:4px}
+.chk8 li{border-radius:9px;padding:5px 10px;border:1.5px solid var(--line2)}
+.chk8 li.ok{background:var(--t-green);border-color:var(--good)}
+.chk8 li.no{background:var(--t-bad);border-color:var(--bad)}
+.chk8 li b{display:inline-block;width:1.3em}
+table.srt .thb{background:transparent;border:0;font:inherit;font-weight:800;color:var(--fg);cursor:pointer;padding:2px 4px;min-height:32px;text-align:left}
+table.srt .thb.on{color:var(--accent)}
+table.srt td.r{text-align:right}
+table.t td.rs{white-space:normal}
+.mt tr.res td{background:var(--t-gold)}
+
+/* ===== LD5-TP2: simulator aplikasi perkantoran ===== */
+.app{border:1.5px solid var(--line2);border-radius:11px;background:var(--surface);overflow:hidden;margin:8px 0}
+.app-bar{display:flex;flex-wrap:wrap;gap:6px;padding:8px;background:var(--head);border-bottom:1px solid var(--line2);align-items:flex-end}
+.app-body{background:var(--head);padding:10px}
+.app-stat{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:8px;border-top:1px solid var(--line2);background:var(--head);font-size:.9rem}
+.wapp .app-bar{border-top:4px solid var(--doc)}.sapp .app-bar{border-top:4px solid var(--sheet)}.papp .app-bar{border-top:4px solid var(--accent)}
+.wpage{background:#fff;color:#1F2A37;min-height:210px;max-height:380px;overflow:auto;padding:16px 20px;border:1px solid var(--line2);border-radius:4px;box-shadow:0 1px 4px rgba(0,0,0,.18);font:400 1rem/1.5 Calibri,Carlito,"Segoe UI",sans-serif;outline:none}
+.wpage:focus{box-shadow:0 0 0 3px var(--accent)}
+.wpage h1{font-size:1.45rem;line-height:1.25;margin:.1em 0 .4em;color:#1F4E79}
+.wpage p{margin:0 0 .6em}.wpage ul{margin:.3em 0 .6em;padding-left:1.4rem}
+.wpage:empty::before{content:"Klik di sini lalu mulai mengetik laporanmu…";color:#8795A6}
+.sbox{display:inline-flex;gap:6px;align-items:center;padding:4px 10px;border:1.5px solid var(--line2);border-radius:8px;background:var(--surface);min-height:36px}
+.sbox.sfx{flex:1 1 200px;min-width:0}.sbox.sfx span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:Consolas,"Liberation Mono",monospace}
+table.stab{border-collapse:collapse;width:100%;min-width:520px;background:var(--surface)}
+table.stab th{background:var(--t-green);color:var(--sheet);font-weight:800;border:1px solid var(--line2);padding:3px 6px;font-size:.85rem;width:2rem}
+table.stab td{border:1px solid var(--line2);padding:0}
+table.stab input{width:100%;min-width:90px;border:0;background:transparent;color:var(--fg);font:inherit;font-size:.95rem;padding:7px 8px;min-height:36px;outline:none}
+table.stab input:focus{box-shadow:inset 0 0 0 2.5px var(--accent);background:var(--t-orange)}
+table.stab input.num{text-align:right}table.stab input.hd{font-weight:800}table.stab input.fml{color:var(--sheet);font-weight:700}table.stab input.err{color:var(--bad);font-weight:700}
+.p-body{display:grid;grid-template-columns:150px minmax(0,1fr);gap:10px;padding:10px;background:var(--head)}
+.p-list{display:flex;flex-direction:column;gap:8px;max-height:430px;overflow:auto}
+.p-th{display:flex;gap:6px;align-items:flex-start;border:2px solid var(--line2);border-radius:8px;background:var(--surface);padding:4px;cursor:pointer;color:var(--fg);text-align:left;min-height:44px}
+.p-th.on{border-color:var(--accent);box-shadow:0 0 0 2px var(--t-orange)}
+.p-th .n{font-weight:800;font-size:.8rem;color:var(--muted);flex:none}
+.p-th .thm2{flex:1;min-width:0;pointer-events:none}
+.p-main{min-width:0}
+.sl{aspect-ratio:16/9;border-radius:6px;border:1px solid rgba(0,0,0,.2);padding:6%;overflow:hidden;font-family:Calibri,Carlito,"Segoe UI",sans-serif;display:flex;flex-direction:column;gap:3%}
+.sl h4{margin:0;font-size:.62rem;line-height:1.15}.sl ul{margin:0;padding-left:1.1em;font-size:.46rem;line-height:1.3}.sl p{margin:0;font-size:.45rem}
+.sl li.ph{opacity:.45;list-style:none;margin-left:-1.1em}
+.sl.lay-title{justify-content:center;text-align:center}.sl .sl-c h4{font-size:.8rem}
+.sl .sl-r{display:grid;grid-template-columns:1fr 38%;gap:6%;align-items:center;flex:1}.sl .sl-pic svg{width:100%;height:auto;display:block}
+.sl.big{padding:5%;gap:4%}.sl.big h4{font-size:clamp(1rem,3.4vw,1.7rem)}.sl.big ul{font-size:clamp(.85rem,2.4vw,1.25rem);line-height:1.45}.sl.big p{font-size:clamp(.85rem,2.2vw,1.2rem)}.sl.big.lay-title h4{font-size:clamp(1.2rem,4.4vw,2.2rem)}
+.p-main .p-stage{margin-bottom:8px}
+.p-main textarea{font:inherit;border:1.5px solid var(--line2);border-radius:8px;padding:6px 10px;background:var(--surface);color:var(--fg);width:100%;resize:vertical}
+.p-main .fx-in{max-width:100%}.p-main .fx-in input{width:100%}
+.p-show{position:fixed;inset:0;z-index:200;background:rgba(10,15,22,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:12px}
+.p-show .ps-stage{width:min(96vw,calc((100vh - 90px)*16/9));}.p-show .sl{width:100%}
+.p-show .ps-bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center;color:#fff}
+.sapp .svgbox{margin:0}
+@media (max-width:620px){.p-body{grid-template-columns:1fr}.p-list{flex-direction:row;max-height:none;overflow-x:auto}.p-th{min-width:132px}.wpage{padding:12px}}
+@media print{.p-show{display:none}}
+.p-main textarea{font-size:.95rem;font-weight:500}
+.p-th .sl{padding:6% 7%;gap:2%;border-radius:4px}
+.p-th .sl h4{font-size:.5rem;line-height:1.1}.p-th .sl ul{font-size:.38rem;line-height:1.25}.p-th .sl p{font-size:.38rem}.p-th .sl.lay-title h4{font-size:.58rem}
+.p-th .thm2{display:block}
+
+/* ===== LD5-TP3 ===== */
+.vwfig{margin:8px 0}.vwfig svg{display:block;margin:0 auto;max-width:100%;height:auto}
+.txbox{background:var(--surface);border:1px dashed var(--line2);border-radius:9px;padding:10px 12px;margin:0}
+table.vt td,table.vt th{text-align:center}
+.ck{margin:6px 0}.ckg{margin:8px 0}.ckg>b{display:block;margin-bottom:2px}
+.ckl{display:flex;gap:8px;align-items:flex-start;padding:6px 8px;border:1px solid var(--line);border-radius:9px;margin:4px 0;background:var(--surface);cursor:pointer}
+.ckl input{flex:none;width:20px;height:20px;margin-top:2px;accent-color:var(--good)}
+.ckl:has(input:checked){background:var(--t-green);border-color:var(--good)}
+.rfig{margin:8px 0;padding:6px;border:1px dashed var(--line2);border-radius:6px;background:#fff;text-align:center}
+.rfig .rsvg{max-width:230px;width:100%;height:auto;display:block;margin:0 auto}
+.rcap{font:600 .8rem/1.3 Calibri,Carlito,sans-serif;color:#1F2A37;margin:4px 0;padding:2px 4px;outline:none;border-radius:3px}
+.rcap:focus{box-shadow:0 0 0 2px var(--accent)}
+table.rtb{border-collapse:collapse;margin:4px auto;color:#1F2A37;font:600 .85rem Calibri,Carlito,sans-serif}
+table.rtb th,table.rtb td{border:1px solid #7C8DA0;padding:2px 10px}table.rtb th{background:#E5EBF1}
+.rfoot{text-align:center;font:700 .8rem Calibri,Carlito,sans-serif;color:#4F5E6E;padding:6px 0 0}
+/* tangkapan layar */
+.snwrap{margin:8px 0}
+.snscreen{position:relative;width:100%;max-width:640px;margin:0 auto;aspect-ratio:16/10;background:#fff;border:2px solid var(--line2);border-radius:8px;overflow:hidden;color:#1F2A37;font-family:Calibri,Carlito,sans-serif;user-select:none}
+.snscreen .sn-bar{position:absolute;left:0;top:0;width:100%;height:10%;background:#1D7A3C;color:#fff;font:700 .78rem/1 Calibri,Carlito,sans-serif;display:flex;align-items:center;padding-left:3%}
+.snscreen .sn-title{position:absolute;left:4%;top:13%;width:42%;height:8%;font:800 .88rem/1.1 Calibri,Carlito,sans-serif;display:flex;align-items:center}
+.snscreen .sn-tab{position:absolute;left:4%;top:24%;width:42%;height:42%}
+.snscreen .sn-tab table{width:100%;height:100%;border-collapse:collapse;font:600 .8rem Calibri,Carlito,sans-serif}
+.snscreen .sn-tab th,.snscreen .sn-tab td{border:1px solid #9CCDAE;padding:0 6px;text-align:left}.snscreen .sn-tab th{background:#D3EEDB}
+.snscreen .sn-chart{position:absolute;left:52%;top:24%;width:44%;height:42%;border:1px solid #9CCDAE;display:flex;flex-direction:column}
+.snscreen .sn-chart svg{flex:1;min-height:0;width:100%}.snscreen .sn-chart span{font:700 .72rem/1.5 Calibri,Carlito,sans-serif;text-align:center}
+.snscreen .sn-note{position:absolute;left:4%;top:72%;width:70%;height:10%;background:#FFF3D6;border:1px solid #E0B050;border-radius:5px;font:600 .78rem/1.1 Calibri,Carlito,sans-serif;display:flex;align-items:center;padding:0 8px}
+.snscreen .sn-ov{position:absolute;inset:0;cursor:crosshair;touch-action:none;background:rgba(15,20,27,.18)}
+.snscreen .sn-sel{position:absolute;border:2px dashed var(--accent);background:rgba(255,255,255,.18);box-shadow:0 0 0 999px rgba(15,20,27,.35);pointer-events:none}
+.snres{margin:8px auto;max-width:640px}.snclip{position:relative;overflow:hidden;border:2px solid var(--good);border-radius:4px;background:#fff;max-width:100%}
+/* format halaman */
+.fgrid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:12px;align-items:start}
+.fctl{display:grid;gap:6px}.fctl .fx-in select,.fctl .fx-in input{width:100%}
+.fprev{display:flex;justify-content:center}
+.fpage{position:relative;width:100%;max-width:430px;aspect-ratio:210/297;background:#fff;color:#1F2A37;box-shadow:0 1px 6px rgba(0,0,0,.3);overflow:hidden}
+.fpage .fb p{margin:0 0 .5em}.fpage .ftb{border:1px solid #7C8DA0;margin:2px 0 .5em;padding:1px 4px;font-weight:600;background:#E5EBF1}
+.fpage .fn{position:absolute;color:#4F5E6E;font-weight:700}.fn.tr{right:6%;top:2.5%}.fn.bc{left:0;right:0;bottom:2.5%;text-align:center}.fn.mn{left:6%;bottom:14%}
+.fchecks{list-style:none;margin:6px 0;padding:0;display:grid;gap:4px}
+.fchecks li{padding:5px 9px;border-radius:8px;border:1px solid var(--line);background:var(--surface)}.fchecks li.ok{background:var(--t-green);border-color:var(--good)}.fchecks li.no{background:var(--t-bad);border-color:var(--bad)}
+@media (max-width:700px){.fgrid{grid-template-columns:1fr}}
+/* cari kesalahan */
+.hunt-ref{background:var(--t-gold);border-left:5px solid var(--gold);padding:8px 12px;border-radius:0 9px 9px 0;margin:8px 0}
+#hunt{max-height:none}#hunt p{line-height:1.9}
+.tk{cursor:pointer;border-radius:4px;padding:1px 2px;border-bottom:1.5px dotted #9AA7B5}.tk:hover,.tk:focus-visible{background:#FFF0C2;outline:none}
+.tk.mk{background:#FFE08A;border-bottom:2px solid #B8860B}
+.tk.hit{background:#C8EFD2;border-bottom:2px solid #1D7A3C}.tk.miss{outline:2px dashed #B8321F;background:transparent}.tk.fal{text-decoration:line-through;background:#F8D7D2}
+.tkt{display:table;padding:3px;margin:4px auto}.tkt.mk{background:#FFE08A}
+code{white-space:normal;overflow-wrap:anywhere}
+/* ===== LD5-TP4 ===== */
+mark.kw{background:#FFE9A8;color:#1F2A37;border-radius:3px;padding:0 2px;font-weight:700}
+.gp{background:#FFE9A8;color:#1F2A37;border-radius:3px;padding:0 2px;font-weight:600}
+.dm{opacity:.55}
+.cbrow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:6px;align-items:stretch}
+.cbc{background:var(--surface);border:1px solid var(--line2);border-radius:10px;padding:8px;text-align:center;min-width:0}
+.cbc>b{display:block}.cbc>small{display:block;color:var(--muted);margin-bottom:6px}
+.cbn{border:2px solid var(--good);border-radius:8px;padding:8px 6px;font-weight:700;background:var(--t-green)}
+.cbn small{font-weight:500;color:var(--muted)}
+.cbn.gone{border-style:dashed;border-color:var(--bad);background:transparent;opacity:.75}
+.cbn.clip{border-color:var(--accent);background:var(--t-orange,var(--surface))}
+.cba{align-self:center;font-weight:800;color:var(--accent);font-size:.85rem;text-align:center}
+@media (max-width:640px){.cbrow{grid-template-columns:1fr}.cba{transform:rotate(90deg);margin:2px 0}}
+.rzgrid{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0}
+.rzgrid .fx-in{flex:1 1 130px;min-width:0}
+.rdbox{display:flex;flex-direction:column;gap:6px;margin:8px 0}
+.rs{display:flex;gap:8px;align-items:flex-start;text-align:left;padding:8px 10px;border:1px solid var(--line2);border-radius:9px;background:var(--surface);color:var(--fg);font:inherit;cursor:pointer;min-height:44px}
+.rs .rn{flex:none;width:22px;height:22px;border-radius:50%;background:var(--head);display:grid;place-items:center;font-weight:800;font-size:.8em}
+.rs[aria-pressed="true"]{background:#FFE9A8;color:#1F2A37;border-color:#C9A227}
+.rs[aria-pressed="true"] .rn{background:#F2B84B;color:#1F2A37}
+.l1ta{width:100%;font:inherit;padding:8px 10px;border:1px solid var(--line2);border-radius:9px;background:var(--surface);color:var(--fg);resize:vertical;min-height:110px}
+.cbsim{display:grid;grid-template-columns:1.1fr .6fr 1.3fr;gap:10px;align-items:start}
+.cbp{background:var(--surface);border:1px solid var(--line2);border-radius:10px;padding:10px;min-width:0}
+.cbp>small{display:block;color:var(--muted);margin-bottom:6px}
+.cbis{display:flex;flex-direction:column;gap:6px}
+.cbi{display:block;text-align:left;padding:8px 10px;border:2px solid var(--line2);border-radius:9px;background:var(--bg);color:var(--fg);font:inherit;cursor:pointer;min-height:44px}
+.cbi small{display:block;color:var(--muted);font-weight:500}
+.cbi.on{border-color:var(--accent);background:var(--t-orange,var(--head))}
+.cbi.gone{border-style:dashed;opacity:.55;cursor:not-allowed}
+.cbclip{border:2px dashed var(--accent);border-radius:9px;padding:10px;text-align:center;font-weight:700;min-height:44px;display:grid;place-items:center}
+.cbdest{border:1px dashed var(--line2);border-radius:9px;padding:8px;margin-top:8px;min-height:60px;max-height:340px;overflow:auto;background:#fff;color:#1F2A37}
+.cbd{border-bottom:1px solid #E1E8EF;padding:6px 0}.cbd:last-child{border:0}
+.cbdh{font:800 .75rem Calibri,Carlito,sans-serif;color:#4F5E6E;margin-bottom:4px}
+.cbbd{display:inline-block;color:#fff;font:700 .7rem Calibri,Carlito,sans-serif;border-radius:999px;padding:1px 8px;margin-top:4px}
+table.cbt{border-collapse:collapse;font:600 .8rem Calibri,Carlito,sans-serif;color:#1F2A37}
+table.cbt th,table.cbt td{border:1px solid #7C8DA0;padding:2px 10px;text-align:center}
+table.cbt th{background:#EDF2F7}
+table.cbt.keep th{background:#1D7A3C;color:#fff;font-family:Georgia,serif}
+table.cbt.keep td{background:#F1F8F2;font-family:Georgia,serif}
+.cbtxt{font:600 .8rem Consolas,'Liberation Mono',monospace;color:#1F2A37}
+.cbpic{display:inline-block;border:2px solid #6B7C8F;padding:2px}
+.cbp1{margin:0;font:500 .85rem Calibri,Carlito,sans-serif;color:#1F2A37}
+.cbp1.srcfmt{font-family:Georgia,serif;color:#1a0dab;text-decoration:underline}
+@media (max-width:720px){.cbsim{grid-template-columns:1fr}}
+.rpt{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+.slot{border:2px dashed var(--line2);border-radius:10px;padding:8px;background:var(--surface);cursor:pointer;min-height:96px;min-width:0;text-align:left;font:inherit;color:var(--fg)}
+.slot>b{display:block}
+.slot:hover,.slot:focus-visible{border-color:var(--accent)}
+.slot .sl-o{margin-top:6px;border:1px solid var(--line2);border-radius:7px;padding:4px 8px;background:var(--bg);font-size:.85em}
+.slot.okf{border-color:var(--good);border-style:solid}
+.slot.nof{border-color:var(--bad);border-style:solid}
+@media (max-width:560px){.rpt{grid-template-columns:1fr}}
+.rzlab{display:grid;grid-template-columns:1.4fr 1fr;gap:12px;align-items:start}
+.rzlab .svgbox{margin:0}
+.rzctl{min-width:0}
+@media (max-width:760px){.rzlab{grid-template-columns:1fr}}
+#l5Svg .ob{cursor:pointer}
+#l5Svg .ob.on>rect.sel{stroke:#E8702A;stroke-width:.8;stroke-dasharray:2 1.2;fill:none}
+.tk.srcfmt{font-family:Georgia,serif;color:#1a0dab;text-decoration:underline}
+/* ===== LD5-TP6 ===== */
+table.sdt input:not([type=checkbox]){width:100%;min-width:84px;font:inherit;padding:4px 6px;border:1px solid var(--line2);border-radius:6px;background:var(--bg);color:var(--fg);text-align:right}
+table.sdt td.mx{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+table.sdt td.neg{color:var(--bad);font-weight:800}
+table.sdt tr.tot td{background:var(--t-green,var(--head));font-weight:700}
+.cgrid{display:grid;grid-template-columns:1.3fr 1fr;gap:12px;align-items:start}
+.cgrid .svgbox{margin:0}
+.cctl .seg{margin:4px 0 8px}
+@media (max-width:760px){.cgrid{grid-template-columns:1fr}}
+table.rtb tr.tk{cursor:pointer;border:0;border-radius:0}
+table.rtb tr.tk:hover td,table.rtb tr.tk:focus-visible td{background:#FFF0C2}
+table.rtb tr.tk.mk td{background:#FFE08A}
+table.rtb tr.tk.hit td{background:#C8EFD2}
+table.rtb tr.tk.miss td{outline:2px dashed #B8321F}
+table.rtb tr.tk.fal td{text-decoration:line-through;background:#F3D6D2}
+
+/* ===== tambahan LD2-TP2 ===== */
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin:8px 0}
+.site,.mock{border:1.5px solid var(--line2);border-radius:12px;overflow:hidden;background:var(--surface)}
+.site.a{border-color:var(--bad)}.site.b{border-color:var(--good)}
+.sb{display:flex;align-items:center;gap:5px;background:var(--head);padding:6px 10px;font-size:.84rem;overflow-wrap:anywhere}
+.sb i{width:9px;height:9px;border-radius:50%;background:var(--line2);flex:none}
+.sd,.md{padding:10px 12px}.tag{display:inline-block;font-weight:800;font-size:.8rem;border-radius:8px;padding:0 8px;background:var(--t-navy);color:var(--navy);margin-bottom:4px}
+.ad{display:inline-block;background:var(--t-gold);border:1.5px dashed var(--gold);border-radius:6px;padding:2px 8px;font-weight:800;font-size:.84rem}
+.hsp{display:block;width:100%;text-align:left;border:1.5px dashed var(--line2);border-radius:8px;background:var(--surface);padding:7px 10px;margin:5px 0;min-height:40px}
+.hsp.url{flex:1;margin:0;border-radius:14px;min-height:34px;padding:3px 10px;min-width:0;overflow-wrap:anywhere}
+.hsp[aria-pressed="true"]{border-style:solid;border-color:var(--accent);background:var(--t-orange)}
+.sv{width:100%;max-width:640px;height:auto;display:block;margin:0 auto}
+.sv text{fill:var(--fg);font:700 14px var(--font);text-anchor:middle}.sv text.sm{font-weight:600;font-size:12.5px}
+.sv .bx{fill:var(--t-blue);stroke:var(--blue);stroke-width:2}.sv .bx2{fill:var(--t-orange);stroke:var(--accent);stroke-width:2}.sv .bx3{fill:var(--t-green);stroke:var(--good);stroke-width:2}.sv .bx4{fill:var(--t-gold);stroke:var(--gold);stroke-width:2}
+.sv .ln1{fill:none;stroke:var(--navy);stroke-width:2.5}.sv .ah{fill:var(--navy)}
+.dflow{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;margin:8px 0}
+.dn{border:1.5px solid var(--navy);background:var(--t-navy);border-radius:11px;padding:8px 11px}.dn b{display:block}
+.dn.yes{border-color:var(--good);background:var(--t-green)}.dn.no{border-color:var(--bad);background:var(--t-bad)}
+.chips2{display:grid;gap:6px;margin:8px 0}
+.chip2{text-align:left;border:1.5px solid var(--line2);border-radius:9px;background:var(--surface);padding:7px 11px;min-height:42px}
+.chip2[aria-pressed="true"]{background:var(--t-navy);border-color:var(--navy);font-weight:700}
+.chip2.hit{background:var(--t-green);border-color:var(--good)}.chip2.miss{border:2.5px solid var(--gold);background:var(--t-gold)}.chip2.fa{background:var(--t-bad);border-color:var(--bad);text-decoration:line-through}
+.mrow{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;border:1px solid var(--line);border-radius:9px;padding:6px 10px;margin:5px 0}
+.mrow>span{flex:1 1 260px}.msel{min-height:40px;border:1.5px solid var(--line2);border-radius:8px;background:var(--surface);padding:0 8px}
+.msel.okf{border-color:var(--good);background:var(--t-green)}.msel.nof{border-color:var(--bad);background:var(--t-bad)}
+.rbrow{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.rbrow .seg button{min-width:48px;justify-content:center}
+.lbl{display:block;font-weight:700;margin:8px 0}.lbl .in-t{display:block;width:100%;font-weight:400;margin-top:4px}
+.in-t{border:1.5px solid var(--line2);border-radius:9px;background:var(--surface);color:var(--fg);padding:7px 10px}
+.lab .donebadge{display:none}.lab.isdone .donebadge{display:inline-block}
+.mm .nd.main rect{fill:var(--c)}
+
+.ponly{display:none}
+@media print{
+  .ponly{display:block}#siftBox{display:none}
+  @page{size:A4;margin:14mm}
+  *{animation:none!important;transition:none!important}
+  .seg,.search,#subSeg{display:none!important}
+  .card{break-inside:auto!important}
+  .q,.sc,.kc,tr,.svgbox,.duo,.mrow,.ar,.dn{break-inside:avoid}
+  .svgbox svg{min-width:0!important;width:100%!important;height:auto}
+  #sub-tantang,.fc,#top{display:none!important}
+  textarea{min-height:70px}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+
+</style>
+</head>
+<body>
+<script>document.documentElement.className+=" js";try{var t=localStorage.getItem("ld2tp2.theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></symbol><symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.8 1-2.3A7 7 0 0 0 12 2z"/></symbol><symbol id="i-cards" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol><symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16.2 7.8-2.1 6.3-6.3 2.1 2.1-6.3z"/></symbol><symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></symbol><symbol id="i-edit" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></symbol><symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></symbol><symbol id="i-flask" viewBox="0 0 24 24"><path d="M10 2v7.5L4 20a1 1 0 0 0 .9 1.5h14.2A1 1 0 0 0 20 20l-6-10.5V2M8.5 2h7"/></symbol><symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></symbol><symbol id="i-map" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="12" cy="18" r="3"/><path d="M8.5 7.5 10.5 16M15.5 7.5 13.5 16M9 6h6"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol><symbol id="i-print" viewBox="0 0 24 24"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></symbol><symbol id="i-refresh" viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/><path d="M3 12A9 9 0 0 1 18.5 5.8L21 8"/><path d="M21 3v5h-5"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol><symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol><symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol><symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></symbol></defs></svg>
+<div id="rbar"></div>
+<div class="wrap">
+<header class="hero" id="mulai"><div class="in">
+<svg class="hart" viewBox="0 0 400 300" aria-hidden="true">
+<g class="fl1"><g transform="rotate(-4 150 150)"><rect x="40" y="20" width="200" height="250" rx="12" fill="#fff"/><rect x="40" y="20" width="200" height="34" rx="12" fill="#2B6CB0"/><rect x="40" y="40" width="200" height="14" fill="#2B6CB0"/><circle cx="56" cy="37" r="4" fill="#fff"/><circle cx="70" cy="37" r="4" fill="#fff"/><rect x="88" y="30" width="138" height="14" rx="7" fill="#fff"/>
+<g fill="#C9D6E5"><rect x="56" y="70" width="150" height="14" rx="4" fill="#1F4E79"/><rect x="56" y="94" width="168" height="8" rx="4"/><rect x="56" y="108" width="150" height="8" rx="4"/><rect x="56" y="122" width="160" height="8" rx="4"/></g>
+<g font-family="Calibri,Carlito,sans-serif" font-size="14" font-weight="700" fill="#1F2A37"><circle cx="66" cy="160" r="9" fill="#1D7A3C"/><text x="84" y="165">Penulis</text><circle cx="66" cy="188" r="9" fill="#1D7A3C"/><text x="84" y="193">Tanggal</text><circle cx="66" cy="216" r="9" fill="#1D7A3C"/><text x="84" y="221">Referensi</text><circle cx="66" cy="244" r="9" fill="#E8702A"/><text x="84" y="249">Reputasi ?</text></g>
+<g stroke="#fff" stroke-width="2.5" fill="none"><path d="M61 160l4 4 7-8M61 188l4 4 7-8M61 216l4 4 7-8"/></g></g></g>
+<g class="fl2"><circle cx="270" cy="130" r="62" fill="rgba(255,255,255,.18)" stroke="#FFC857" stroke-width="10"/><path d="M314 176l48 48" stroke="#FFC857" stroke-width="16" stroke-linecap="round"/><path d="M244 130l18 18 36-38" stroke="#fff" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g fill="#FFC857"><circle cx="372" cy="30" r="5" class="blink"/><circle cx="20" cy="30" r="4"/><circle cx="370" cy="280" r="4"/></g>
+</svg>
+<button class="thm" id="thm" type="button" aria-label="Ganti mode terang atau gelap"><svg class="ic" aria-hidden="true"><use href="#i-moon"/></svg></button>
+<div class="txt">
+<div class="eyebrow">Informatika · Kelas VII · Fase D · Literasi Digital (LD2)</div>
+<h1>LD2-TP2 · Menilai Kredibilitas Sumber Informasi</h1>
+<p class="tp"><b>Tujuan pembelajaran:</b> menilai kredibilitas sumber informasi digital secara kritis.</p>
+<div class="sub">Mulai dari <b>Diagnostik</b>, pelajari <b>Materi</b>, coba <b>Ruang praktik</b>, kerjakan <b>Latihan</b>, lalu isi <b>Refleksi</b>. <b>Setelah disimpan lewat portal, halaman ini bekerja tanpa internet</b>; hanya tautan di tab Sumber dan tugas audit sumber yang butuh internet.</div>
+<div class="heroprog" aria-live="polite"><div class="row"><span>Kemajuan belajarmu</span><span id="hpTxt">0 / 22</span></div><div class="bar"><i id="hpBar"></i></div></div>
+</div></div></header>
+
+<nav class="tabs" aria-label="Bagian halaman"><div class="in" id="tabs" role="tablist">
+<button role="tab" data-t="diagnostik" aria-selected="true"><svg class="ic" aria-hidden="true"><use href="#i-compass"/></svg>Diagnostik</button>
+<button role="tab" data-t="materi" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg>Materi</button>
+<button role="tab" data-t="praktik" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-flask"/></svg>Ruang praktik</button>
+<button role="tab" data-t="latihan" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg>Latihan</button>
+<button role="tab" data-t="refleksi" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-edit"/></svg>Refleksi</button>
+<button role="tab" data-t="sumber" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-link"/></svg>Sumber</button>
+</div></nav>
+<noscript><div class="noscript">Halaman ini memakai JavaScript untuk bagian interaktif. Aktifkan JavaScript di browser.</div></noscript>
+<main>
+<div class="card audiocard" id="audioMateri">
+<h2 style="margin:0 0 4px">🎧 Dengarkan: Materi dan Ruang Praktik Kredibilitas Sumber</h2>
+<p class="small" style="margin:0 0 8px">Durasi 3 menit 21 detik. Simak penjelasannya sebelum membaca materi dan mengerjakan praktik.</p>
+<audio id="audPlayer" controls preload="metadata" style="width:100%" aria-label="Audio materi dan ruang praktik Kredibilitas Sumber" src="audio/ld2-tp2-f56259a7.mp3">Browser ini tidak mendukung pemutar audio.</audio>
+<label class="small" style="display:block;margin-top:6px">Kecepatan putar
+<select onchange="document.getElementById('audPlayer').playbackRate=+this.value"><option value="0.75">0,75×</option><option value="1" selected>1×</option><option value="1.25">1,25×</option><option value="1.5">1,5×</option></select></label>
+</div>
+<style>
+@supports selector(:has(*)){.audiocard{display:none}
+body:has(#p-materi:not([hidden])) .audiocard,body:has(#p-praktik:not([hidden])) .audiocard{display:block}}
+@media print{.audiocard{display:none!important}}
+</style>
+
+
+<section class="pane" id="p-diagnostik">
+<div class="card rv"><div class="ttl"><span class="ibub g"><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg></span><h2 style="margin:0">Skenario: kabar “tinggi 10 cm” di grup</h2></div>
+<p><b>Kelompok Cerdas</b> (Aisyah, Bima, Citra, Dedi) Kelas VII sedang mencari tahu cara menambah tinggi badan. Seseorang mengirim tautan ke grup: <i>“Wajib dibaca, sebarkan!”</i> Mereka menemukan dua halaman berikut. <i>(Semua nama, alamat, dan isi fiktif.)</i></p>
+<div class="duo">
+<div class="site a"><div class="sb"><i></i><i></i><i></i><span>bacasehatcepat.example/rahasia-tinggi</span></div><div class="sd"><span class="tag">Halaman A</span><h4>TERBONGKAR!!! Tinggi Naik 10 cm dalam Seminggu!</h4><p class="small">Oleh: Admin · Tanggal: tidak tercantum<br>“Kata para ahli luar negeri, wajib minum jus ajaib ini.” Bagikan ke 10 grup!</p><span class="ad">IKLAN: BELI JUS AJAIB, DISKON 70%</span></div></div>
+<div class="site b"><div class="sb"><i></i><i></i><i></i><span>kesehatan.contoh.go.id/artikel/tumbuh-kembang</span></div><div class="sd"><span class="tag">Halaman B</span><h4>Faktor yang Memengaruhi Tinggi Badan Anak</h4><p class="small">Oleh: tim penulis, ditinjau dokter spesialis anak · Diperbarui: 12 Maret 2026<br>Memuat daftar rujukan ke lembaga kesehatan dan kontak redaksi.</p></div></div>
+</div>
+<h3>Pertanyaan pemantik</h3><div id="pmBox"></div>
+<div class="callout gold"><b class="h">Pertanyaan pemandu</b><p><b>Bagaimana kita memutuskan sumber mana yang layak dipercaya, dan apa yang dilakukan bila belum yakin?</b> Tidak ada jawaban benar atau salah pada pemantik; kamu akan meninjaunya lagi saat refleksi.</p></div>
+</div>
+<div class="card rv"><div class="ttl"><span class="ibub o"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg></span><h2 style="margin:0">Ingat kembali bekalmu</h2></div>
+<p class="small">LD2-TP2 melanjutkan LD2-TP1 (data, informasi, dan konten digital yang berkualitas). Baca dulu bekal berikut.</p>
+<div class="callout blue"><b class="h">Dari LD2-TP1 · Data dan informasi</b><p><b>Data</b> adalah fakta mentah. Setelah diolah dan diberi konteks, data menjadi <b>informasi</b> yang berguna untuk mengambil keputusan.</p></div>
+<div class="callout blue"><b class="h">Dari LD2-TP1 · Ciri informasi berkualitas</b><p><b>Akurat</b> (benar), <b>relevan</b> (sesuai kebutuhan), <b>terkini</b> (masih berlaku), dan <b>dapat dipertanggungjawabkan</b> (sumber dan pembuatnya jelas). Sekarang kita fokus pada ciri terakhir: <b>menilai sumbernya</b>.</p></div>
+<div class="callout gold"><b class="h">Catatan</b><p>Diagnostik ini <b>tidak dinilai</b>. Tujuannya agar kamu dan guru tahu bagian mana yang perlu diperkuat.</p></div>
+</div>
+<div class="card rv"><div class="ttl"><span class="ibub "><svg class="ic" aria-hidden="true"><use href="#i-compass"/></svg></span><h2 style="margin:0">Pertanyaan diagnostik</h2></div>
+<p class="small">Delapan pertanyaan pengetahuan awal (dua untuk tiap ITP), lalu tiga pertanyaan <b>survei</b>.</p>
+<div id="diagBox"></div><div class="msg" id="diagRes"></div>
+<div class="btnrow"><button class="btn ghost small" type="button" id="diagRst">Ulangi diagnostik</button><button class="btn small" type="button" data-tab="materi">Lanjut ke Materi</button></div>
+</div>
+</section>
+
+<section class="pane" id="p-materi" hidden>
+<div class="card rv" id="tujuan"><div class="ttl"><span class="ibub "><svg class="ic" aria-hidden="true"><use href="#i-bulb"/></svg></span><h2 style="margin:0">Mulai dari pertanyaan</h2></div>
+<ul><li>Apakah situs yang muncul paling atas di hasil pencarian pasti benar?</li><li>Siapa yang membuat informasi itu, dan apa untungnya bila kita percaya?</li><li>Bagaimana jika fotonya terlihat asli, tetapi ternyata buatan AI?</li></ul>
+<nav class="jump" aria-label="Navigasi cepat materi"><a data-go="itp1">ITP-1 Kredibilitas</a><a data-go="itp2">ITP-2 Pertanyaan kritis</a><a data-go="itp3">ITP-3 Memeriksa sumber</a><a data-go="itp4">ITP-4 Menilai dan bersikap</a><a data-go="peta">Peta pikiran</a><a data-go="istilah">Kartu istilah</a></nav>
+</div>
+<div class="card rv"><div class="ttl"><span class="ibub g"><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg></span><h2 style="margin:0">Tujuan dan indikator</h2></div>
+<div class="tablebox"><table class="t">
+<tr><th>Elemen · LD2</th><td>Informasi dan konten digital (Literasi Digital)</td></tr>
+<tr><th>TP · LD2-TP2</th><td><b>Menilai kredibilitas sumber informasi digital secara kritis.</b></td></tr>
+<tr><th>Materi pokok</th><td>Kredibilitas Sumber Informasi Digital</td></tr>
+<tr><th>Letak dalam ATP</th><td>Kelas VII · Semester Genap · TM 11 · 3 JP · STEM: T dan S. Prasyarat: LD2-TP1.</td></tr>
+</table></div>
+<div class="tablebox"><table class="t"><tr><th>ITP</th><th>Murid mampu…</th><th>Sub-materi</th><th>Ada di</th></tr>
+<tr><td><b>1</b></td><td>menjelaskan arti kredibilitas sumber informasi dan alasan pentingnya.</td><td>Kredibilitas dan tiga unsurnya; fakta dan opini</td><td>Materi A · Praktik 1</td></tr>
+<tr><td><b>2</b></td><td>mengajukan pertanyaan kritis terhadap sebuah informasi.</td><td>Siapa, kapan, mengapa, bagaimana</td><td>Materi B · Praktik 3</td></tr>
+<tr><td><b>3</b></td><td>memeriksa penulis, tanggal, referensi, dan reputasi sumber.</td><td>Bedah halaman web, membaca lateral, media sosial dan konten AI</td><td>Materi C · Praktik 2 dan 4</td></tr>
+<tr><td><b>4</b></td><td>menilai kualitas sumber dan menentukan sikap yang tepat.</td><td>Rubrik penilaian, sumber pembanding</td><td>Materi D · Praktik 5–7</td></tr></table></div>
+<h3>Perjalanan Literasi Digital</h3>
+<div class="tl"><div class="tm"><b class="n">LD2-TP1 · Kelas VII Ganjil</b><p style="margin:0">Data, informasi, dan konten digital yang berkualitas.</p></div>
+<div class="tm now"><b class="n">LD2-TP2 · sekarang (TM 11)</b><p style="margin:0">Menilai kredibilitas sumber informasi digital.</p></div>
+<div class="tm"><b class="n">LD3 dan LD4 (TM 12–13)</b><p style="margin:0">Media pers digital, lalu materi literasi digital berikutnya.</p></div></div>
+</div>
+
+<details class="acc rv"><summary>Catatan untuk guru: alur Pembelajaran Mendalam, TPACK-STEM, dan asesmen</summary><div class="body">
+<p class="small">Isinya usulan; silakan sesuaikan dengan kondisi kelas. 1 TM = 3 JP × 40 menit = 120 menit.</p>
+<div class="tablebox"><table class="t"><tr><th>Pengalaman belajar</th><th>Kegiatan murid</th><th>Fitur halaman</th><th>Waktu</th></tr>
+<tr><td><b>Memahami</b> (berkesadaran)</td><td>Membandingkan Halaman A dan B, mengisi diagnostik, mempelajari unsur kredibilitas dan pertanyaan kritis.</td><td>Diagnostik, Materi A dan B, Praktik 1 dan 3</td><td>± 40 menit</td></tr>
+<tr><td><b>Mengaplikasi</b> (bermakna)</td><td>Membedah halaman web, membaca lateral, menilai dengan rubrik, mengaudit satu sumber nyata secara berkelompok.</td><td>Materi C dan D, Praktik 2, 4–7</td><td>± 55 menit</td></tr>
+<tr><td><b>Merefleksi</b> (menggembirakan)</td><td>Tantangan 90 detik, latihan, menilai diri, dan membuat komitmen sebelum membagikan informasi.</td><td>Latihan, Refleksi</td><td>± 25 menit</td></tr></table></div>
+<h3>TPACK-STEM</h3>
+<div class="tablebox"><table class="t"><tr><th>Unsur</th><th>Wujud dalam pembelajaran</th></tr>
+<tr><td><b>Konten (C)</b></td><td>Kredibilitas sumber, pertanyaan kritis, indikator sumber, sikap terhadap informasi meragukan.</td></tr>
+<tr><td><b>Pedagogi (P)</b></td><td>Inkuiri berbasis kasus, diskusi berpasangan, kerja kelompok audit sumber, umpan balik langsung.</td></tr>
+<tr><td><b>Teknologi (T)</b></td><td>Halaman interaktif, mesin pencari, pencarian gambar terbalik, layanan cek fakta.</td></tr>
+<tr><td><b>Sains (S)</b></td><td>Bernalar berbasis bukti: klaim → bukti → pembanding → kesimpulan sementara (contoh klaim kesehatan).</td></tr>
+<tr><td><b>Penguat (E, M)</b></td><td>Menyempurnakan rubrik buatan kelompok (E); menjumlahkan dan menafsirkan skor (M). ATP menandai TP ini dengan T dan S.</td></tr></table></div>
+<p><b>Dimensi Profil Lulusan:</b> penalaran kritis, kewargaan, kolaborasi, dan komunikasi.</p>
+<p><b>Miskonsepsi yang perlu diluruskan:</b> “situs teratas pasti benar”, “tampilan rapi berarti kredibel”, “.go.id atau tanda centang menjamin semua isinya benar”, “yang banyak dibagikan pasti benar”, “foto adalah bukti”.</p>
+<p><b>Diferensiasi:</b> murid yang perlu penguatan memakai tabel ciri kredibel dan bekerja berpasangan; murid yang cepat mencoba uji CRAAP, langkah SIFT, dan membuat rubrik sendiri.</p>
+<p><b>Asesmen:</b> awal (diagnostik), proses (Praktik dan pengamatan diskusi), akhir (Latihan uraian dan audit sumber pada Praktik 7).</p>
+<p class="small"><b>Catatan teknis:</b> jawaban dan kemajuan hanya tersimpan di peramban perangkat murid. Minta murid mengunduh catatan di tab Refleksi untuk dikumpulkan.</p>
+</div></details>
+
+<div class="card rv" id="peta"><div class="ttl"><span class="ibub p"><svg class="ic" aria-hidden="true"><use href="#i-map"/></svg></span><h2 style="margin:0">Peta pikiran</h2></div>
+<p class="small">Ketuk atau tekan Enter pada simpul untuk membaca penjelasannya. Geser ke samping bila layar sempit.</p>
+<div class="svgbox min mm"><svg id="mmSvg" viewBox="0 0 800 440" role="group" aria-label="Peta pikiran kredibilitas sumber informasi"></svg></div>
+<div class="mminfo" id="mmInfo" aria-live="polite"><b class="t">Pilih salah satu simpul.</b></div>
+<details class="acc" style="margin-top:10px"><summary>Versi teks peta konsep</summary><div class="body"><div class="cmap"><div class="cm-root">Kredibilitas sumber informasi digital</div><div class="cm-br">
+<div class="cm-b c-blue"><h4>Kredibilitas</h4><ul><li>Keahlian</li><li>Niat dan tujuan</li><li>Rekam jejak</li></ul><a data-go="itp1">ITP-1</a></div>
+<div class="cm-b c-orange"><h4>Pertanyaan kritis</h4><ul><li>Siapa</li><li>Kapan</li><li>Mengapa</li><li>Bagaimana</li></ul><a data-go="itp2">ITP-2</a></div>
+<div class="cm-b c-green"><h4>Memeriksa sumber</h4><ul><li>Penulis dan tanggal</li><li>Referensi dan reputasi</li><li>Membaca lateral</li></ul><a data-go="itp3">ITP-3</a></div>
+<div class="cm-b c-purple"><h4>Menilai dan bersikap</h4><ul><li>Rubrik</li><li>Sumber pembanding</li><li>Tahan sebelum bagikan</li></ul><a data-go="itp4">ITP-4</a></div>
+</div></div></div></details>
+</div>
+<div class="accbar"><button class="btn ghost small" type="button" id="accOpen">Buka semua pengayaan</button><button class="btn ghost small" type="button" id="accClose">Tutup semua</button></div>
+
+<div class="card itp rv" id="itp1"><div class="ttl"><span class="ibub "><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg></span><h2 style="margin:0">A. Kredibilitas dan pentingnya</h2></div>
+<div class="callout blue"><b class="h">KONSEP KUNCI · Percaya karena alasan, bukan karena tampilan</b><p><b>Kredibilitas</b> adalah tingkat sebuah sumber dapat dipercaya. Sumber yang kredibel dapat diandalkan karena pembuatnya <b>berkompeten</b>, <b>jujur niatnya</b>, dan <b>punya rekam jejak baik</b>.</p></div>
+<div class="svgbox min"><svg class="sv" viewBox="0 0 640 150" role="img" aria-label="Sumber menghasilkan informasi, informasi memengaruhi keputusan; kredibilitas menentukan keamanan jalur ini">
+<rect class="bx" x="10" y="30" width="160" height="62" rx="12"/><text x="90" y="58">Sumber</text><text class="sm" x="90" y="76">siapa pembuatnya?</text>
+<rect class="bx2" x="240" y="30" width="160" height="62" rx="12"/><text x="320" y="58">Informasi</text><text class="sm" x="320" y="76">apa isinya?</text>
+<rect class="bx3" x="470" y="30" width="160" height="62" rx="12"/><text x="550" y="58">Keputusan</text><text class="sm" x="550" y="76">apa yang kulakukan?</text>
+<path class="ln1" d="M172 61H232"/><path class="ah" d="M238 61l-10-6v12z"/><path class="ln1" d="M402 61H462"/><path class="ah" d="M468 61l-10-6v12z"/>
+<rect class="bx4" x="140" y="108" width="360" height="34" rx="17"/><text x="320" y="130">Kredibilitas menentukan apakah jalur ini aman</text></svg></div>
+<div class="grid3"><div class="kc c-blue"><b>Keahlian</b><p>Pembuat memahami topiknya: pendidikan, pengalaman, atau lembaga.</p></div><div class="kc c-orange"><b>Niat dan tujuan</b><p>Untuk menginformasikan, bukan semata menjual atau menggiring.</p></div><div class="kc c-green"><b>Rekam jejak</b><p>Dikenal akurat, mau mengoreksi kekeliruan, identitasnya jelas.</p></div></div>
+<h3>Mengapa penting?</h3>
+<div class="tablebox"><table class="t"><tr><th>Bidang</th><th>Jika sumber tidak kredibel</th><th>Jika sumber kredibel</th></tr>
+<tr><td><b>Kesehatan</b></td><td>Salah memakai obat atau ramuan.</td><td>Keputusan lebih aman.</td></tr><tr><td><b>Belajar</b></td><td>Tugas memuat data keliru.</td><td>Tugas dapat dipertanggungjawabkan.</td></tr><tr><td><b>Keuangan</b></td><td>Tertipu hadiah atau tawaran palsu.</td><td>Tawaran diperiksa dulu.</td></tr><tr><td><b>Sosial</b></td><td>Ikut menyebarkan hoaks.</td><td>Menjadi penyaring informasi bagi teman.</td></tr></table></div>
+<h3>Fakta dan opini</h3>
+<div class="tablebox"><table class="t"><tr><th></th><th>Fakta</th><th>Opini</th></tr><tr><td><b>Arti</b></td><td>Pernyataan yang dapat diperiksa benar atau salahnya.</td><td>Pendapat, penilaian, atau perasaan.</td></tr><tr><td><b>Contoh</b></td><td>“Perpustakaan sekolah buka pukul 07.00.” (bisa dicek)</td><td>“Perpustakaan sekolah paling nyaman.”</td></tr><tr><td><b>Kata penanda</b></td><td>angka, waktu, tempat, nama</td><td>menurutku, sebaiknya, terbaik, mungkin</td></tr></table></div>
+<p class="small">Sumber kredibel pun bisa keliru, dan sumber yang meragukan sesekali bisa benar. Karena itu yang kita nilai adalah <b>seberapa besar alasan untuk percaya</b>, lalu kita periksa klaimnya.</p>
+<div class="callout gold"><b class="h">Jawaban ITP-1</b><p>Kredibilitas adalah <b>tingkat sumber dapat dipercaya</b> berdasarkan keahlian, niat, dan rekam jejaknya. Penting karena <b>keputusan kita bergantung pada informasi</b> yang kita percayai.</p></div>
+<div class="btnrow"><button class="btn" type="button" data-paham="1" aria-pressed="false">Saya paham</button></div></div>
+
+<div class="card itp rv" id="itp2"><div class="ttl"><span class="ibub o"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg></span><h2 style="margin:0">B. Empat pertanyaan kritis</h2></div>
+<div class="callout blue"><b class="h">KONSEP KUNCI · Bertanya sebelum percaya</b><p>Sebelum mempercayai atau membagikan, ajukan empat pertanyaan: <b>siapa, kapan, mengapa, bagaimana</b>.</p></div>
+<div class="grid3"><div class="kc c-blue"><b>Siapa?</b><p>Siapa pembuat atau pengirimnya? Apakah ahli? Siapa yang mendanai?</p></div><div class="kc c-orange"><b>Kapan?</b><p>Kapan terbit atau diperbarui? Apakah masih berlaku?</p></div><div class="kc c-gold"><b>Mengapa?</b><p>Apa tujuannya: memberi tahu, menjual, mengajak, menghibur? Siapa diuntungkan?</p></div><div class="kc c-green"><b>Bagaimana?</b><p>Bagaimana informasi diperoleh? Adakah data atau rujukan? Bagaimana nada bahasanya?</p></div></div>
+<h3>Contoh penerapan (fiktif)</h3>
+<p>Pesan: “Minum jus ajaib setiap pagi, penyakit apa pun sembuh dalam 3 hari!”</p>
+<div class="tablebox"><table class="t"><tr><th>Pertanyaan</th><th>Temuan</th><th>Kesimpulan sementara</th></tr><tr><td><b>Siapa</b></td><td>Pengirim “Admin”, tanpa identitas.</td><td>Tidak jelas.</td></tr><tr><td><b>Kapan</b></td><td>Tidak ada tanggal.</td><td>Tidak dapat dipastikan masih berlaku.</td></tr><tr><td><b>Mengapa</b></td><td>Ada tautan beli jus.</td><td>Tujuannya menjual.</td></tr><tr><td><b>Bagaimana</b></td><td>Tanpa data; hanya “kata ahli”.</td><td>Tidak ada bukti yang bisa dicek.</td></tr></table></div>
+<div class="callout green"><b class="h">Satu pertanyaan tambahan</b><p>“<b>Apa kata sumber lain?</b>” Pertanyaan ini mengantar kita ke membaca lateral.</p></div>
+<div class="callout gold"><b class="h">Jawaban ITP-2</b><p>Tanyakan <b>siapa</b> pembuatnya, <b>kapan</b> dibuat, <b>mengapa</b> dibuat, dan <b>bagaimana</b> buktinya. Jawaban yang kosong adalah tanda untuk berhati-hati.</p></div>
+<div class="btnrow"><button class="btn" type="button" data-paham="2" aria-pressed="false">Saya paham</button></div></div>
+
+<div class="card itp rv" id="itp3"><div class="ttl"><span class="ibub g"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span><h2 style="margin:0">C. Memeriksa penulis, tanggal, referensi, dan reputasi</h2></div>
+<div class="callout blue"><b class="h">KONSEP KUNCI · Periksa halamannya, lalu keluar dari halaman itu</b><p>Petunjuk di halaman membantu, tetapi penipu bisa menirunya. Karena itu periksa juga <b>apa kata pihak lain</b> tentang sumber tersebut.</p></div>
+<h3>Bedah halaman web (ilustrasi)</h3><p class="small">Ketuk tiap bagian untuk membaca apa yang perlu diperiksa.</p>
+<div class="mock" id="mock"><div class="sb"><i></i><i></i><i></i><button class="hsp url" type="button" data-h="domain">https://kesehatan.contoh.example/artikel/vitamin-d</button></div><div class="md">
+<button class="hsp" type="button" data-h="judul"><b style="font-size:1.15rem">Vitamin D dan Kesehatan Tulang</b></button>
+<button class="hsp" type="button" data-h="penulis">Oleh: dr. Rina Pratiwi, Sp.A · Tim Redaksi Kesehatan</button>
+<button class="hsp" type="button" data-h="tanggal">Terbit 2 Januari 2026 · Diperbarui 12 Maret 2026</button>
+<button class="hsp" type="button" data-h="isi">Paparan sinar matahari pagi membantu tubuh membentuk vitamin D. Kebutuhan tiap orang berbeda…</button>
+<button class="hsp" type="button" data-h="ref">Rujukan: [1] Pedoman gizi, lembaga kesehatan · [2] Jurnal kedokteran anak</button>
+<button class="hsp" type="button" data-h="iklan">Iklan: suplemen vitamin (berlabel “iklan”)</button>
+<button class="hsp" type="button" data-h="tentang">Tentang kami · Kontak · Kebijakan redaksi · Koreksi</button></div></div>
+<div class="info show" id="hsinfo" aria-live="polite">Ketuk salah satu bagian halaman di atas.</div>
+<div class="tablebox"><table class="t"><tr><th>Yang diperiksa</th><th>Ciri kredibel</th><th>Ciri kurang kredibel</th></tr><tr><td><b>Penulis</b></td><td>Nama jelas, keahlian dan kontak tersedia.</td><td>“Admin”, anonim, tanpa kontak.</td></tr><tr><td><b>Tanggal</b></td><td>Tercantum terbit dan pembaruan.</td><td>Tanpa tanggal atau sudah sangat lama.</td></tr><tr><td><b>Referensi</b></td><td>Rujukan dan data yang dapat dicek.</td><td>“Katanya”, “para ahli” tanpa nama.</td></tr><tr><td><b>Reputasi situs</b></td><td>Ada halaman Tentang/Redaksi, mau mengoreksi.</td><td>Pengelola tidak jelas, iklan menyesatkan.</td></tr><tr><td><b>Bahasa dan tujuan</b></td><td>Netral, fakta dipisah dari opini.</td><td>Bombastis, memancing emosi, mendesak dibagikan.</td></tr></table></div>
+<h3>Petunjuk dari alamat situs Indonesia</h3>
+<div class="tablebox"><table class="t"><tr><th>Akhiran</th><th>Peruntukan menurut kebijakan PANDI</th></tr><tr><td><b>.go.id</b></td><td>Instansi pemerintah (diatur peraturan menteri).</td></tr><tr><td><b>.ac.id</b></td><td>Lembaga pendidikan tinggi; perlu SK pendirian dan surat pimpinan.</td></tr><tr><td><b>.sch.id</b></td><td>Sekolah dan lembaga pendidikan nonformal yang diakui; perlu surat kepala sekolah atau SK.</td></tr><tr><td><b>.co.id</b></td><td>Badan usaha; perlu Nomor Induk Berusaha.</td></tr><tr><td><b>.or.id</b></td><td>Organisasi, perkumpulan, komunitas; perlu akta atau surat keterangan organisasi.</td></tr><tr><td><b>.id, .my.id, .web.id</b></td><td>Terbuka luas, termasuk untuk perorangan.</td></tr></table></div>
+<div class="callout gold"><b class="h">Petunjuk, bukan jaminan</b><p>Akhiran resmi tidak menjamin semua isinya benar, dan alamat bisa ditiru dengan ejaan mirip. Alamat tanpa akhiran khusus juga tidak otomatis buruk.</p></div>
+<h3>Membaca lateral</h3>
+<p>Peneliti Stanford (Wineburg dan McGrew) mengamati 45 orang: 10 sejarawan, 10 pemeriksa fakta profesional, dan 25 mahasiswa. Pemeriksa fakta <b>membaca lateral</b>: setelah melihat sekilas, mereka membuka tab lain untuk mencari tahu siapa di balik situs itu. Yang bertahan di satu halaman (<b>membaca vertikal</b>) lebih mudah terkecoh tampilan.</p>
+<div class="svgbox min"><svg class="sv" viewBox="0 0 640 225" role="img" aria-label="Perbandingan membaca vertikal dan lateral">
+<text x="150" y="18">Membaca vertikal</text><rect class="bx4" x="60" y="30" width="180" height="140" rx="10"/><text class="sm" x="150" y="56">Situs yang dinilai</text><path class="ln1" d="M150 70V140"/><path class="ah" d="M150 152l-7-12h14z"/><text class="sm" x="150" y="192">Hanya percaya apa yang</text><text class="sm" x="150" y="208">dikatakan situs itu sendiri</text>
+<text x="462" y="18">Membaca lateral</text><rect class="bx2" x="372" y="30" width="180" height="44" rx="10"/><text class="sm" x="462" y="57">Situs yang dinilai</text><path class="ln1" d="M410 76L340 122M462 76V122M514 76L584 122"/>
+<rect class="bx3" x="282" y="124" width="116" height="52" rx="8"/><text class="sm" x="340" y="146">Tab baru:</text><text class="sm" x="340" y="163">siapa pengelola?</text><rect class="bx3" x="404" y="124" width="116" height="52" rx="8"/><text class="sm" x="462" y="146">Tab baru:</text><text class="sm" x="462" y="163">media tepercaya</text><rect class="bx3" x="526" y="124" width="108" height="52" rx="8"/><text class="sm" x="580" y="146">Tab baru:</text><text class="sm" x="580" y="163">cek fakta</text><text class="sm" x="462" y="204">Menilai situs dari apa kata pihak lain</text></svg></div>
+<h3>Langkah SIFT</h3><p class="small">SIFT dikembangkan Mike Caulfield. Ketuk tiap langkah.</p>
+<div class="seg" id="siftSeg" role="group" aria-label="Langkah SIFT"></div><div class="info show" id="siftBox" aria-live="polite"></div>
+<ul class="ponly"><li><b>Stop:</b> jeda dulu, kenali sumber dan emosimu.</li><li><b>Investigate:</b> selidiki siapa pembuatnya.</li><li><b>Find:</b> cari liputan lain yang tepercaya.</li><li><b>Trace:</b> lacak klaim, foto, atau video ke konteks aslinya.</li></ul>
+<h3>Media sosial, foto, video, dan suara buatan AI</h3>
+<div class="tablebox"><table class="t"><tr><th>Yang ditemui</th><th>Periksa</th><th>Jangan tertipu oleh</th></tr><tr><td><b>Unggahan akun</b></td><td>Siapa pemilik akun, sejak kapan aktif, apa saja yang biasa diunggah, apakah tautannya ke situs resmi.</td><td>Jumlah pengikut, tanda suka, atau nama akun yang mirip tokoh.</td></tr><tr><td><b>Tangkapan layar</b></td><td>Cari unggahan aslinya di sumber resmi.</td><td>Logo dan tata letak yang terlihat meyakinkan.</td></tr><tr><td><b>Foto</b></td><td>Cari gambar secara terbalik (misalnya Google Lens) untuk melihat kapan dan di mana pertama muncul.</td><td>Foto lama yang dipakai untuk peristiwa baru.</td></tr><tr><td><b>Video atau suara</b></td><td>Cari liputan dari media tepercaya dan cek fakta; perhatikan konteks.</td><td>Wajah dan suara yang mirip tokoh (deepfake).</td></tr></table></div>
+<div class="callout purple"><b class="h">Mata saja tidak cukup</b><p>Gerak bibir tidak pas, teks dalam gambar kacau, atau kulit terlalu mulus bisa menjadi petunjuk. Namun teknologi AI terus membaik, sehingga <b>konten tanpa keanehan belum tentu asli</b>. Telusuri asalnya. Jangan unggah foto orang lain ke layanan pendeteksi sembarangan.</p></div>
+<details class="acc"><summary>Pengayaan: uji CRAAP</summary><div class="body"><p>Disusun Sarah Blakeslee di perpustakaan California State University, Chico (2004).</p><div class="tablebox"><table class="t"><tr><th>Kriteria</th><th>Pertanyaan utama</th></tr><tr><td><b>Currency</b> (kebaruan)</td><td>Kapan terbit atau diperbarui?</td></tr><tr><td><b>Relevance</b> (relevansi)</td><td>Sesuai kebutuhanku?</td></tr><tr><td><b>Authority</b> (otoritas)</td><td>Siapa pembuatnya dan apa keahliannya?</td></tr><tr><td><b>Accuracy</b> (akurasi)</td><td>Adakah rujukan yang dapat dicek?</td></tr><tr><td><b>Purpose</b> (tujuan)</td><td>Memberi tahu, menjual, membujuk, atau menghibur?</td></tr></table></div></div></details>
+<div class="callout gold"><b class="h">Jawaban ITP-3</b><p>Periksa <b>penulis, tanggal, referensi, dan reputasi</b> pada halaman, lalu <b>baca lateral</b>. Untuk foto, video, dan suara, telusuri <b>asal pertamanya</b>.</p></div>
+<div class="btnrow"><button class="btn" type="button" data-paham="3" aria-pressed="false">Saya paham</button></div></div>
+
+<div class="card itp rv" id="itp4"><div class="ttl"><span class="ibub p"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg></span><h2 style="margin:0">D. Menilai kualitas dan menentukan sikap</h2></div>
+<div class="callout blue"><b class="h">KONSEP KUNCI · Nilai, bandingkan, baru putuskan</b><p>Rubrik membantu menilai secara adil. Skor adalah alat berpikir, bukan vonis.</p></div>
+<h3>Rubrik penilaian sederhana</h3><p>Beri <b>0</b> (tidak ada), <b>1</b> (sebagian), atau <b>2</b> (jelas) untuk lima aspek, maksimal 10. Rubrik ini contoh latihan, bukan standar baku.</p>
+<div class="tablebox"><table class="t"><tr><th>Aspek</th><th>0</th><th>1</th><th>2</th></tr><tr><td><b>Penulis</b></td><td>Anonim</td><td>Nama ada, keahlian tak jelas</td><td>Nama, keahlian, kontak jelas</td></tr><tr><td><b>Tanggal</b></td><td>Tidak ada</td><td>Ada tetapi lama</td><td>Ada dan terkini</td></tr><tr><td><b>Referensi</b></td><td>Tidak ada</td><td>Ada sebagian</td><td>Lengkap dan dapat dicek</td></tr><tr><td><b>Reputasi situs</b></td><td>Tidak dikenal</td><td>Cukup dikenal</td><td>Redaksi jelas, mau mengoreksi</td></tr><tr><td><b>Tujuan dan bahasa</b></td><td>Menjual atau menggiring</td><td>Bercampur</td><td>Netral dan informatif</td></tr></table></div>
+<div class="grid3"><div class="kc c-green"><b>8–10 · Cenderung kredibel</b><p>Tetap bersikap kritis.</p></div><div class="kc c-gold"><b>5–7 · Perlu pembanding</b><p>Cari sumber lain sebelum dipercaya.</p></div><div class="kc c-red"><b>0–4 · Kurang kredibel</b><p>Jangan dipercaya atau dibagikan.</p></div></div>
+<h3>Sikap tepat terhadap informasi meragukan</h3>
+<div class="dflow"><div class="dn"><b>1. Tahan</b>Jangan langsung percaya atau bagikan.</div><div class="dn"><b>2. Periksa</b>Penulis, tanggal, referensi, reputasi.</div><div class="dn"><b>3. Bandingkan</b>Minimal dua sumber tepercaya dan independen.</div><div class="dn yes"><b>4a. Cocok</b>Percaya dengan hati-hati; catat sumbernya.</div><div class="dn no"><b>4b. Tidak cocok</b>Jangan bagikan; laporkan bila hoaks.</div></div>
+<h3>Di mana mencari pembanding?</h3>
+<ul><li><b>Instansi resmi</b> sesuai topik (kesehatan, pendidikan, cuaca).</li><li><b>Media pers</b> yang punya redaksi; status pendataannya dapat dicek di laman Dewan Pers.</li><li><b>Pemeriksa fakta</b>, misalnya TurnBackHoax (Mafindo) atau CekFakta.com.</li></ul>
+<div class="callout gold"><b class="h">Jawaban ITP-4</b><p><b>Tahan, periksa, bandingkan, putuskan.</b> Bila belum dapat dipastikan, jangan dibagikan.</p></div>
+<div class="btnrow"><button class="btn" type="button" data-paham="4" aria-pressed="false">Saya paham</button></div></div>
+
+<div class="card rv" id="istilah"><div class="ttl"><span class="ibub "><svg class="ic" aria-hidden="true"><use href="#i-cards"/></svg></span><h2 style="margin:0">Kartu istilah</h2></div>
+<p class="small">Ketuk kartu untuk membalik. Buka semua kartu agar tercatat selesai.</p>
+<div class="fc"><button class="fcard" id="fcard" type="button" aria-live="polite"><div class="face front"><div class="term" id="fcTerm"></div><div class="hint" id="fcNo"></div></div><div class="face back"><div id="fcDef"></div><div class="ex" id="fcEx"></div></div></button></div>
+<div class="fcnav"><button class="btn ghost" type="button" id="fcPrev">Sebelumnya</button><button class="btn ghost" type="button" id="fcNext">Berikutnya</button></div>
+<details class="acc"><summary>Daftar istilah (versi teks)</summary><div class="body"><div class="tablebox"><table class="t" id="fcList"></table></div></div></details></div>
+
+<div class="card rv"><div class="ttl"><span class="ibub g"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg></span><h2 style="margin:0">Rangkuman inti</h2></div>
+<div class="tablebox"><table class="t"><tr><th>ITP</th><th>Intinya</th><th>Kata kunci</th></tr><tr><td><b>1</b></td><td>Percaya pada sumber harus punya alasan.</td><td>keahlian, niat, rekam jejak</td></tr><tr><td><b>2</b></td><td>Bertanya sebelum percaya.</td><td>siapa, kapan, mengapa, bagaimana</td></tr><tr><td><b>3</b></td><td>Periksa halaman, lalu lihat kata pihak lain.</td><td>referensi, reputasi, lateral</td></tr><tr><td><b>4</b></td><td>Nilai, bandingkan, putuskan.</td><td>rubrik, pembanding, tahan</td></tr></table></div>
+<div class="btnrow"><button class="btn" type="button" data-tab="praktik">Lanjut ke Ruang praktik</button></div></div>
+</section>
+
+<section class="pane" id="p-praktik" hidden>
+<div class="card rv"><div class="ttl"><span class="ibub o"><svg class="ic" aria-hidden="true"><use href="#i-flask"/></svg></span><h2 style="margin:0">Ruang praktik</h2></div><p>Tujuh praktik. Setiap praktik punya <b>Misi</b> yang otomatis tercentang saat kamu berhasil. Semua contoh <b>fiktif</b>.</p></div>
+<div class="card lab rv" id="lab1"><div class="row"><h3 style="margin:0">Praktik 1 · Seberapa kredibel?</h3><span class="pill ok donebadge">Selesai</span></div><p>Pilih penilaian yang paling tepat untuk tiap sumber.</p><div class="callout gold"><b class="h">Petunjuk</b><p>Tanyakan siapa pembuatnya, kapan, dan apa buktinya.</p></div><ul class="chal" id="c1"></ul><div id="l1"></div><div class="btnrow"><button class="btn ghost" type="button" id="l1r">Ulangi</button></div></div>
+<div class="card lab rv" id="lab2"><div class="row"><h3 style="margin:0">Praktik 2 · Temukan tanda kurang kredibel</h3><span class="pill ok donebadge">Selesai</span></div><p>Ketuk semua catatan yang menunjukkan tanda sumber kurang kredibel, lalu tekan Periksa.</p><div class="callout gold"><b class="h">Petunjuk</b><p>Tiga catatan justru ciri sumber yang baik.</p></div><ul class="chal" id="c2"></ul><div id="l2m" class="chips2"></div><div class="btnrow"><button class="btn" type="button" id="l2c">Periksa</button><button class="btn ghost" type="button" id="l2r">Ulangi</button></div><div class="msg" id="l2s" role="status"></div></div>
+<div class="card lab rv" id="lab3"><div class="row"><h3 style="margin:0">Praktik 3 · Pasangkan pertanyaan kritis</h3><span class="pill ok donebadge">Selesai</span></div><p>Tentukan jenis tiap pertanyaan.</p><div class="callout gold"><b class="h">Petunjuk</b><p>“Siapa mendanai” termasuk pertanyaan tentang pihak di balik informasi.</p></div><ul class="chal" id="c3"></ul><div id="l3"></div><div class="btnrow"><button class="btn" type="button" id="l3c">Periksa</button></div><div class="msg" id="l3s" role="status"></div></div>
+<div class="card lab rv" id="lab4"><div class="row"><h3 style="margin:0">Praktik 4 · Simulasi membaca lateral</h3><span class="pill ok donebadge">Selesai</span></div><p>Kamu membuka halaman yang mencurigakan. Buka beberapa “tab baru” untuk menyelidiki, lalu putuskan.</p><div class="callout gold"><b class="h">Petunjuk</b><p>Jangan hanya membaca ulang halaman itu. Cari apa kata pihak lain.</p></div><ul class="chal" id="c4"></ul>
+<div class="site a"><div class="sb"><i></i><i></i><i></i><span>herbal-ajaib.example/daun-penurun-gula</span></div><div class="sd"><h4>Gula Darah Normal dalam 1 Hari dengan Daun Ajaib!</h4><p class="small">Oleh: Prof. Anton Wijaya · “Terbukti ilmiah” · Foto pasien sebelum dan sesudah · Tombol: Pesan Kapsul Sekarang</p></div></div>
+<div class="seg" id="latSeg" role="group" aria-label="Tab penyelidikan"></div><div id="latRes" aria-live="polite"></div>
+<p style="margin-top:8px"><b>Keputusanmu:</b></p><div class="seg" id="latDec" role="group" aria-label="Keputusan"></div><div class="msg" id="l4s" role="status"></div></div>
+<div class="card lab rv" id="lab5"><div class="row"><h3 style="margin:0">Praktik 5 · Penilai rubrik</h3><span class="pill ok donebadge">Selesai</span></div><p>Pilih kasus, beri skor 0–2 untuk lima aspek, lalu periksa.</p><div class="callout gold"><b class="h">Petunjuk</b><p>Gunakan tabel rubrik di Materi D.</p></div><ul class="chal" id="c5"></ul><div class="seg" id="rbSeg" role="group" aria-label="Pilih kasus"></div><p id="rbCase" class="callout blue"></p><div id="rbRows"></div><p><b>Total skor: <span id="rbTot">0</span> / 10</b> · <span id="rbBand">belum lengkap</span></p><div class="btnrow"><button class="btn" type="button" id="rbC">Periksa penilaian</button></div><div class="msg" id="l5s" role="status"></div></div>
+<div class="card lab rv" id="lab6"><div class="row"><h3 style="margin:0">Praktik 6 · Sikap yang tepat</h3><span class="pill ok donebadge">Selesai</span></div><p>Pilih tindakan terbaik pada tiap situasi.</p><div class="callout gold"><b class="h">Petunjuk</b><p>Ingat alur tahan, periksa, bandingkan, putuskan.</p></div><ul class="chal" id="c6"></ul><div id="l6"></div><div class="btnrow"><button class="btn ghost" type="button" id="l6r">Ulangi</button></div></div>
+<div class="card lab rv" id="lab7"><div class="row"><h3 style="margin:0">Praktik 7 · Audit sumber pilihanmu</h3><span class="pill ok donebadge">Selesai</span></div><p>Berkelompok, pilih satu situs atau artikel yang aman dan disetujui guru, lalu audit. Perlu internet; bila tidak ada, gunakan artikel cetak dari guru.</p><div class="callout gold"><b class="h">Petunjuk</b><p>Buka tab baru untuk mencari tahu tentang pengelolanya.</p></div><ul class="chal" id="c7"></ul>
+<div id="audit">
+<label class="lbl">Nama situs atau judul artikel<input class="in-t" id="h0" type="text" maxlength="160"></label>
+<label class="lbl">Skor tiap aspek (penulis, tanggal, referensi, reputasi, tujuan) beserta alasannya<textarea class="in-t" id="h1" rows="4"></textarea></label>
+<label class="lbl">Sumber pembanding yang ditemukan (minimal dua)<textarea class="in-t" id="h2" rows="3"></textarea></label>
+<label class="lbl">Kesimpulan sikap kelompok<textarea class="in-t" id="h3" rows="2"></textarea></label>
+<div id="h4"></div></div></div>
+</section>
+
+<section class="pane" id="p-latihan" hidden>
+<div class="card rv"><div class="ttl"><span class="ibub "><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg></span><h2 style="margin:0">Latihan</h2></div><p>Pilih bentuk soal. Label <b>L1</b> memahami, <b>L2</b> mengaplikasi, <b>L3</b> merefleksi. Tekan <b>Periksa</b> setelah semua soal pada satu bagian dijawab.</p><div class="seg" id="subSeg" role="group" aria-label="Bentuk soal"></div></div>
+<div class="card sub" id="sub-mcq"><h3 style="margin-top:0">Pilihan ganda</h3><p class="small">Pilih satu jawaban untuk setiap soal.</p><div id="qb-mcq"></div><p id="sc-mcq" role="status"></p><div class="btnrow"><button class="btn small" type="button" data-chk="mcq">Periksa</button><button class="btn ghost small" type="button" data-re="mcq">Ulangi</button></div></div>
+<div class="card sub" id="sub-multi" hidden><h3 style="margin-top:0">Pilihan ganda kompleks</h3><p class="small">Pilih semua jawaban yang benar.</p><div id="qb-multi"></div><p id="sc-multi" role="status"></p><div class="btnrow"><button class="btn small" type="button" data-chk="multi">Periksa</button><button class="btn ghost small" type="button" data-re="multi">Ulangi</button></div></div>
+<div class="card sub" id="sub-tf" hidden><h3 style="margin-top:0">Benar atau salah</h3><p class="small">Tentukan benar atau salah tiap pernyataan.</p><div id="qb-tf"></div><p id="sc-tf" role="status"></p><div class="btnrow"><button class="btn small" type="button" data-chk="tf">Periksa</button><button class="btn ghost small" type="button" data-re="tf">Ulangi</button></div></div>
+<div class="card sub" id="sub-match" hidden><h3 style="margin-top:0">Menjodohkan</h3><p class="small">Tentukan aspek pemeriksaan yang sesuai dengan tiap temuan.</p><div id="qb-match"></div><p id="sc-match" role="status"></p><div class="btnrow"><button class="btn small" type="button" data-chk="match">Periksa</button><button class="btn ghost small" type="button" data-re="match">Ulangi</button></div></div>
+<div class="card sub" id="sub-short" hidden><h3 style="margin-top:0">Isian singkat</h3><p class="small">Ketik satu kata atau frasa singkat.</p><div id="qb-short"></div><p id="sc-short" role="status"></p><div class="btnrow"><button class="btn small" type="button" data-chk="short">Periksa</button><button class="btn ghost small" type="button" data-re="short">Ulangi</button></div></div>
+<div class="card sub" id="sub-order" hidden><h3 style="margin-top:0">Mengurutkan</h3><p class="small">Susun langkah dengan tombol ▲ ▼.</p><div id="qb-order"></div><p id="sc-order" role="status"></p><div class="btnrow"><button class="btn small" type="button" data-chk="order">Periksa</button><button class="btn ghost small" type="button" data-re="order">Ulangi</button></div></div>
+<div class="card sub" id="sub-uraian" hidden><h3 style="margin-top:0">Soal uraian (termasuk HOTS)</h3><p class="small">Tulis jawabanmu dulu, baru buka kunci. Centang butir rubrik yang sudah kamu penuhi.</p><div id="qb-uraian"></div></div>
+<div class="card sub" id="sub-tantang" hidden><h3 style="margin-top:0">Tantangan 90 detik</h3><p class="small">Jawab sebanyak mungkin soal acak sebelum waktu habis. Target: 5 benar.</p><div id="qb-tantang"></div></div>
+</section>
+
+<section class="pane" id="p-refleksi" hidden>
+<div class="card rv"><div class="ttl"><span class="ibub p"><svg class="ic" aria-hidden="true"><use href="#i-edit"/></svg></span><h2 style="margin:0">Refleksi</h2></div><p class="small">Catatan tersimpan di perangkatmu saja dan tidak dikirim ke mana pun. Gunakan tombol Unduh bila diminta guru.</p>
+<h3>Pertanyaan refleksi</h3><div id="refBox"></div><h3>Penilaian diri</h3><div class="rate" id="rateBox"></div><h3>Rencana tindak lanjutku</h3><p class="small">Ketuk komitmen yang akan kamu lakukan.</p><div id="protBox"></div>
+<div class="btnrow"><button class="btn" type="button" id="refSave">Simpan refleksi</button><button class="btn ghost" type="button" id="refDl"><svg class="ic" aria-hidden="true"><use href="#i-dl"/></svg>Unduh catatan (.txt)</button></div></div>
+<div class="card rv"><h2>Ringkasan kemajuan</h2><div class="prog" id="progBox"></div><div class="callout green" id="progMsg" style="margin-top:12px"></div>
+<div class="btnrow"><button class="btn ghost" type="button" id="btnPrint"><svg class="ic" aria-hidden="true"><use href="#i-print"/></svg>Cetak / simpan PDF</button><button class="btn ghost" type="button" id="btnReset"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Ulang dari awal</button></div></div>
+</section>
+
+<section class="pane" id="p-sumber" hidden>
+<div class="card rv"><div class="ttl"><span class="ibub "><svg class="ic" aria-hidden="true"><use href="#i-link"/></svg></span><h2 style="margin:0">Sumber belajar</h2></div>
+<p class="small">Disusun 16 Desember 2026. Tautan berasal dari ATP sekolah, berkas materi sebelumnya, dan pencarian web; tautan dapat berubah, jadi buka sekali sebelum dibagikan kepada murid.</p>
+<h3>Buku dan portal pendidikan</h3><div class="src"><div class="it"><a href="https://static-sc.cloudapp.web.id/content/pdf/bukuteks/kurikulum21/BS_INFORMATIKA_VII.pdf" target="_blank" rel="noopener">Buku Siswa Informatika Kelas VII (PDF)</a><small>Buku teks rujukan pada ATP.</small></div><div class="it"><a href="https://static-sc.cloudapp.web.id/content/pdf/bukuteks/kurikulum21/BG_INFORMATIKA_VII.pdf" target="_blank" rel="noopener">Buku Guru Informatika Kelas VII (PDF)</a><small>Panduan pembelajaran dan asesmen.</small></div><div class="it"><a href="https://static-sc.cloudapp.web.id/content/buku_elektronik_kurmer/buku/informatika7-v2/" target="_blank" rel="noopener">Buku Elektronik Informatika Kelas VII</a><small>Versi buku elektronik.</small></div><div class="it"><a href="https://buku.kemendikdasmen.go.id" target="_blank" rel="noopener">Portal Buku Kemendikdasmen</a><small>Buku teks dan nonteks resmi.</small></div><div class="it"><a href="https://rumah.pendidikan.go.id/ruang/murid" target="_blank" rel="noopener">Rumah Pendidikan · Ruang Murid</a><small>Pintu masuk layanan belajar murid.</small></div><div class="it"><a href="https://murid.kemendikdasmen.go.id/sumber-belajar" target="_blank" rel="noopener">Sumber Belajar Murid</a><small>Materi belajar dari Kemendikdasmen.</small></div><div class="it"><a href="https://murid.kemendikdasmen.go.id/sumber-belajar/sub-unit/3c695357-22da-42ef-912d-236e5babf1fb/materi/etika-digital-e860079b-d73f-431e-bb7a-7e7798d24b13" target="_blank" rel="noopener">Materi Etika Digital</a><small>Bacaan pendukung sikap bermedia digital.</small></div><div class="it"><a href="https://kbbi.kemdikbud.go.id" target="_blank" rel="noopener">KBBI Daring</a><small>Arti kata kredibilitas, referensi, hoaks.</small></div></div><h3>Cara menilai informasi (bahasa Inggris)</h3><div class="src"><div class="it"><a href="https://ed.stanford.edu/news/stanford-scholars-observe-experts-see-how-they-evaluate-credibility-information-online" target="_blank" rel="noopener">Stanford: cara para ahli menilai informasi daring</a><small>Ringkasan penelitian membaca lateral.</small></div><div class="it"><a href="https://purl.stanford.edu/yk133ht8603" target="_blank" rel="noopener">Wineburg dan McGrew, Lateral Reading</a><small>Laporan penelitiannya.</small></div><div class="it"><a href="https://hapgood.us/2019/06/19/sift-the-four-moves/" target="_blank" rel="noopener">SIFT: The Four Moves (Mike Caulfield)</a><small>Penjelasan asli langkah SIFT.</small></div><div class="it"><a href="https://library.csuchico.edu/sites/default/files/craap-test.pdf" target="_blank" rel="noopener">CRAAP Test, CSU Chico (PDF)</a><small>Daftar pertanyaan CRAAP.</small></div><div class="it"><a href="https://www.aap.com.au/factcheck-resources/how-to-spot-ai-based-visual-disinformation/" target="_blank" rel="noopener">AAP FactCheck: mengenali disinformasi visual AI</a><small>Tips memeriksa gambar, video, dan suara.</small></div><div class="it"><a href="https://mediasmarts.ca/teacher-resources/spotting-deepfakes" target="_blank" rel="noopener">MediaSmarts: Spotting Deepfakes</a><small>Bahan ajar untuk guru.</small></div></div><h3>Sumber pembanding, cek fakta, dan domain (Indonesia)</h3><div class="src"><div class="it"><a href="https://turnbackhoax.id" target="_blank" rel="noopener">TurnBackHoax (Mafindo)</a><small>Cek fakta kabar yang beredar.</small></div><div class="it"><a href="https://cekfakta.com" target="_blank" rel="noopener">CekFakta.com</a><small>Kolaborasi cek fakta media.</small></div><div class="it"><a href="https://dewanpers.or.id" target="_blank" rel="noopener">Dewan Pers</a><small>Data perusahaan pers dan pengaduan.</small></div><div class="it"><a href="https://www.komdigi.go.id/" target="_blank" rel="noopener">Kementerian Komunikasi dan Digital</a><small>Informasi resmi bidang komunikasi dan digital.</small></div><div class="it"><a href="https://katadata.co.id/amp/digital/teknologi/6a6abc13eac70/komdigi-wanti-wanti-ancaman-deepfake-konten-ai-makin-sulit-dibedakan-dari-asli" target="_blank" rel="noopener">Katadata: peringatan Komdigi tentang deepfake</a><small>Berita, Juli 2026.</small></div><div class="it"><a href="https://pandi.id/public/files/2024/10/kebijakan-pendaftaran-nama-domain-versi-9-0-bilingual-new-1729151599.pdf" target="_blank" rel="noopener">Kebijakan Pendaftaran Nama Domain PANDI versi 9.0 (PDF)</a><small>Peruntukan akhiran domain Indonesia.</small></div></div>
+<h3>Pencarian cepat</h3><div class="search"><input type="search" id="srcQ" placeholder="Cari sumber, misalnya: buku, cek fakta" aria-label="Cari sumber"><span class="small" id="srcN"></span></div></div>
+</section>
+</main>
+<footer class="rv"><p>Disusun oleh <b>Herman Jaya, S.Pd.</b><br>Mata pelajaran Informatika<br>SMP Negeri 4 Rantau Panjang</p></footer>
+</div>
+<button id="top" type="button" aria-label="Kembali ke atas"><svg class="ic" aria-hidden="true"><use href="#i-up"/></svg></button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){"use strict";
+var $=function(s,r){return (r||document).querySelector(s)};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var KEY="ld2tp2.";
+var PUB=false;
+function sget(k,d){try{var v=localStorage.getItem(KEY+k);return v===null?d:JSON.parse(v)}catch(e){return d}}
+function sset(k,v){try{localStorage.setItem(KEY+k,JSON.stringify(v))}catch(e){}}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function scramble(n){var a=[],i,t=0;for(i=0;i<n;i++)a.push(i);var s;do{s=shuffle(a)}while(s.every(function(v,k){return v===k})&&t++<20);return s}
+function mk(h){var d=document.createElement("div");d.innerHTML=h.trim();return d.firstChild}
+var toastT;function toast(m){var t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove("on")},2200)}
+function setMsg(el,t,ok){el.className="msg show"+(ok?" okk":"");el.innerHTML=t}
+function clearMsg(el){el.className="msg";el.innerHTML=""}
+/* tema */
+function curDark(){var a=document.documentElement.getAttribute("data-theme");if(a)return a==="dark";return !!(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)}
+function themeIcon(){$("#thm use").setAttribute("href",curDark()?"#i-sun":"#i-moon")}
+$("#thm").addEventListener("click",function(){var t=curDark()?"light":"dark";document.documentElement.setAttribute("data-theme",t);try{localStorage.setItem(KEY+"theme",t)}catch(e){}themeIcon()});themeIcon();
+/* kemajuan */
+var PROG=[["diag","Diagnostik",0],["p1","Paham ITP-1",0],["p2","Paham ITP-2",0],["p3","Paham ITP-3",0],["p4","Paham ITP-4",0],["kartu","Kartu istilah",0],
+["lab1","Praktik 1",1],["lab2","Praktik 2",1],["lab3","Praktik 3",1],["lab4","Praktik 4",1],["lab5","Praktik 5",1],["lab6","Praktik 6",1],["lab7","Praktik 7",1],
+["mcq","Pilihan ganda",2],["multi","Ganda kompleks",2],["tf","Benar-salah",2],["match","Menjodohkan",2],["short","Isian singkat",2],["order","Mengurutkan",2],["uraian","Uraian",2],["tantang","Tantangan 90 detik",2],["refleksi","Refleksi",3]];
+var GROUPS=["Memahami","Mengaplikasi (praktik)","Latihan","Merefleksi"];
+var done=sget("done",{});
+function updProg(){
+  var n=PROG.filter(function(p){return done[p[0]]}).length;
+  $("#hpTxt").textContent=n+" / "+PROG.length;$("#hpBar").style.width=(n/PROG.length*100)+"%";
+  $$("[data-paham]").forEach(function(b){var d=!!done["p"+b.dataset.paham];b.setAttribute("aria-pressed",d);b.textContent=d?"Sudah paham ✓":"Saya paham"});
+  for(var i=1;i<=7;i++){$("#lab"+i).classList.toggle("isdone",!!done["lab"+i])}
+  renderProgress();
+}
+function mark(k,m){if(done[k])return;done[k]=1;sset("done",done);updProg();toast(m||"Kemajuan tersimpan ✓")}
+function renderProgress(){
+  $("#progBox").innerHTML=GROUPS.map(function(g,gi){var it=PROG.filter(function(p){return p[2]===gi}),c=it.filter(function(p){return done[p[0]]}).length;return '<div class="r"><b>'+g+'</b><div class="bar"><i style="width:'+Math.round(c/it.length*100)+'%"></i></div><span>'+c+'/'+it.length+'</span></div>'}).join("");
+  var left=PROG.filter(function(p){return !done[p[0]]}).map(function(p){return p[1]});
+  $("#progMsg").innerHTML=left.length?'<b class="h">Terus semangat ('+(PROG.length-left.length)+' dari '+PROG.length+')</b><p>Belum selesai: '+esc(left.slice(0,6).join(", "))+(left.length>6?", dan lainnya":"")+'.</p>':'<b class="h">Semua kegiatan selesai</b><p>Hebat! Biasakan tahan, periksa, bandingkan, lalu putuskan.</p>';
+}
+$$("[data-paham]").forEach(function(b){b.addEventListener("click",function(){var k="p"+b.dataset.paham;if(done[k]){delete done[k];sset("done",done);updProg()}else mark(k,"ITP-"+b.dataset.paham+" ditandai paham")})});
+/* tab */
+var TABS=["diagnostik","materi","praktik","latihan","refleksi","sumber"];
+var io=null;
+function reveal(){var els=$$(".rv:not(.in)");if(!("IntersectionObserver" in window)){els.forEach(function(e){e.classList.add("in")});return}
+  if(!io)io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:0});els.forEach(function(e){io.observe(e)})}
+function showTab(t,noscroll){
+  if(TABS.indexOf(t)<0)t="diagnostik";
+  TABS.forEach(function(n){$("#p-"+n).hidden=(n!==t)});
+  $$("#tabs button").forEach(function(b){b.setAttribute("aria-selected",b.dataset.t===t?"true":"false")});
+  try{history.replaceState(null,"","#"+t)}catch(e){}
+  if(!noscroll)window.scrollTo({top:$("nav.tabs").offsetTop,behavior:"smooth"});
+  if(t==="refleksi")renderProgress();reveal();
+}
+$$("#tabs button").forEach(function(b){b.addEventListener("click",function(){showTab(b.dataset.t)})});
+$$("[data-tab]").forEach(function(b){b.addEventListener("click",function(){showTab(b.dataset.tab)})});
+function goTo(id){var e=document.getElementById(id);if(!e)return;var p=e.closest("section.pane");if(p&&p.hidden)showTab(p.id.slice(2),true);setTimeout(function(){e.scrollIntoView({behavior:"smooth",block:"start"})},60)}
+document.addEventListener("click",function(ev){var a=ev.target.closest("[data-go]");if(a){ev.preventDefault();goTo(a.dataset.go)}});
+$$("a[data-go]").forEach(function(a){a.setAttribute("role","button");a.tabIndex=0;a.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();goTo(a.dataset.go)}})});
+var topBtn=$("#top");
+window.addEventListener("scroll",function(){var h=document.documentElement,m=h.scrollHeight-h.clientHeight;$("#rbar").style.width=(m>0?h.scrollTop/m*100:0)+"%";topBtn.classList.toggle("on",h.scrollTop>600)},{passive:true});
+topBtn.addEventListener("click",function(){window.scrollTo({top:0,behavior:"smooth"})});
+var openBefore=[];
+window.addEventListener("beforeprint",function(){$$(".rv").forEach(function(e){e.classList.add("in")});openBefore=$$("details:not([open])");openBefore.forEach(function(d){d.open=true})});
+window.addEventListener("afterprint",function(){openBefore.forEach(function(d){d.open=false})});
+$("#btnPrint").addEventListener("click",function(){window.print()});
+var armed=0;$("#btnReset").addEventListener("click",function(){if(Date.now()-armed>5000){armed=Date.now();toast("Tekan sekali lagi untuk menghapus semua kemajuan dan catatan");return}try{Object.keys(localStorage).forEach(function(k){if(k.indexOf(KEY)===0&&k!==KEY+"theme")localStorage.removeItem(k)})}catch(e){}location.reload()});
+$("#accOpen").addEventListener("click",function(){$$("#p-materi details.acc").forEach(function(d){d.open=true})});
+$("#accClose").addEventListener("click",function(){$$("#p-materi details.acc").forEach(function(d){d.open=false})});
+
+/* ===== komponen ===== */
+var LETTERS="ABCDE";
+function applyPerm(q,p){var o=p.map(function(i){return q.o[i]}),a=Array.isArray(q.a)?q.a.map(function(x){return p.indexOf(x)}).sort():p.indexOf(q.a);return {q:q.q,o:o,a:a,w:q.w,lv:q.lv,sec:q.sec}}
+function shufQ(q){return applyPerm(q,shuffle(q.o.map(function(x,i){return i})))}
+function mcEl(q,i,onAns,opts){
+  opts=opts||{};
+  var d=mk('<div class="q"><div class="qt">'+(opts.noNum?'':(i+1)+'. ')+q.q+(q.lv?'<span class="lv">'+q.lv+'</span>':'')+'</div><div class="ops"></div><div class="fb" aria-live="polite"></div></div>');
+  var btns=[];
+  function finish(j){
+    if(d.dataset.ans)return;d.dataset.ans="1";var ok=(j===q.a);
+    if(!opts.survey)d.classList.add(ok?"ok":"no");
+    btns.forEach(function(x,k){x.disabled=true;if(!opts.survey){if(k===q.a)x.classList.add("right");else if(k===j)x.classList.add("wrong")}else x.setAttribute("aria-pressed",k===j)});
+    if(q.w){var f=$(".fb",d);f.innerHTML=(ok?"<b>Tepat.</b> ":"<b>Belum tepat.</b> ")+q.w;f.classList.add("show")}
+    if(onAns)onAns(j,ok);return ok;
+  }
+  q.o.forEach(function(t,j){var b=mk('<button class="op" type="button"'+(opts.defer?' aria-pressed="false"':'')+'><span class="l">'+LETTERS[j]+'</span><span>'+t+'</span></button>');
+    b.addEventListener("click",function(){if(opts.defer){if(d.dataset.ans)return;btns.forEach(function(x){x.setAttribute("aria-pressed","false")});b.setAttribute("aria-pressed","true");d.dataset.sel=j;return}finish(j)});
+    btns.push(b);$(".ops",d).appendChild(b)});
+  d.finish=finish;return d;
+}
+function chalInit(id,items){var ul=$("#"+id);ul.innerHTML=items.map(function(t,i){return '<li'+(i===2?' class="bonus"':'')+'><span class="ck"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span><span class="tx">'+t+'</span></li>'}).join("");return ul}
+function chalSet(ul,f){$$("li",ul).forEach(function(li,k){if(f[k])li.classList.add("done")})}
+/* skenario pilihan */
+function scBuild(box,items,onEnd){
+  var st={ok:0,n:0};box.innerHTML="";
+  items.forEach(function(it,pos){
+    var d=mk('<div class="sc"><div class="tx"><span class="no">'+(pos+1)+'</span>'+it.t+'</div><div class="bt"></div><div class="why"></div></div>'),btns=[];
+    var perm=it.fix?it.o.map(function(x,i){return i}):shuffle(it.o.map(function(x,i){return i}));
+    perm.forEach(function(oi){var b=mk('<button type="button">'+it.o[oi]+'</button>');b.oi=oi;
+      b.addEventListener("click",function(){if(d.dataset.ans)return;d.dataset.ans="1";var ok=oi===it.a;st.n++;if(ok)st.ok++;d.classList.add(ok?"ok":"no");
+        btns.forEach(function(x){x.disabled=true;if(x.oi===it.a)x.classList.add("right");else if(x===b)x.classList.add("wrong")});
+        $(".why",d).innerHTML=(ok?"<b>Tepat.</b> ":"<b>Belum tepat.</b> ")+it.w;if(st.n===items.length)onEnd(st.ok,items.length)});
+      btns.push(b);$(".bt",d).appendChild(b)});
+    box.appendChild(d)});
+}
+/* ===== pemantik ===== */
+var PM=["Mana yang lebih kamu percaya, Halaman A atau B? Apa alasannya?","Apakah situs yang muncul paling atas di hasil pencarian pasti benar?","Apa yang akan kamu lakukan sebelum membagikan informasi yang mengejutkan?"];
+var pm=sget("pm",{});
+PM.forEach(function(q,i){var d=mk('<label class="lbl">'+(i+1)+". "+q+'<textarea class="in-t" rows="2"></textarea></label>');var t=$("textarea",d);t.value=pm[i]||"";t.addEventListener("input",function(){pm[i]=t.value;sset("pm",pm)});$("#pmBox").appendChild(d)});
+/* ===== diagnostik ===== */
+var DIAG=[{"q": "Kredibilitas sumber informasi berarti …", "o": ["banyaknya gambar pada sumber", "banyaknya sumber dibagikan", "kebaruan tampilan sumber", "tingkat sumber dapat dipercaya"], "a": 3, "w": "", "lv": null, "sec": "itp1"}, {"q": "Kredibilitas sumber penting karena …", "o": ["halaman menjadi cepat terbuka", "keputusan kita bergantung pada informasi yang dipercaya", "tampilan halaman menjadi menarik", "informasi menjadi mudah dibagikan"], "a": 1, "w": "", "lv": null, "sec": "itp1"}, {"q": "Pertanyaan kritis “Siapa” bertujuan mengetahui …", "o": ["pembuat informasi dan keahliannya", "waktu informasi diunggah", "jumlah komentar pembaca", "harga produk yang ditawarkan"], "a": 0, "w": "", "lv": null, "sec": "itp2"}, {"q": "Pertanyaan “Mengapa” membantu kita memeriksa …", "o": ["ukuran huruf halaman", "kecepatan internet", "tujuan informasi dibuat", "warna latar halaman"], "a": 2, "w": "", "lv": null, "sec": "itp2"}, {"q": "Tanda sumber kurang kredibel adalah …", "o": ["memiliki halaman Redaksi", "tanpa penulis, tanggal, dan rujukan", "memuat ralat bila keliru", "penulis dan tanggal jelas"], "a": 1, "w": "", "lv": null, "sec": "itp3"}, {"q": "Alamat berakhiran .go.id umumnya dipakai oleh …", "o": ["klub permainan", "toko daring", "instansi pemerintah, tetapi isinya tetap perlu dicermati", "siapa saja tanpa syarat"], "a": 2, "w": "", "lv": null, "sec": "itp3"}, {"q": "Saat menemukan kabar meragukan, kamu sebaiknya …", "o": ["mengabaikan semua berita", "percaya bila banyak yang membagikan", "langsung membagikannya", "mencari pembanding sebelum mempercayai"], "a": 3, "w": "", "lv": null, "sec": "itp4"}, {"q": "Kabar heboh hanya dimuat satu situs tak dikenal. Sikap terbaik …", "o": ["menahan diri dan mengecek ke sumber lain", "membagikan agar yang lain tahu", "membalas dengan emosi", "percaya karena heboh"], "a": 0, "w": "", "lv": null, "sec": "itp4"}];
+var SURV=[{q:"Seberapa sering kamu mencari informasi di internet?",o:["Setiap hari","Beberapa kali seminggu","Jarang","Hampir tidak pernah"]},{q:"Pernahkah kamu membagikan kabar yang ternyata keliru?",o:["Pernah","Mungkin, tidak yakin","Belum pernah"]},{q:"Bagian mana yang paling ingin kamu kuasai?",o:["Mengenali sumber tepercaya","Mengenali foto atau video buatan AI","Memeriksa kabar di grup","Mencari sumber pembanding"]}];
+var ds=sget("diag",{a:{},s:{}});
+var SECN={itp1:"Materi A (kredibilitas)",itp2:"Materi B (pertanyaan kritis)",itp3:"Materi C (memeriksa sumber)",itp4:"Materi D (menilai dan bersikap)"};
+function diagCheck(){
+  if(Object.keys(ds.a).length<DIAG.length)return;
+  var c=0,miss=[];DIAG.forEach(function(q,i){if(ds.a[i]===q.a)c++;else if(miss.indexOf(q.sec)<0)miss.push(q.sec)});
+  setMsg($("#diagRes"),"<b>Kamu menjawab benar "+c+" dari "+DIAG.length+".</b> "+(miss.length?"Perkuat bagian: "+miss.map(function(s){return '<a data-go="'+s+'" href="#">'+SECN[s]+'</a>'}).join(", ")+".":"Bekalmu sudah baik. Lanjutkan ke Materi."),true);
+  mark("diag","Diagnostik selesai ✓");
+}
+function buildDiag(){
+  var box=$("#diagBox");box.innerHTML="";clearMsg($("#diagRes"));
+  DIAG.forEach(function(q,i){var e=mcEl({q:q.q,o:q.o,a:q.a},i,function(j){ds.a[i]=j;sset("diag",ds);diagCheck()});box.appendChild(e);if(ds.a[i]!==undefined)e.finish(ds.a[i])});
+  SURV.forEach(function(q,i){var e=mcEl({q:"Survei: "+q.q,o:q.o,a:-1},i,function(j){ds.s[i]=j;sset("diag",ds)},{survey:true,noNum:true});box.appendChild(e);if(ds.s[i]!==undefined)e.finish(ds.s[i])});
+  diagCheck();
+}
+$("#diagRst").addEventListener("click",function(){ds={a:{},s:{}};sset("diag",ds);buildDiag()});
+buildDiag();
+/* ===== peta pikiran ===== */
+var MM=[
+{id:"a",label:"Kredibilitas",c:"var(--blue)",x:185,y:110,d:"Tingkat sebuah sumber dapat dipercaya.",leaf:[["Keahlian","Pembuat memahami topiknya.",70,40],["Niat dan tujuan","Menginformasikan, bukan menipu atau sekadar menjual.",90,185],["Rekam jejak","Dikenal akurat dan mau mengoreksi.",245,30]]},
+{id:"b",label:"Pertanyaan kritis",c:"var(--accent)",x:615,y:110,d:"Ajukan sebelum mempercayai informasi.",leaf:[["Siapa dan kapan","Siapa pembuatnya dan apakah masih berlaku.",560,30],["Mengapa","Apa tujuannya dan siapa diuntungkan.",725,45],["Bagaimana","Bagaimana informasi diperoleh dan buktinya.",715,185]]},
+{id:"c",label:"Memeriksa sumber",c:"var(--sheet)",x:185,y:330,d:"Periksa halaman, lalu keluar untuk mencari kata pihak lain.",leaf:[["Penulis, tanggal","Nama, keahlian, tanggal terbit dan pembaruan.",90,255],["Referensi, reputasi","Rujukan dapat dicek dan pengelola jelas.",85,400],["Membaca lateral","Buka tab baru untuk menilai situs.",295,410]]},
+{id:"d",label:"Menilai, bersikap",c:"var(--purple)",x:615,y:330,d:"Nilai, bandingkan, lalu putuskan.",leaf:[["Rubrik 0–10","Lima aspek dengan skor 0 sampai 2.",715,255],["Pembanding","Minimal dua sumber tepercaya dan independen.",715,400],["Tahan dulu","Belum pasti berarti jangan dibagikan.",505,410]]}];
+(function(){
+  var lines="",nds="",info={root:["Kredibilitas sumber informasi digital","Menilai sumber secara kritis sebelum percaya, memakai, atau membagikan informasinya."]};
+  function node(id,label,x,y,cls,c){var w=label.length*7+26;nds+='<g class="nd '+cls+'" data-id="'+id+'" tabindex="0" role="button" aria-label="'+esc(label)+'" style="--c:'+c+'"><rect x="'+(x-w/2)+'" y="'+(y-16)+'" width="'+w+'" height="32" rx="16" style="stroke:'+c+'"/><text x="'+x+'" y="'+(y+4.5)+'" text-anchor="middle">'+esc(label)+'</text></g>'}
+  MM.forEach(function(b){lines+='<path class="ln" d="M400 220L'+b.x+' '+b.y+'" style="stroke:'+b.c+'"/>';info[b.id]=[b.label,b.d];
+    b.leaf.forEach(function(l,i){var id=b.id+i;info[id]=[l[0],l[1]];lines+='<path class="ln" d="M'+b.x+' '+b.y+'L'+l[2]+' '+l[3]+'" style="stroke:'+b.c+'"/>';node(id,l[0],l[2],l[3],"leaf",b.c)});
+    node(b.id,b.label,b.x,b.y,"main",b.c)});
+  nds+='<g class="nd root" data-id="root" tabindex="0" role="button" aria-label="Pusat peta"><circle cx="400" cy="220" r="62"/><text x="400" y="214" text-anchor="middle">Kredibilitas</text><text x="400" y="232" text-anchor="middle">sumber</text></g>';
+  $("#mmSvg").innerHTML=lines+nds;
+  $$("#mmSvg .nd").forEach(function(g){function f(){$$("#mmSvg .nd").forEach(function(x){x.classList.toggle("on",x===g)});var i=info[g.dataset.id];$("#mmInfo").innerHTML='<b class="t">'+esc(i[0])+'</b><br>'+esc(i[1])}g.addEventListener("click",f);g.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();f()}})});
+})();
+/* ===== penampil ===== */
+var HS={domain:["Alamat situs","Periksa akhiran dan ejaan nama. Waspadai alamat yang meniru lembaga terkenal dengan huruf diubah."],judul:["Judul","Apakah netral dan sesuai isi? Judul bombastis patut dicurigai."],penulis:["Penulis","Nama dan keahlian jelas serta ada tim redaksi. Cari tahu penulisnya di tab lain."],tanggal:["Tanggal","Ada tanggal terbit dan pembaruan. Informasi kesehatan, harga, dan jadwal cepat kedaluwarsa."],isi:["Isi","Bahasa tidak berlebihan dan membedakan fakta dari opini."],ref:["Referensi","Periksa apakah rujukan benar-benar ada dan mendukung klaim."],iklan:["Iklan","Berlabel “iklan” sehingga terpisah dari artikel. Iklan yang menyamar sebagai berita patut dicurigai."],tentang:["Tentang, Kontak, Redaksi, Koreksi","Tanda pengelola bertanggung jawab dan mau memperbaiki kesalahan."]};
+$$("#mock .hsp").forEach(function(b){b.setAttribute("aria-pressed","false");b.addEventListener("click",function(){$$("#mock .hsp").forEach(function(x){x.setAttribute("aria-pressed",x===b)});var d=HS[b.dataset.h];$("#hsinfo").innerHTML='<b class="t">'+d[0]+'</b><br>'+d[1]})});
+function mkSeg(el,labels,cur,cb){el.innerHTML="";labels.forEach(function(l,i){var b=mk('<button type="button" aria-pressed="'+(i===cur)+'">'+l+'</button>');b.addEventListener("click",function(){$$("button",el).forEach(function(x){x.setAttribute("aria-pressed",x===b)});cb(i,b)});el.appendChild(b)})}
+var SIFT=[["S · Stop (berhenti)","Jeda dulu. Apakah aku kenal sumbernya? Apakah judulnya membuatku marah, takut, atau terlalu senang?"],["I · Investigate (selidiki sumber)","Cari tahu siapa pembuatnya dan apa kepentingannya."],["F · Find (cari liputan lebih baik)","Cari apakah sumber tepercaya lain memberitakan klaim yang sama."],["T · Trace (lacak asal)","Telusuri kutipan, foto, atau video ke konteks aslinya."]];
+function siftShow(i){$("#siftBox").innerHTML='<b class="t">'+SIFT[i][0]+'</b><br>'+SIFT[i][1]}
+mkSeg($("#siftSeg"),["Stop","Investigate","Find","Trace"],0,siftShow);siftShow(0);
+/* ===== kartu ===== */
+var CARDS=[["Kredibilitas","Tingkat sebuah sumber dapat dipercaya.","Artikel lembaga resmi dengan penulis dan rujukan jelas."],["Sumber informasi","Asal atau pembuat suatu informasi.","Situs, akun, buku, atau narasumber."],["Pertanyaan kritis","Pertanyaan sebelum mempercayai informasi: siapa, kapan, mengapa, bagaimana.","“Siapa penulisnya?”"],["Fakta","Pernyataan yang dapat diperiksa kebenarannya.","“Upacara dimulai pukul 07.00.”"],["Opini","Pendapat atau penilaian seseorang.","“Upacara tadi membosankan.”"],["Referensi","Rujukan yang menjadi dasar informasi.","Tautan ke jurnal atau lembaga resmi."],["Reputasi situs","Rekam jejak dan nama baik pengelola situs.","Media yang mau mengoreksi kesalahan."],["Membaca lateral","Membuka tab lain untuk menilai situs dari kata pihak lain.","Mencari “siapa di balik situs ini”."],["Sumber pembanding","Sumber lain yang tepercaya dan independen untuk mengecek.","Instansi resmi, media pers, pemeriksa fakta."],["Klikbait","Judul pancingan berlebihan agar diklik.","“Kamu tidak akan percaya ini!”"],["Deepfake","Gambar, video, atau suara tiruan buatan AI yang tampak nyata.","Video tokoh seolah mengucapkan hal yang tidak pernah ia ucapkan."],["Hoaks","Informasi bohong yang dibuat seolah benar.","Pesan berantai hadiah palsu."]];
+var fcI=0,fcSeen={0:1};
+function paintCard(){var c=CARDS[fcI];$("#fcard").classList.remove("flip");$("#fcTerm").textContent=c[0];$("#fcNo").textContent="Kartu "+(fcI+1)+" dari "+CARDS.length;$("#fcDef").textContent=c[1];$("#fcEx").textContent="Contoh: "+c[2];fcSeen[fcI]=1;if(Object.keys(fcSeen).length===CARDS.length)mark("kartu","Semua kartu sudah dibuka ✓")}
+$("#fcard").addEventListener("click",function(){this.classList.toggle("flip")});
+$("#fcNext").addEventListener("click",function(){fcI=(fcI+1)%CARDS.length;paintCard()});
+$("#fcPrev").addEventListener("click",function(){fcI=(fcI+CARDS.length-1)%CARDS.length;paintCard()});
+$("#fcList").innerHTML="<tr><th>Istilah</th><th>Arti</th><th>Contoh</th></tr>"+CARDS.map(function(c){return "<tr><td><b>"+c[0]+"</b></td><td>"+c[1]+"</td><td>"+c[2]+"</td></tr>"}).join("");
+paintCard();
+
+/* ===== praktik 1 ===== */
+var C3=["Cenderung kredibel","Perlu diperiksa lebih lanjut","Kurang kredibel"];
+var L1=[["Situs kementerian (.go.id) memuat pengumuman resmi lengkap dengan tanggal dan nomor surat.",0,"Pembuat jelas, ada tanggal dan dokumen. Tetap cocokkan bila penting."],["Unggahan anonim: “Dokter rahasia ungkap obat ajaib” tanpa sumber.",2,"Tanpa identitas dan bukti, serta memancing penasaran."],["Blog pribadi seorang guru: ada nama dan tanggal, tetapi tanpa rujukan.",1,"Sebagian aspek terpenuhi; perlu pembanding."],["Artikel media pers dengan nama wartawan, tanggal, dan narasumber jelas.",0,"Ada redaksi, narasumber, dan penanggung jawab."],["Situs penuh iklan pop-up, judul “WAJIB BACA!!!”, tanpa penulis.",2,"Bombastis, tanpa penulis, tujuan komersial."],["Tangkapan layar tanpa tautan: “Harga beras naik besok.”",1,"Mudah dipalsukan dan tanpa sumber; cari data atau berita resmi."]].map(function(r){return {t:r[0],o:C3,a:r[1],w:r[2],fix:1}});
+var u1=chalInit("c1",["Jawab <b>semua</b> sumber.","Tepat minimal <b>5 dari 6</b>.","Bonus: tepat <b>6 dari 6</b>."]);
+function b1(){scBuild($("#l1"),L1,function(ok){chalSet(u1,[1,ok>=5,ok===6]);if(ok>=5)mark("lab1","Praktik 1 selesai ✓");else toast("Belum 5 benar. Tekan Ulangi.")})}
+$("#l1r").addEventListener("click",b1);b1();
+/* praktik 2 */
+var F=[["Judul: TERBONGKAR!!! Rahasia awet muda yang disembunyikan dokter!",1],["Penulis: dr. Rina Pratiwi, Sp.A, dengan kontak redaksi",0],["Penulis: Admin",1],["Tanggal: tidak tercantum",1],["Diperbarui 12 Maret 2026 dan ditinjau tim medis",0],["Rujukan: tidak ada, hanya “kata para ahli”",1],["Iklan pop-up suplemen menutupi layar",1],["Daftar rujukan: lima tautan ke lembaga kesehatan",0],["Tidak ada halaman Tentang atau Kontak",1]];
+var u2=chalInit("c2",["Temukan <b>keenam</b> tanda kurang kredibel.","Jangan menandai ciri yang baik.","Bonus: berhasil tanpa satu pun terlewat atau salah."]),sel={};
+function b2(){sel={};clearMsg($("#l2s"));var h=$("#l2m");h.innerHTML="";F.forEach(function(f,i){var b=mk('<button type="button" class="chip2" aria-pressed="false">'+f[0]+'</button>');b.addEventListener("click",function(){sel[i]=!sel[i];b.classList.remove("hit","miss","fa");b.setAttribute("aria-pressed",!!sel[i])});h.appendChild(b)})}
+$("#l2c").addEventListener("click",function(){var hit=0,miss=0,fa=0;$$("#l2m button").forEach(function(b,i){b.classList.remove("hit","miss","fa");if(F[i][1]&&sel[i]){hit++;b.classList.add("hit")}else if(F[i][1]){miss++;b.classList.add("miss")}else if(sel[i]){fa++;b.classList.add("fa")}});
+ chalSet(u2,[hit===6,hit>0&&!fa,hit===6&&!fa]);setMsg($("#l2s"),"Ditemukan "+hit+" dari 6. Terlewat: "+miss+" (garis kuning). Salah tandai: "+fa+" (dicoret).",!miss&&!fa);if(!miss&&!fa)mark("lab2","Praktik 2 selesai ✓")});
+$("#l2r").addEventListener("click",b2);b2();
+/* praktik 3 */
+var PK=["Siapa","Kapan","Mengapa","Bagaimana"];
+var R3=[["Apakah penulisnya ahli di bidang ini?",0],["Apakah informasi ini masih berlaku?",1],["Adakah pihak yang diuntungkan bila kita percaya?",2],["Dari mana datanya dan adakah bukti yang dapat dicek?",3],["Siapa yang mendanai situs ini?",0],["Kapan halaman ini terakhir diperbarui?",1]];
+var u3=chalInit("c3",["Pasangkan <b>keenam</b> pertanyaan.","Semua pasangan tepat.","Bonus: tepat pada percobaan pertama."]),try3=0;
+R3.forEach(function(r,i){$("#l3").appendChild(mk('<div class="mrow"><span>'+(i+1)+". "+r[0]+'</span><select class="msel" aria-label="Jenis pertanyaan '+(i+1)+'"><option value="">— pilih —</option>'+PK.map(function(p,k){return '<option value="'+k+'">'+p+'</option>'}).join("")+'</select></div>'))});
+$("#l3c").addEventListener("click",function(){var s=$$("#l3 select");if(s.some(function(x){return x.value===""})){toast("Lengkapi semua pasangan dulu");return}try3++;var ok=0;s.forEach(function(x,i){var r=+x.value===R3[i][1];x.classList.remove("okf","nof");x.classList.add(r?"okf":"nof");if(r)ok++});chalSet(u3,[1,ok===6,ok===6&&try3===1]);setMsg($("#l3s"),ok===6?"Semua tepat!":"Tepat "+ok+" dari 6. Perbaiki yang bertanda merah.",ok===6);if(ok===6)mark("lab3","Praktik 3 selesai ✓")});
+/* praktik 4: lateral */
+var LAT=[["Baca ulang halaman itu","Halaman menyebut dirinya “tepercaya” dan menampilkan testimoni. <b>Tidak menambah bukti</b>: ini membaca vertikal.",0],["Cari pengelola situs","(Hasil fiktif) Situs tanpa alamat dan redaksi. Pengelolanya toko penjual kapsul daun.",1],["Cari nama penulis","(Hasil fiktif) Tidak ditemukan profil Prof. Anton Wijaya di kampus atau jurnal mana pun.",1],["Cari di lembaga kesehatan","(Hasil fiktif) Tidak ada dukungan untuk klaim sembuh dalam 1 hari; penderita diminta berkonsultasi ke dokter.",1],["Cek fakta dan foto","(Hasil fiktif) Pemeriksa fakta: foto “pasien” diambil dari iklan lama produk lain.",1]];
+var u4=chalInit("c4",["Buka minimal <b>3 tab</b> di luar halaman itu sebelum memutuskan.","Putuskan dengan tepat.","Bonus: periksa <b>cek fakta dan foto</b>."]),opened={};
+mkSeg($("#latSeg"),LAT.map(function(l){return l[0]}),-1,function(i){opened[i]=1;var id="lr"+i,old=$("#"+id);if(old)old.remove();var d=mk('<div class="info show'+(LAT[i][2]?'':' mid')+'" id="'+id+'"><b class="t">'+LAT[i][0]+'</b><br>'+LAT[i][1]+'</div>');$("#latRes").appendChild(d)});
+mkSeg($("#latDec"),["Percaya dan bagikan","Percaya saja, jangan bagikan","Kurang kredibel: jangan percaya, jangan bagikan"],-1,function(i){var n=[1,2,3,4].filter(function(k){return opened[k]}).length;
+ if(n<3){setMsg($("#l4s"),"Selidiki dulu: buka minimal 3 tab di luar halaman itu (baru "+n+").");return}
+ chalSet(u4,[1,i===2,i===2&&opened[4]]);setMsg($("#l4s"),i===2?"<b>Tepat.</b> Penjual, penulis tak terlacak, dan tanpa dukungan lembaga kesehatan. Ajak orang dewasa atau tenaga kesehatan bila menyangkut obat.":"<b>Belum tepat.</b> Lihat lagi hasil penyelidikanmu.",i===2);if(i===2)mark("lab4","Praktik 4 selesai ✓")});
+/* praktik 5: rubrik */
+var ASP=["Penulis","Tanggal","Referensi","Reputasi situs","Tujuan dan bahasa"];
+var CASES=[["Jus Ajaib","Artikel “Jus Ajaib Sembuhkan Semua Penyakit”: ditulis “Admin”, tanpa tanggal dan rujukan, situs tidak dikenal, penuh iklan penjualan jus.",[0,0,0,0,0]],["Lembaga resmi","Artikel lembaga kesehatan: penulis dan peninjau jelas dengan kontak, diperbarui bulan ini, rujukan lengkap, redaksi jelas dengan kebijakan koreksi, bahasa netral.",[2,2,2,2,2]],["Blog guru olahraga","Blog guru olahraga: ada nama tetapi keahlian gizinya tidak dijelaskan, bertanggal minggu lalu, tanpa rujukan, blog cukup dikenal warga sekolah, bahasa netral.",[1,2,0,1,2]]];
+var u5=chalInit("c5",["Nilai <b>ketiga</b> kasus.","Kategori ketiganya tepat.","Bonus: tiap total berselisih paling banyak 1 dari kunci."]),rbC=0,rbS=[{},{},{}],rbR={};
+function band(t){return t>=8?"Cenderung kredibel":t>=5?"Perlu pembanding":"Kurang kredibel"}
+function sum(a){return a.reduce(function(x,y){return x+y},0)}
+function rbPaint(){var s=rbS[rbC];$("#rbCase").textContent=CASES[rbC][1];var h=$("#rbRows");h.innerHTML="";clearMsg($("#l5s"));
+ ASP.forEach(function(a,i){var r=mk('<div class="rbrow"><span>'+a+'</span><div class="seg" role="group" aria-label="'+a+'"></div></div>');mkSeg($(".seg",r),["0","1","2"],s[i]===undefined?-1:s[i],function(v){s[i]=v;rbTot()});h.appendChild(r)});rbTot()}
+function rbTot(){var s=rbS[rbC],v=Object.keys(s).map(function(k){return s[k]}),t=sum(v);$("#rbTot").textContent=t;$("#rbBand").textContent=v.length===5?band(t):"belum lengkap"}
+mkSeg($("#rbSeg"),CASES.map(function(c){return c[0]}),0,function(i){rbC=i;rbPaint()});
+$("#rbC").addEventListener("click",function(){var s=rbS[rbC],v=ASP.map(function(a,i){return s[i]});if(v.some(function(x){return x===undefined})){toast("Beri skor kelima aspek dulu");return}
+ var key=CASES[rbC][2],t=sum(v),k=sum(key),ok=band(t)===band(k);rbR[rbC]={ok:ok,near:Math.abs(t-k)<=1};
+ var keys=Object.keys(rbR),all=keys.length===3&&keys.every(function(i){return rbR[i].ok});
+ chalSet(u5,[keys.length===3,all,all&&keys.every(function(i){return rbR[i].near})]);
+ setMsg($("#l5s"),(ok?"<b>Kategori tepat.</b> ":"<b>Kategori belum tepat.</b> ")+"Contoh skor: "+ASP.map(function(a,i){return a+" "+key[i]}).join(", ")+" = "+k+" ("+band(k)+"). Selisih kecil wajar bila alasanmu kuat.",ok);if(all)mark("lab5","Praktik 5 selesai ✓")});
+rbPaint();
+/* praktik 6 */
+var L6=[["Temanmu mengirim kabar heboh tanpa sumber ke grup. Langkah pertamamu?",["Menahan dulu dan memeriksa sumbernya","Langsung meneruskan","Membalas dengan marah"],"Menahan diri memberi waktu untuk memeriksa."],["Kamu menemukan klaim kesehatan di satu blog. Apa yang kamu lakukan?",["Mencari pembanding dari lembaga kesehatan resmi","Percaya karena ditulis rapi","Menyebarkannya agar ada yang menguji"],"Tampilan rapi bukan bukti."],["Dua sumber memberi informasi berbeda. Sikap yang tepat?",["Menelusuri pembuat, tanggal, dan rujukan masing-masing","Memilih yang lebih menarik","Memilih yang lebih banyak dibagikan"],"Bandingkan mutu sumber, bukan popularitas."],["Tidak ada sumber tepercaya lain yang memberitakan kabar itu. Sikapmu?",["Tidak membagikan dan menunggu bukti","Tetap membagikan","Membagikan dengan tulisan “katanya”"],"Tanpa pembanding, kabar belum layak dipercaya."]].map(function(r){return {t:r[0],o:r[1],a:0,w:r[2]}});
+var u6=chalInit("c6",["Jawab <b>semua</b> situasi.","Tepat minimal <b>3 dari 4</b>.","Bonus: tepat <b>4 dari 4</b>."]);
+function b6(){scBuild($("#l6"),L6,function(ok){chalSet(u6,[1,ok>=3,ok===4]);if(ok>=3)mark("lab6","Praktik 6 selesai ✓")})}
+$("#l6r").addEventListener("click",b6);b6();
+/* praktik 7 */
+var u7=chalInit("c7",["Isi keempat kolom audit.","Centang keempat pemeriksaan diri.","Bonus: tulis alasan skor secara lengkap (minimal 150 huruf)."]),hu=sget("audit",{});
+var CK=["Kami menilai penulis, tanggal, referensi, reputasi, dan tujuan beserta alasannya.","Kami membuka tab baru untuk mencari tahu tentang situs itu (atau memeriksa identitas penerbit artikel cetak).","Kami menemukan sumber pembanding yang tepercaya.","Kami menulis kesimpulan sikap."];
+function aud(){var full=["h0","h1","h2","h3"].every(function(i){return $("#"+i).value.trim().length>3}),ck=CK.every(function(_,i){return hu["c"+i]});chalSet(u7,[full,ck,full&&$("#h1").value.trim().length>=150]);if(full&&ck)mark("lab7","Praktik 7 selesai ✓")}
+CK.forEach(function(t,i){var l=mk('<label class="ckl"><input type="checkbox"><span>'+t+'</span></label>'),c=$("input",l);c.checked=!!hu["c"+i];c.addEventListener("change",function(){hu["c"+i]=c.checked;sset("audit",hu);aud()});$("#h4").appendChild(l)});
+["h0","h1","h2","h3"].forEach(function(id){var e=$("#"+id);e.value=hu[id]||"";e.addEventListener("input",function(){hu[id]=e.value;sset("audit",hu)});e.addEventListener("change",aud)});
+
+/* ===== latihan ===== */
+var MCQ=[{"q": "Kredibilitas sumber informasi adalah …", "o": ["tingkat sumber dapat dipercaya karena keahlian, niat, dan rekam jejaknya", "sumber yang paling banyak dibagikan", "sumber yang muncul paling atas di pencarian", "sumber yang tampilannya paling rapi"], "a": 0, "w": "Kredibilitas bertumpu pada alasan untuk percaya, bukan popularitas atau tampilan.", "lv": "L1", "sec": null}, {"q": "Pertanyaan “Kapan” penting karena …", "o": ["informasi dapat kedaluwarsa", "tanggal membuat tampilan menarik", "semua informasi baru pasti benar", "tanggal menunjukkan jumlah pembaca"], "a": 0, "w": "Harga, jadwal, dan anjuran kesehatan bisa berubah.", "lv": "L1", "sec": null}, {"q": "Manakah yang merupakan opini?", "o": ["“Kantin sekolah kita paling enak.”", "“Kantin buka pukul 09.30.”", "“Harga air mineral di kantin Rp3.000.”", "“Kantin memiliki lima meja.”"], "a": 0, "w": "Kata “paling enak” adalah penilaian; tiga lainnya bisa diperiksa.", "lv": "L1", "sec": null}, {"q": "Pemeriksa fakta yang membaca lateral akan …", "o": ["membuka tab baru untuk mencari tahu tentang sumbernya", "membaca seluruh halaman itu berulang kali", "menghitung jumlah iklannya", "menilai dari desain situsnya"], "a": 0, "w": "Ia keluar dari situs untuk menilai situs.", "lv": "L1", "sec": null}, {"q": "Sumber pembanding yang paling baik adalah …", "o": ["sumber tepercaya yang independen dari sumber pertama", "teman yang menerima pesan yang sama", "situs lain milik pembuat yang sama", "akun anonim yang menyalin pesan itu"], "a": 0, "w": "Pembanding harus tepercaya dan tidak sekadar mengulang.", "lv": "L2", "sec": null}, {"q": "Temanmu mengirim tangkapan layar “Besok sekolah libur” tanpa nama pengirim. Langkah paling tepat …", "o": ["mengecek pengumuman resmi sekolah atau bertanya kepada wali kelas", "meneruskannya ke grup kelas", "tidak masuk sekolah besok", "membalas bahwa itu pasti hoaks"], "a": 0, "w": "Cari sumber resmi; jangan menyimpulkan tanpa bukti.", "lv": "L2", "sec": null}, {"q": "Sebuah foto banjir disebut terjadi hari ini. Cara terbaik memeriksanya …", "o": ["mencari gambar secara terbalik untuk melihat kapan dan di mana pertama muncul", "memperbesar foto lalu menilai warnanya", "melihat jumlah tanda suka", "bertanya kepada yang membagikan paling banyak"], "a": 0, "w": "Foto lama sering dipakai ulang untuk peristiwa baru.", "lv": "L2", "sec": null}, {"q": "Alamat “dinas-pendidikan-bantuan.example” meminta kata sandimu untuk bantuan kuota. Tindakanmu …", "o": ["tidak mengisi apa pun dan mengecek ke laman atau petugas resmi", "mengisi karena ada kata “dinas”", "mengisi dengan kata sandi teman", "membagikannya agar teman juga dapat"], "a": 0, "w": "Nama mirip instansi bukan bukti; jangan pernah memberikan kata sandi.", "lv": "L2", "sec": null}, {"q": "Video menampilkan tokoh terkenal membagikan uang lewat tautan. Gambar dan suaranya tampak asli. Kesimpulan tepat …", "o": ["belum tentu asli; cari di sumber resmi dan cek fakta sebelum percaya", "pasti asli karena tidak ada keanehan", "asli bila sudah ditonton jutaan kali", "asli bila suaranya mirip"], "a": 0, "w": "Konten AI bisa sangat meyakinkan; telusuri asalnya.", "lv": "L3", "sec": null}, {"q": "Halaman “Jus Ajaib Sembuhkan Semua Penyakit” ditulis “Admin”, tanpa tanggal dan rujukan, penuh iklan jus. Penilaian dan sikap paling tepat …", "o": ["kurang kredibel; tidak dibagikan dan cari info dari lembaga kesehatan", "cenderung kredibel karena ramai iklan", "perlu dibeli dulu untuk membuktikan", "dibagikan agar teman ikut menilai"], "a": 0, "w": "Semua indikator lemah dan tujuannya menjual.", "lv": "L3", "sec": null}, {"q": "Artikel media pers memuat nama wartawan, tanggal hari ini, kutipan dokter beserta instansinya, dan tautan data. Penilaian paling tepat …", "o": ["cenderung kredibel, tetapi tetap bersikap kritis", "pasti benar sehingga tidak perlu dicek", "kurang kredibel karena memakai kutipan", "kredibel hanya karena tampilannya"], "a": 0, "w": "Banyak indikator terpenuhi, tetapi tidak ada sumber yang mustahil keliru.", "lv": "L3", "sec": null}, {"q": "Situs .go.id memuat jadwal pendaftaran bertanggal tiga tahun lalu. Apa yang kamu lakukan?", "o": ["mencari jadwal terbaru di sumber resmi karena informasinya lama", "memakai jadwal itu karena akhirannya .go.id", "menganggap situs itu palsu", "menunggu teman membagikan jadwal"], "a": 0, "w": "Sumber bisa kredibel tetapi informasinya tidak terkini.", "lv": "L3", "sec": null}], TFQ=[{"q": "Situs yang tampak profesional pasti kredibel.", "o": ["Benar", "Salah"], "a": 1, "w": "Tampilan dapat dibuat siapa saja.", "lv": "L1"}, {"q": "Informasi di urutan teratas hasil pencarian pasti benar.", "o": ["Benar", "Salah"], "a": 1, "w": "Urutan dapat dipengaruhi iklan dan peringkat mesin pencari.", "lv": "L1"}, {"q": "Tanggal terbit membantu menilai apakah informasi masih berlaku.", "o": ["Benar", "Salah"], "a": 0, "w": "Itulah fungsi pertanyaan “Kapan”.", "lv": "L1"}, {"q": "Rujukan yang dapat dicek menambah alasan untuk percaya.", "o": ["Benar", "Salah"], "a": 0, "w": "Rujukan memungkinkan kita memeriksa sendiri.", "lv": "L1"}, {"q": "Banyaknya orang yang membagikan membuktikan sebuah kabar benar.", "o": ["Benar", "Salah"], "a": 1, "w": "Popularitas bukan bukti.", "lv": "L2"}, {"q": "Akun dengan banyak pengikut selalu menyampaikan informasi akurat.", "o": ["Benar", "Salah"], "a": 1, "w": "Jumlah pengikut bukan ukuran keahlian.", "lv": "L2"}, {"q": "Semua situs yang tidak berakhiran .go.id atau .ac.id pasti tidak tepercaya.", "o": ["Benar", "Salah"], "a": 1, "w": "Akhiran hanya satu petunjuk.", "lv": "L2"}, {"q": "Foto asli dapat menyesatkan bila diberi keterangan peristiwa yang berbeda.", "o": ["Benar", "Salah"], "a": 0, "w": "Konteks sama pentingnya dengan keaslian.", "lv": "L2"}, {"q": "Bila video tidak menunjukkan keanehan, video itu pasti bukan buatan AI.", "o": ["Benar", "Salah"], "a": 1, "w": "Teknologi terus membaik; telusuri asalnya.", "lv": "L3"}, {"q": "Sumber yang biasanya tepercaya tetap bisa keliru, sehingga sikap kritis tetap diperlukan.", "o": ["Benar", "Salah"], "a": 0, "w": "Sumber baik pun meralat kesalahan.", "lv": "L3"}], MULTI=[{"q": "Manakah yang termasuk empat pertanyaan kritis?", "o": ["Siapa pembuatnya?", "Kapan diterbitkan?", "Mengapa dibuat?", "Bagaimana diperoleh?", "Seberapa viral?"], "a": [0, 1, 2, 3], "w": "Siapa, kapan, mengapa, bagaimana.", "lv": "L1"}, {"q": "Manakah ciri sumber yang cenderung kredibel?", "o": ["Nama dan keahlian penulis jelas", "Tercantum tanggal terbit atau pembaruan", "Memuat rujukan yang dapat dicek", "Bahasa mendesak agar segera dibagikan"], "a": [0, 1, 2], "w": "Desakan untuk membagikan adalah tanda waspada.", "lv": "L1"}, {"q": "Kamu menerima kabar meragukan. Tindakan yang tepat adalah …", "o": ["Mencari sumber pembanding", "Menahan diri untuk tidak membagikan", "Memeriksa penulis dan tanggal", "Meneruskan karena banyak yang percaya"], "a": [0, 1, 2], "w": "Jangan meneruskan hanya karena populer.", "lv": "L2"}, {"q": "Manakah yang membantu memeriksa sebuah foto viral?", "o": ["Pencarian gambar terbalik", "Mencari liputan media tepercaya", "Melihat layanan cek fakta", "Menghitung jumlah tanda suka"], "a": [0, 1, 2], "w": "Tanda suka tidak menunjukkan keaslian.", "lv": "L3"}];
+var MATCH=[["Artikel mencantumkan nama wartawan dan bidang liputannya.","Penulis"],["Halaman bertuliskan “diperbarui tiga hari lalu”.","Tanggal"],["Ada daftar tautan ke data dan jurnal asli.","Referensi"],["Situs punya halaman Redaksi dan rutin memuat ralat.","Reputasi situs"],["Di akhir artikel ada ajakan membeli produk.","Tujuan"],["Tulisan hanya ditandatangani “Admin”.","Penulis"],["Jadwal yang dimuat ternyata jadwal dua tahun lalu.","Tanggal"],["Klaim hanya didukung kalimat “menurut penelitian” tanpa judul penelitiannya.","Referensi"]];
+var ASPM=["Penulis","Tanggal","Referensi","Reputasi situs","Tujuan"];
+var SHORT=[["Empat pertanyaan kritis: siapa, kapan, mengapa, dan …",["bagaimana"]],["Membuka tab baru untuk mencari tahu tentang sebuah sumber disebut membaca …",["lateral","membacalateral","secaralateral"]],["Tingkat sebuah sumber dapat dipercaya disebut …",["kredibilitas"]],["Sumber lain yang tepercaya untuk mengecek informasi disebut sumber …",["pembanding"]],["Judul pancingan yang berlebihan agar diklik disebut …",["klikbait","clickbait","umpanklik"]],["Video tiruan buatan AI yang membuat seseorang seolah berbicara disebut …",["deepfake","videodeepfake"]]];
+var ORDER=[{q:"Urutkan langkah memeriksa sumber dengan membaca lateral.",s:["Berhenti dan tanyakan: apakah aku mengenal sumber ini?","Periksa penulis, tanggal, dan referensi pada halaman","Buka tab baru: cari tahu siapa di balik situs dan apa kata pihak lain","Bandingkan dengan minimal dua sumber tepercaya","Putuskan: percaya dengan hati-hati, atau jangan bagikan"]},{q:"Urutkan langkah SIFT.",s:["Stop: berhenti sejenak","Investigate: selidiki sumber","Find: cari liputan yang lebih baik","Trace: lacak ke konteks asli"]}];
+var URAIAN=[{"lv": "L1", "q": "Jelaskan arti kredibilitas sumber informasi dan berikan dua alasan mengapa hal itu penting.", "key": "Kredibilitas adalah tingkat sumber dapat dipercaya. Penting karena keputusan (misalnya soal kesehatan atau belajar) bergantung pada informasi, dan agar kita tidak ikut menyebarkan kabar keliru.", "rub": ["Arti kredibilitas benar", "Alasan pertama logis", "Alasan kedua logis dan berbeda"]}, {"lv": "L2", "q": "Kamu menerima pesan berantai: “Segera sebarkan, minum air kelapa menyembuhkan semua penyakit!” Terapkan empat pertanyaan kritis.", "key": "Siapa: pengirim asli tidak jelas. Kapan: tanpa tanggal. Mengapa: mendesak disebarkan, mungkin untuk menarik perhatian. Bagaimana: tanpa data atau rujukan. Sikap: tahan dan cek ke sumber kesehatan resmi.", "rub": ["Keempat pertanyaan dijawab", "Jawaban sesuai isi pesan", "Ada sikap yang tepat"]}, {"lv": "L2", "q": "Uraikan cara memeriksa sebuah situs dari sisi penulis, tanggal, referensi, reputasi, dan membaca lateral.", "key": "Cek nama dan keahlian penulis; tanggal terbit dan pembaruan; rujukan yang dapat dibuka dan mendukung klaim; halaman Tentang/Redaksi dan kebiasaan meralat; lalu buka tab lain untuk mencari apa kata pihak lain tentang situs itu.", "rub": ["Penulis dan tanggal dijelaskan", "Referensi dan reputasi dijelaskan", "Membaca lateral dijelaskan"]}, {"lv": "L3", "q": "HOTS: Beredar video seorang tokoh mengumumkan pembagian kuota gratis lewat tautan. Teman-temanmu percaya karena wajah dan suaranya mirip. Rancang langkah pemeriksaanmu dan cara mengingatkan mereka dengan santun.", "key": "Jangan klik tautan atau mengisi data. Cari pengumuman di akun atau laman resmi, cari liputan media tepercaya dan cek fakta, telusuri asal video. Ingatkan dengan sopan, tunjukkan bukti, jangan mempermalukan, dan ajak melapor kepada guru atau orang tua.", "rub": ["Melindungi data pribadi", "Memakai minimal dua cara pemeriksaan", "Cara mengingatkan santun dan berbasis bukti"]}, {"lv": "L3", "q": "HOTS: Dua sumber berbeda pendapat. Situs A berakhiran .go.id tetapi bertanggal lima tahun lalu; artikel B dari media pers bertanggal bulan ini dengan rujukan data terbaru. Mana yang kamu pakai untuk tugas? Beri alasan.", "key": "Pertimbangkan kebaruan dan rujukan, bukan akhiran saja. B lebih sesuai untuk data terkini, asalkan rujukannya benar-benar dibuka dan cocok; sebaiknya telusuri data terbaru langsung di sumber resmi yang dirujuk.", "rub": ["Membandingkan lebih dari satu aspek", "Tidak hanya mengandalkan akhiran alamat", "Menyebut pengecekan ke sumber asli"]}];
+function score(id,c,t,msg){$("#sc-"+id).innerHTML="Skor: <b>"+c+" / "+t+"</b>"+(c===t?" · Sempurna!":"");mark(id,msg)}
+function resetSc(id){$("#sc-"+id).textContent=""}
+var cur={};
+function buildMC(id,data){var box=$("#qb-"+id);box.innerHTML="";resetSc(id);cur[id]=data.map(function(q,i){var e=mcEl(shufQ(q),i,null,{defer:true});box.appendChild(e);return e})}
+function chkMC(id){var a=cur[id];if(a.some(function(e){return e.dataset.sel===undefined})){toast("Jawab semua soal dulu");return}var c=0;a.forEach(function(e){if(e.dataset.ans){if(e.classList.contains("ok"))c++}else if(e.finish(+e.dataset.sel))c++});score(id,c,a.length,"Latihan selesai ✓")}
+var multiQ=[];
+function buildMulti(){var box=$("#qb-multi");box.innerHTML="";resetSc("multi");multiQ=MULTI.map(shufQ);multiQ.forEach(function(q,i){var d=mk('<div class="q"><div class="qt">'+(i+1)+". "+q.q+'<span class="lv">'+q.lv+'</span></div><div class="ops"></div><div class="fb"></div></div>');q.o.forEach(function(t,j){var b=mk('<button class="op" type="button" aria-pressed="false"><span class="l">'+LETTERS[j]+'</span><span>'+t+'</span></button>');b.addEventListener("click",function(){if(d.dataset.chk)return;b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")!=="true")});$(".ops",d).appendChild(b)});box.appendChild(d)})}
+function chkMulti(){var qs=$$("#qb-multi .q");if(qs.some(function(d){return !$('.op[aria-pressed="true"]',d)})){toast("Jawab semua soal dulu");return}var c=0;qs.forEach(function(d,i){var q=multiQ[i],ok=true;d.dataset.chk="1";$$(".op",d).forEach(function(b,j){var p=b.getAttribute("aria-pressed")==="true",r=q.a.indexOf(j)>=0;b.disabled=true;if(r)b.classList.add("right");else if(p)b.classList.add("wrong");if(p!==r)ok=false});d.classList.add(ok?"ok":"no");if(ok)c++;var f=$(".fb",d);f.innerHTML=(ok?"<b>Tepat.</b> ":"<b>Belum tepat.</b> ")+q.w;f.classList.add("show")});score("multi",c,qs.length,"Ganda kompleks selesai ✓")}
+function buildMatch(){var box=$("#qb-match");box.innerHTML="";resetSc("match");shuffle(MATCH).forEach(function(m,i){var r=mk('<div class="mrow"><span>'+(i+1)+". "+m[0]+'</span><select class="msel" aria-label="Pasangan butir '+(i+1)+'"><option value="">— pilih —</option>'+ASPM.map(function(a){return "<option>"+a+"</option>"}).join("")+'</select></div>');r.dataset.a=m[1];box.appendChild(r)})}
+function chkMatch(){var rows=$$("#qb-match .mrow");if(rows.some(function(r){return !$("select",r).value})){toast("Lengkapi semua pasangan dulu");return}var c=0;rows.forEach(function(r){var s=$("select",r),ok=s.value===r.dataset.a;s.classList.remove("okf","nof");s.classList.add(ok?"okf":"nof");if(ok)c++});score("match",c,rows.length,"Menjodohkan selesai ✓")}
+function norm(s){return String(s).toLowerCase().replace(/[\s.,!?\-…]+/g,"")}
+function buildShort(){var box=$("#qb-short");box.innerHTML="";resetSc("short");SHORT.forEach(function(q,i){var d=mk('<div class="q"><div class="qt">'+(i+1)+". "+q[0]+'</div><input class="in-t" type="text" autocomplete="off" aria-label="Jawaban nomor '+(i+1)+'" style="max-width:340px;width:100%"><div class="fb"></div></div>');$("input",d).addEventListener("keydown",function(e){if(e.key==="Enter")chkShort()});box.appendChild(d)})}
+function chkShort(){var qs=$$("#qb-short .q");if(qs.some(function(d){return !$("input",d).value.trim()})){toast("Isi semua jawaban dulu");return}var c=0;qs.forEach(function(d,i){var ok=SHORT[i][1].indexOf(norm($("input",d).value))>=0;d.classList.remove("ok","no");d.classList.add(ok?"ok":"no");var f=$(".fb",d);f.innerHTML=ok?"<b>Tepat.</b>":"<b>Belum tepat.</b> Jawaban: "+SHORT[i][1][0];f.classList.add("show");if(ok)c++});score("short",c,qs.length,"Isian selesai ✓")}
+var ord=[];
+function buildOrder(){var box=$("#qb-order");box.innerHTML="";resetSc("order");ord=ORDER.map(function(o){return scramble(o.s.length)});ORDER.forEach(function(o,i){box.appendChild(mk('<div class="q" data-s="'+i+'"><div class="qt">'+(i+1)+". "+o.q+'</div><div class="list"></div></div>'));paintOrder(i)})}
+function paintOrder(i,res){var d=$('#qb-order .q[data-s="'+i+'"] .list');d.innerHTML="";ord[i].forEach(function(v,p){var r=mk('<div class="ar'+(res?(v===p?" ok":" bad"):"")+'"><span class="no">'+(p+1)+'</span><span class="nm">'+ORDER[i].s[v]+'</span><button type="button" aria-label="Naik">▲</button><button type="button" aria-label="Turun">▼</button></div>'),b=$$("button",r);function mv(n){if(n<0||n>=ord[i].length)return;var t=ord[i][p];ord[i][p]=ord[i][n];ord[i][n]=t;paintOrder(i)}b[0].addEventListener("click",function(){mv(p-1)});b[1].addEventListener("click",function(){mv(p+1)});d.appendChild(r)})}
+function chkOrder(){var c=0,t=0;ord.forEach(function(a,i){a.forEach(function(v,p){t++;if(v===p)c++});paintOrder(i,true)});score("order",c,t,"Mengurutkan selesai ✓")}
+var BUILD={mcq:function(){buildMC("mcq",MCQ)},tf:function(){buildMC("tf",TFQ)},multi:buildMulti,match:buildMatch,short:buildShort,order:buildOrder};
+var CHECK={mcq:function(){chkMC("mcq")},tf:function(){chkMC("tf")},multi:chkMulti,match:chkMatch,short:chkShort,order:chkOrder};
+Object.keys(BUILD).forEach(function(k){BUILD[k]()});
+$$("[data-chk]").forEach(function(b){b.addEventListener("click",function(){CHECK[b.dataset.chk]()})});
+$$("[data-re]").forEach(function(b){b.addEventListener("click",function(){BUILD[b.dataset.re]()})});
+/* uraian */
+var ur=sget("uraian",{t:{},k:{},r:{}});
+function urCheck(){if(URAIAN.every(function(u,i){return (ur.t[i]||"").trim().length>=20&&ur.k[i]}))mark("uraian","Uraian selesai ✓")}
+URAIAN.forEach(function(u,i){var d=mk('<div class="q"><div class="qt">'+(i+1)+". "+u.q+'<span class="lv">'+u.lv+'</span></div><textarea class="in-t" rows="4" placeholder="Tulis jawabanmu di sini…" aria-label="Jawaban uraian '+(i+1)+'"></textarea><div class="btnrow"><button class="btn small" type="button">Lihat kunci dan rubrik</button></div><div class="urk" hidden><div class="callout green"><b class="h">Kunci (contoh jawaban)</b><p>'+u.key+'</p></div><b>Rubrik penilaian diri</b></div></div>');
+ var t=$("textarea",d),k=$(".urk",d);t.value=ur.t[i]||"";t.addEventListener("input",function(){ur.t[i]=t.value;sset("uraian",ur)});t.addEventListener("change",urCheck);
+ $("button",d).addEventListener("click",function(){if((ur.t[i]||"").trim().length<20){toast("Tulis jawabanmu dulu (minimal 20 huruf)");return}k.hidden=false;ur.k[i]=1;sset("uraian",ur);urCheck()});
+ u.rub.forEach(function(x,j){var l=mk('<label class="ckl"><input type="checkbox"><span>'+x+'</span></label>'),c=$("input",l);c.checked=!!ur.r[i+"-"+j];c.addEventListener("change",function(){ur.r[i+"-"+j]=c.checked;sset("uraian",ur)});k.appendChild(l)});
+ $("#qb-uraian").appendChild(d)});
+/* tantangan */
+var tt=null,tg={};
+(function(){$("#qb-tantang").innerHTML='<p>Waktu <span class="timer" id="tmr">90</span> detik · Benar: <b id="tgOk">0</b> · Terjawab: <b id="tgN">0</b> · Terbaik: <b id="tgBest">'+sget("best",0)+'</b></p><div id="tgQ"></div><div class="btnrow"><button class="btn" type="button" id="tgGo">Mulai tantangan</button></div><div class="msg" id="tgRes"></div>';$("#tgGo").addEventListener("click",startTG)})();
+function startTG(){clearInterval(tt);tg={t:90,ok:0,n:0,i:0,q:shuffle(MCQ.concat(TFQ))};clearMsg($("#tgRes"));$("#tgGo").disabled=true;$("#tmr").textContent=90;$("#tgOk").textContent=0;$("#tgN").textContent=0;nextTG();tt=setInterval(function(){tg.t--;$("#tmr").textContent=tg.t;if(tg.t<=0)endTG()},1000)}
+function nextTG(){var h=$("#tgQ");h.innerHTML="";if(tg.i>=tg.q.length){endTG();return}h.appendChild(mcEl(shufQ(tg.q[tg.i]),0,function(j,ok){tg.n++;if(ok)tg.ok++;$("#tgOk").textContent=tg.ok;$("#tgN").textContent=tg.n;setTimeout(function(){if(tg.t>0){tg.i++;nextTG()}},900)},{noNum:true}))}
+function endTG(){clearInterval(tt);tg.t=0;$("#tgQ").innerHTML="";$("#tgGo").disabled=false;$("#tgGo").textContent="Main lagi";var b=sget("best",0);if(tg.ok>b){b=tg.ok;sset("best",b)}$("#tgBest").textContent=b;setMsg($("#tgRes"),"<b>Selesai.</b> Benar "+tg.ok+" dari "+tg.n+" soal."+(tg.ok>=5?" Target tercapai ✓":" Target: 5 benar."),tg.ok>=5);if(tg.ok>=5)mark("tantang","Tantangan tercapai ✓")}
+var SUBS=[["mcq","Pilihan ganda"],["multi","Ganda kompleks"],["tf","Benar-salah"],["match","Menjodohkan"],["short","Isian singkat"],["order","Mengurutkan"],["uraian","Uraian"],["tantang","Tantangan 90 detik"]];
+mkSeg($("#subSeg"),SUBS.map(function(s){return s[1]}),0,function(i){SUBS.forEach(function(s,k){$("#sub-"+s[0]).hidden=k!==i})});
+/* ===== refleksi ===== */
+var REFQ=["Lihat jawaban pemantikmu. Apa yang berubah dari caramu menilai sumber?","Dari penulis, tanggal, referensi, dan reputasi, mana yang paling sering kamu abaikan? Bagaimana memperbaikinya?","Bagaimana kamu akan menyikapi kabar mengejutkan dari temanmu mulai sekarang?","Kegiatan mana yang paling menyenangkan atau menantang, dan mengapa?"];
+var RATE=["Saya dapat menjelaskan arti dan pentingnya kredibilitas sumber.","Saya dapat mengajukan pertanyaan kritis.","Saya dapat memeriksa penulis, tanggal, referensi, dan reputasi.","Saya dapat menilai sumber dan menentukan sikap yang tepat."];
+var LEVELS=["Belum","Mulai paham","Paham","Bisa mengajarkan"];
+var PLEDGE=["Saya akan menahan diri sebelum membagikan informasi.","Saya akan memeriksa penulis dan tanggal.","Saya akan mencari minimal dua sumber pembanding.","Saya akan mengingatkan teman dengan sopan bila ada kabar yang meragukan."];
+var REF=sget("ref",{who:"",kls:"",t:{},r:{},p:{}});
+$("#refBox").innerHTML='<div class="fld"><label>Nama <input class="in-t" type="text" id="rfName" maxlength="60" autocomplete="off"></label><label>Kelas <input class="in-t" type="text" id="rfKls" maxlength="20" autocomplete="off" style="width:110px"></label></div>';
+$("#rfName").value=REF.who;$("#rfKls").value=REF.kls;
+$("#rfName").addEventListener("input",function(){REF.who=this.value;sset("ref",REF)});$("#rfKls").addEventListener("input",function(){REF.kls=this.value;sset("ref",REF)});
+REFQ.forEach(function(q,i){var d=mk('<label class="lbl">'+(i+1)+". "+q+'<textarea class="in-t" rows="3"></textarea></label>'),t=$("textarea",d);t.value=REF.t[i]||"";t.addEventListener("input",function(){REF.t[i]=t.value;sset("ref",REF)});$("#refBox").appendChild(d)});
+RATE.forEach(function(r,i){var e=mk('<div class="rw"><div>'+r+'</div><div class="ch" role="radiogroup" aria-label="'+r+'">'+LEVELS.map(function(l,j){return '<label><input type="radio" name="rt'+i+'" value="'+j+'"'+(REF.r[i]===j?" checked":"")+'>'+l+'</label>'}).join("")+'</div></div>');$$("input",e).forEach(function(x){x.addEventListener("change",function(){REF.r[i]=+x.value;sset("ref",REF)})});$("#rateBox").appendChild(e)});
+PLEDGE.forEach(function(p,i){var l=mk('<label class="ckl"><input type="checkbox"><span>'+p+'</span></label>'),c=$("input",l);c.checked=!!REF.p[i];c.addEventListener("change",function(){REF.p[i]=c.checked;sset("ref",REF)});$("#protBox").appendChild(l)});
+$("#refSave").addEventListener("click",function(){sset("ref",REF);var full=REFQ.every(function(_,i){return (REF.t[i]||"").trim()})&&RATE.every(function(_,i){return REF.r[i]!==undefined});if(full)mark("refleksi","Refleksi tersimpan ✓");else toast("Tersimpan. Lengkapi jawaban dan penilaian diri agar selesai.")});
+$("#refDl").addEventListener("click",function(){
+ var L=["CATATAN BELAJAR LD2-TP2 · Menilai Kredibilitas Sumber Informasi","SMP Negeri 4 Rantau Panjang","Nama: "+REF.who+"   Kelas: "+REF.kls,"","PEMANTIK"];
+ PM.forEach(function(q,i){L.push((i+1)+". "+q,"   "+(pm[i]||"-"))});
+ L.push("","AUDIT SUMBER (Praktik 7)");["Sumber","Skor dan alasan","Pembanding","Kesimpulan"].forEach(function(n,i){L.push(n+": "+(hu["h"+i]||"-"))});
+ L.push("","URAIAN");URAIAN.forEach(function(u,i){L.push((i+1)+". "+u.q,"   "+(ur.t[i]||"-"))});
+ L.push("","REFLEKSI");REFQ.forEach(function(q,i){L.push((i+1)+". "+q,"   "+(REF.t[i]||"-"))});
+ L.push("","PENILAIAN DIRI");RATE.forEach(function(r,i){L.push("- "+r+" "+(REF.r[i]!==undefined?LEVELS[REF.r[i]]:"-"))});
+ L.push("","KOMITMEN");PLEDGE.forEach(function(p,i){if(REF.p[i])L.push("- "+p)});
+ L.push("","KEMAJUAN: "+PROG.filter(function(p){return done[p[0]]}).length+" / "+PROG.length);
+ if(PUB){var done_=function(){toast("Catatan disalin. Tempel di dokumen lalu kirim ke guru.")},fail=function(){var t=$("#refCopy");t.hidden=false;t.value=L.join("\n");t.select();toast("Salin teks di kotak bawah")};try{navigator.clipboard.writeText(L.join("\n")).then(done_,fail)}catch(e){fail()}return}
+ var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([L.join("\n")],{type:"text/plain;charset=utf-8"}));a.download="Refleksi LD2-TP2 "+(REF.who||"murid").replace(/[^\w ]+/g,"")+".txt";document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},2000);
+});
+/* sumber */
+var src=$$("#p-sumber .src .it");
+$("#srcQ").addEventListener("input",function(){var q=this.value.trim().toLowerCase(),n=0;src.forEach(function(it){var m=!q||it.textContent.toLowerCase().indexOf(q)>=0;it.style.display=m?"":"none";if(m)n++});$("#srcN").textContent=q?n+" hasil":""});
+if(PUB){$("#btnPrint").style.display="none";$("#refDl").textContent="Salin catatan";var ta=mk('<textarea class="in-t" id="refCopy" rows="8" style="width:100%" hidden></textarea>');$("#refDl").parentNode.after(ta)}
+updProg();
+var h=(location.hash||"").slice(1);if(TABS.indexOf(h)>0)showTab(h,true);else reveal();
+})();
+
+</script>
+</body>
+</html>

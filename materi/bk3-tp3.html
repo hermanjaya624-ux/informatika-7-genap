@@ -1,0 +1,1638 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>BK3-TP3 Sorting, Filtering, dan Peringkasan Data</title>
+<meta name="description" content="Materi interaktif BK3-TP3 Informatika Kelas VII (Fase D): menerapkan pengolahan data lanjutan (sorting, filtering, dan peringkasan data) dengan lembar kerja, lalu menarik kesimpulan. Lengkap dengan diagnostik, peta pikiran, simulator, latihan, dan refleksi. Berfungsi tanpa internet.">
+<meta name="theme-color" content="#1F4E79">
+<meta name="author" content="Parida Indrawati, S.Pd., SMA Negeri 2 Tanjung Raja">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231F4E79'/%3E%3Crect x='6' y='7' width='20' height='4' rx='1.5' fill='%2378B0F0'/%3E%3Crect x='6' y='14' width='15' height='4' rx='1.5' fill='%2362C885'/%3E%3Crect x='6' y='21' width='9' height='4' rx='1.5' fill='%23F28F52'/%3E%3C/svg%3E">
+<style>
+:root{
+  --fs:11pt;
+  --bg:#F1F5FA;--surface:#FFFFFF;--fg:#17222E;--muted:#4F5E6E;--line:#D1DBE6;--line2:#B0BFCF;
+  --navy:#1F4E79;--accent:#C9561A;--blue:#1F6FD0;--good:#1D7A3C;--bad:#B8321F;--gold:#9A5F08;--purple:#6B3FA0;
+  --doc:#1F5FA8;--sheet:#1D7A3C;--slide:#C9561A;
+  --t-navy:#E6EFF8;--t-orange:#FDEBDD;--t-blue:#DCEBFA;--t-green:#DDF2E3;--t-purple:#EDE3F7;--t-bad:#FBE3DF;--t-gold:#FFF3D6;
+  --t-doc:#DCE9F8;--t-sheet:#DDF2E3;--t-slide:#FDEBDD;
+  --head:#E5EBF1;--btn:#1F4E79;--btn-fg:#FFFFFF;--hero:#1F4E79;--hero2:#16395B;--hero-fg:#FFFFFF;--hero-sub:#CFE0F1;
+  --code-bg:#E9EEF4;--focus:#E8702A;--shadow:0 2px 12px rgba(20,40,70,.09);
+  --font:Calibri,Carlito,"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,"Liberation Sans",sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0F141B;--surface:#171F29;--fg:#E7ECF3;--muted:#9BA8BA;--line:#2D3846;--line2:#44536A;
+    --navy:#8EBBE8;--accent:#F28F52;--blue:#74AEF2;--good:#62C885;--bad:#F27D6C;--gold:#E8B54C;--purple:#B79BE6;
+    --doc:#78B0F0;--sheet:#62C885;--slide:#F28F52;
+    --t-navy:#1C2938;--t-orange:#3A2A1F;--t-blue:#1B3250;--t-green:#1B3426;--t-purple:#2E2641;--t-bad:#3D2321;--t-gold:#3A3017;
+    --t-doc:#1B3250;--t-sheet:#1B3426;--t-slide:#3A2A1F;
+    --head:#212B37;--btn:#2F6AA3;--hero:#173352;--hero2:#0F2338;--hero-sub:#B7CCE3;--code-bg:#212B37;--focus:#F28F52;--shadow:none;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0F141B;--surface:#171F29;--fg:#E7ECF3;--muted:#9BA8BA;--line:#2D3846;--line2:#44536A;
+  --navy:#8EBBE8;--accent:#F28F52;--blue:#74AEF2;--good:#62C885;--bad:#F27D6C;--gold:#E8B54C;--purple:#B79BE6;
+  --doc:#78B0F0;--sheet:#62C885;--slide:#F28F52;
+  --t-navy:#1C2938;--t-orange:#3A2A1F;--t-blue:#1B3250;--t-green:#1B3426;--t-purple:#2E2641;--t-bad:#3D2321;--t-gold:#3A3017;
+  --t-doc:#1B3250;--t-sheet:#1B3426;--t-slide:#3A2A1F;
+  --head:#212B37;--btn:#2F6AA3;--hero:#173352;--hero2:#0F2338;--hero-sub:#B7CCE3;--code-bg:#212B37;--focus:#F28F52;--shadow:none;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{font-size:var(--fs);-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:62px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 1rem/1.62 var(--font);
+  padding:0 max(14px,env(safe-area-inset-right,0px)) 60px max(14px,env(safe-area-inset-left,0px));overflow-wrap:break-word}
+.wrap{max-width:940px;margin:0 auto}
+h1,h2,h3,h4{margin:0;font-family:var(--font);text-wrap:balance;line-height:1.25}
+h1{font-size:1.85rem;color:var(--hero-fg)}
+h2{font-size:1.3rem;color:var(--navy);margin-bottom:.5rem}
+h3{font-size:1.1rem;color:var(--navy);margin:1rem 0 .4rem}
+h4{font-size:1.02rem;color:var(--navy)}
+p{margin:0 0 .6rem}
+b,strong{font-weight:700}
+small,.small{font-size:.88rem;color:var(--muted)}
+a{color:var(--blue)}
+code,.k{font-family:Consolas,"Liberation Mono",monospace;font-size:.92em;background:var(--code-bg);color:var(--navy);padding:0 .3rem;border-radius:4px;white-space:nowrap}
+kbd{font-family:inherit;font-size:.86rem;font-weight:700;background:var(--surface);border:1.5px solid var(--line2);border-bottom-width:3px;border-radius:6px;padding:0 6px;color:var(--navy);white-space:nowrap}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.ic{width:1.25em;height:1.25em;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.25em;flex:none}
+ul,ol{margin:.3rem 0 .6rem;padding-left:1.3rem}
+li{margin:.2rem 0}
+
+/* ===== hero ===== */
+.hero{background:linear-gradient(135deg,var(--hero) 0%,var(--hero2) 100%);color:var(--hero-fg);margin:0 calc(-1 * max(14px,env(safe-area-inset-left,0px)));padding:24px max(14px,env(safe-area-inset-left,0px)) 20px;border-bottom:4px solid var(--accent);position:relative;overflow:hidden}
+.hero .in{max-width:940px;margin:0 auto;position:relative;z-index:1}
+.hero .txt{max-width:560px;position:relative;z-index:2}
+.hart{position:absolute;right:-10px;top:6px;width:min(340px,38%);pointer-events:none;z-index:0}
+@media (max-width:700px){.hart{opacity:.28;width:70%;right:-30px;top:60px}}
+.eyebrow{font-size:.84rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--hero-sub);margin:0 0 .4rem;padding-right:50px}
+.hero .tp{margin:.7rem 0 0;color:var(--hero-fg);font-size:1.04rem}
+.hero .sub{color:var(--hero-sub);margin-top:.5rem;font-size:.94rem}
+.heroprog{margin-top:14px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);border-radius:10px;padding:10px 12px;max-width:520px}
+.heroprog .row{display:flex;justify-content:space-between;gap:8px;font-weight:700;font-size:.94rem}
+.heroprog .bar{background:rgba(255,255,255,.25);margin-top:6px}
+.heroprog .bar i{background:#FFC857}
+.thm{position:absolute;right:0;top:0;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.14);color:var(--hero-fg);cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:3}
+.thm .ic{width:20px;height:20px}
+.fl1{animation:fl 6s ease-in-out infinite}.fl2{animation:fl 7s ease-in-out -2s infinite}.fl3{animation:fl 8s ease-in-out -4s infinite}
+@keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.blink{animation:bl 1.1s steps(2) infinite}
+@keyframes bl{50%{opacity:0}}
+
+/* ===== tabs ===== */
+nav.tabs{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);margin:0 calc(-1 * max(14px,env(safe-area-inset-left,0px)));padding:0 max(14px,env(safe-area-inset-left,0px))}
+nav.tabs .in{max-width:940px;margin:0 auto;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+nav.tabs .in::-webkit-scrollbar{display:none}
+nav.tabs button{display:inline-flex;align-items:center;gap:6px;padding:0 13px;min-height:50px;background:none;border:0;border-bottom:3px solid transparent;color:var(--muted);font-weight:700;white-space:nowrap}
+nav.tabs button[aria-selected="true"]{color:var(--navy);border-bottom-color:var(--accent)}
+nav.tabs button:hover{color:var(--navy)}
+#rbar{position:fixed;left:0;top:0;height:3px;width:0;background:var(--accent);z-index:50}
+main{padding-top:16px}
+section.pane[hidden]{display:none}
+section.pane{animation:pin .35s ease}
+@keyframes pin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* ===== kartu & komponen dasar ===== */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:15px 17px;margin-bottom:15px;box-shadow:var(--shadow)}
+.card.itp{border-left:6px solid var(--navy)}
+.card.lab{border-left:6px solid var(--accent)}
+.card.doc{border-left:6px solid var(--doc)}.card.sheet{border-left:6px solid var(--sheet)}.card.slide{border-left:6px solid var(--slide)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.ttl{display:flex;gap:10px;align-items:center}
+.ibub{width:40px;height:40px;border-radius:12px;background:var(--t-navy);color:var(--navy);display:grid;place-items:center;flex:none}
+.ibub .ic{width:23px;height:23px}
+.ibub.o{background:var(--t-orange);color:var(--accent)}.ibub.g{background:var(--t-green);color:var(--good)}.ibub.p{background:var(--t-purple);color:var(--purple)}.ibub.d{background:var(--t-doc);color:var(--doc)}
+.pill{display:inline-block;font-size:.8rem;font-weight:700;padding:1px 9px;border-radius:12px;background:var(--t-navy);color:var(--navy)}
+.pill.ok{background:var(--t-green);color:var(--good)}
+.btn{min-height:42px;background:var(--btn);color:var(--btn-fg);border:0;border-radius:9px;padding:0 15px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:transform .12s,filter .12s}
+.btn:hover{filter:brightness(1.1)}.btn:active{transform:scale(.97)}
+.btn.ghost{background:transparent;color:var(--navy);border:1.5px solid var(--line2)}
+.btn.small{min-height:38px;padding:0 11px;font-size:.9rem}
+.btn.warn{background:var(--accent);color:#fff}
+.btn[aria-pressed="true"]{background:var(--good);color:#fff}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.tablebox{overflow-x:auto;margin:6px 0 10px;-webkit-overflow-scrolling:touch}
+table.t{border-collapse:collapse;width:100%;min-width:300px}
+table.t th,table.t td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+table.t th{background:var(--head)}
+table.t td.n{text-align:right}table.t td.c{text-align:center}
+table.t tr.sum td{background:var(--t-orange);font-weight:700}
+.callout{border-left:5px solid var(--accent);background:var(--t-orange);padding:9px 13px;border-radius:0 9px 9px 0;margin:10px 0}
+.callout.blue{border-left-color:var(--blue);background:var(--t-blue)}
+.callout.green{border-left-color:var(--good);background:var(--t-green)}
+.callout.gold{border-left-color:var(--gold);background:var(--t-gold)}
+.callout.purple{border-left-color:var(--purple);background:var(--t-purple)}
+.callout b.h{display:block;margin-bottom:2px}
+.callout>*:last-child{margin-bottom:0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:8px 0}
+.kc{border:1px solid var(--line);border-top:4px solid var(--c,var(--navy));border-radius:11px;padding:10px 12px;background:var(--surface)}
+.kc>b{display:block;color:var(--c,var(--navy));margin-bottom:2px}
+.kc p{margin:0;font-size:.96rem}
+.kc .ex{display:block;font-size:.88rem;color:var(--muted);margin-top:4px}
+.c-blue{--c:var(--doc)}.c-green{--c:var(--sheet)}.c-gold{--c:var(--gold)}.c-red{--c:var(--bad)}.c-orange{--c:var(--slide)}.c-navy{--c:var(--navy)}.c-purple{--c:var(--purple)}
+
+/* accordion */
+details.acc{background:var(--surface);border:1px solid var(--line);border-radius:11px;margin:10px 0;overflow:hidden}
+details.acc>summary{list-style:none;display:flex;align-items:center;gap:8px;padding:0 14px;min-height:48px;font-weight:700;cursor:pointer}
+details.acc>summary::-webkit-details-marker{display:none}
+details.acc>summary::after{content:"";margin-left:auto;width:9px;height:9px;border-right:3px solid var(--muted);border-bottom:3px solid var(--muted);transform:rotate(45deg);transition:transform .2s;flex:none;margin-right:3px}
+details.acc[open]>summary::after{transform:rotate(-135deg)}
+details.acc[open]>summary{border-bottom:1px solid var(--line)}
+details.acc>.body{padding:10px 14px 12px}
+details.acc>.body>*:first-child{margin-top:0}details.acc>.body>*:last-child{margin-bottom:0}
+.accbar{display:flex;gap:8px;justify-content:flex-end;margin:4px 0}
+
+/* peta konsep (teks) */
+.cmap{display:flex;flex-direction:column;gap:10px;margin:8px 0}
+.cm-root{text-align:center;background:var(--navy);color:var(--surface);border-radius:12px;padding:10px;font-weight:700}
+.cm-br{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.cm-b{border:2px solid var(--c);border-radius:12px;padding:10px 12px;background:var(--surface)}
+.cm-b h4{color:var(--c)}
+.cm-b ul{margin:.3rem 0 .4rem;padding-left:1.1rem}
+.cm-b a{font-size:.88rem;font-weight:700;cursor:pointer}
+
+/* peta pikiran SVG */
+.svgbox{margin:8px 0;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.svgbox svg{display:block;margin:0 auto;max-width:100%;height:auto}
+.svgbox.min svg{min-width:600px}
+.svgbox text{font:600 13px var(--font);fill:var(--fg);text-anchor:middle}
+.svgbox text.s{font-size:11.5px;font-weight:500;fill:var(--muted)}
+.svgbox text.h{font-weight:800}
+.mm .ln{fill:none;stroke-width:2.5;opacity:.55;transition:opacity .2s,stroke-width .2s}
+.mm .nd{cursor:pointer;outline:none}
+.mm .nd rect{stroke-width:2;fill:var(--surface);transition:fill .2s,transform .2s}
+.mm .nd text{font-size:12.5px;pointer-events:none}
+.mm .nd:hover rect,.mm .nd:focus-visible rect{fill:var(--t-gold)}
+.mm .nd.on rect{fill:var(--t-orange);stroke-width:3}
+.mm .dim{opacity:.28}
+.mm .nd.main rect{fill:var(--c);stroke:var(--c)}
+.mm .nd.main text{fill:#fff;font-weight:800;font-size:13.5px}
+.mm .root circle{fill:var(--navy);stroke:var(--accent);stroke-width:4}
+.mm .root text{fill:#fff;font-weight:800;font-size:13.5px}
+.mminfo{border:1.5px solid var(--navy);background:var(--t-navy);border-radius:11px;padding:9px 13px;min-height:4.6em}
+.mminfo b.t{color:var(--navy)}
+
+/* anatomi kotak dialog */
+.win .wbg{fill:var(--surface);stroke:var(--line2);stroke-width:2}
+.win .wtab{fill:var(--head)}
+.win .wrib{fill:var(--t-navy);stroke:var(--line)}
+.win .wpg{fill:var(--surface);stroke:var(--line2)}
+.win .wgray{fill:var(--head)}
+.win .wln{stroke:var(--line2);stroke-width:1.5;stroke-linecap:round}
+.win .wtx{font:600 10.5px var(--font);fill:var(--fg);text-anchor:start}
+.win .wtx.c{text-anchor:middle}
+.win .wtx.r{text-anchor:end}
+.win .wtx.w{fill:#fff}
+.win .wtx.g{fill:var(--muted);font-weight:500}
+.win .cell{fill:var(--surface);stroke:var(--line2)}
+.win .hdr{fill:var(--head);stroke:var(--line2)}
+.win .hs{cursor:pointer;outline:none}
+.win .hs rect.hit{fill:transparent;stroke:transparent;stroke-width:3;rx:5;transition:.2s}
+.win .hs:hover rect.hit,.win .hs:focus-visible rect.hit{fill:rgba(232,112,42,.15);stroke:var(--accent)}
+.win .hs.on rect.hit{fill:rgba(232,112,42,.22);stroke:var(--accent);stroke-dasharray:6 3;animation:dash 1s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-18}}
+.win .bdg{fill:var(--accent)}
+.win .bdgt{font:800 11px var(--font);fill:#fff;text-anchor:middle}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.seg button{min-height:40px;padding:0 13px;border:1.5px solid var(--line2);border-radius:20px;background:var(--surface);font-weight:700;color:var(--navy);display:inline-flex;align-items:center;gap:6px}
+.seg button[aria-pressed="true"]{background:var(--navy);color:var(--surface);border-color:var(--navy)}
+.seg button.d[aria-pressed="true"]{background:var(--doc);border-color:var(--doc);color:#fff}
+.seg button.s[aria-pressed="true"]{background:var(--sheet);border-color:var(--sheet);color:#fff}
+.seg button.p[aria-pressed="true"]{background:var(--slide);border-color:var(--slide);color:#fff}
+[data-theme="dark"] .seg button[aria-pressed="true"].d,[data-theme="dark"] .seg button[aria-pressed="true"].s,[data-theme="dark"] .seg button[aria-pressed="true"].p{color:#0F141B}
+.dayinfo{border:1.5px solid var(--navy);background:var(--t-navy);border-radius:11px;padding:8px 13px;min-height:5em}
+.dayinfo b.t{color:var(--navy)}
+
+/* alur kerja */
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:8px;margin:8px 0}
+.step{border:1.5px solid var(--navy);border-radius:11px;padding:8px;background:var(--t-navy);text-align:center;font-size:.94rem}
+.step .n{width:27px;height:27px;border-radius:50%;background:var(--navy);color:var(--surface);font-weight:700;display:flex;align-items:center;justify-content:center;margin:0 auto 4px}
+.step b{display:block;color:var(--navy)}
+.step.o{border-color:var(--accent);background:var(--t-orange)}.step.o .n{background:var(--accent)}.step.o b{color:var(--accent)}
+.step.g{border-color:var(--good);background:var(--t-green)}.step.g .n{background:var(--good)}.step.g b{color:var(--good)}
+.flowsvg .arr{fill:none;stroke:var(--accent);stroke-width:4;stroke-dasharray:10 8;animation:dash 1.2s linear infinite;stroke-linecap:round}
+.flowsvg .box{stroke-width:3;fill:var(--surface)}
+.flowsvg text{font:700 13px var(--font);fill:var(--fg);text-anchor:middle}
+.flowsvg text.s{font:500 11.5px var(--font);fill:var(--muted)}
+
+/* timeline */
+.tl{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:8px 0}
+.tl .tm{border:1.5px solid var(--line2);border-radius:12px;padding:10px 12px;background:var(--surface);position:relative}
+.tl .tm.now{border-color:var(--accent);background:var(--t-orange)}
+.tl .tm b.n{display:inline-block;background:var(--navy);color:var(--surface);border-radius:8px;padding:0 9px;margin-bottom:4px}
+.tl .tm.now b.n{background:var(--accent);color:#fff}
+.cmpgrid th.hd{white-space:nowrap}
+
+/* ciri */
+.dataraw{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.info{display:none;background:var(--t-green);border:2px solid var(--good);border-radius:10px;padding:8px 12px;margin-top:6px}
+.info.show{display:block}
+.msg{margin-top:6px;padding:7px 11px;border-radius:9px;background:var(--t-bad);display:none}
+.msg.show{display:block}.msg.okk{background:var(--t-green)}
+
+/* kartu hafalan */
+.fc{perspective:1000px;margin:10px 0}
+.fcard{position:relative;display:block;width:100%;min-height:210px;transform-style:preserve-3d;transition:transform .55s;cursor:pointer;text-align:center;background:none;border:0;padding:0}
+.fcard.flip{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:15px;padding:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border:2px solid var(--navy);overflow:auto}
+.face.front{background:var(--surface)}
+.face.front .term{font-size:1.6rem;font-weight:800;color:var(--navy)}
+.face.back{background:var(--navy);color:var(--surface);transform:rotateY(180deg)}
+.face .hint{font-size:.86rem;color:var(--muted)}
+.face.back .ex{font-size:.92rem;opacity:.92}
+.fcnav{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.fcnav .btn{flex:1 1 90px}
+
+/* ===== praktik umum ===== */
+.fld{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin:8px 0}
+.fld label{display:flex;flex-direction:column;gap:3px;font-weight:700;font-size:.9rem;color:var(--muted)}
+.fld input,.fld select,.in-t{min-height:42px;border:1.5px solid var(--line2);border-radius:8px;padding:0 10px;background:var(--surface);color:var(--fg)}
+textarea.in-t{min-height:80px;width:100%;padding:8px 10px;line-height:1.5;resize:vertical}
+.bar{height:10px;background:var(--head);border-radius:5px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--good);width:0;transition:width .35s}
+.chal{list-style:none;padding:0;margin:8px 0}
+.chal li{display:flex;gap:8px;align-items:flex-start;padding:6px 10px;border:1px solid var(--line);border-radius:9px;margin:4px 0;background:var(--surface);transition:background .25s,border-color .25s}
+.chal .ck{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid var(--line2);display:flex;align-items:center;justify-content:center;color:transparent;margin-top:1px;transition:.25s}
+.chal .ck .ic{width:14px;height:14px;stroke-width:3.5}
+.chal li.done{background:var(--t-green);border-color:var(--good)}
+.chal li.done .ck{background:var(--good);border-color:var(--good);color:#fff;transform:scale(1.1)}
+.chal li.bonus .tx::before{content:"\2605  ";color:var(--gold)}
+.labgrid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(220px,1fr);gap:14px;align-items:start}
+@media (max-width:760px){.labgrid{grid-template-columns:1fr}}
+.donebadge{display:none}.card.isdone .donebadge{display:inline-block}
+.jump{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}
+.jump a{min-height:38px;display:inline-flex;align-items:center;padding:0 13px;border:1.5px solid var(--line2);border-radius:19px;background:var(--surface);color:var(--navy);font-weight:700;font-size:.9rem;text-decoration:none;cursor:pointer}
+.jump a:hover{border-color:var(--navy)}
+
+/* ===== BK3: simulator tabel ===== */
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin:8px 0}
+.ctl .box{border:1px solid var(--line);border-radius:11px;padding:8px 11px;background:var(--surface)}
+.ctl .box b.h{display:block;margin-bottom:4px;color:var(--navy)}
+.ctl label{display:flex;gap:6px;align-items:center;margin:4px 0;flex-wrap:wrap}
+.ctl select,.ctl input.in{min-height:38px;border:1.5px solid var(--line2);border-radius:7px;background:var(--surface);color:var(--fg);padding:0 7px;max-width:100%}
+.ctl input.in{width:92px}
+.ctl input[type=checkbox]{width:18px;height:18px}
+.dwrap{overflow-x:auto;border:1px solid var(--line);border-radius:9px;background:var(--surface);-webkit-overflow-scrolling:touch}
+table.d{border-collapse:collapse;width:100%;min-width:440px}
+table.d th,table.d td{border:1px solid var(--line);padding:5px 10px;text-align:left;height:36px}
+table.d th{background:var(--head)}
+table.d th.g,table.d td.g{width:56px;text-align:center;color:var(--muted);background:var(--head);font-weight:700}
+table.d td.c{text-align:center;width:56px}
+table.d th button{all:unset;cursor:pointer;display:flex;gap:6px;align-items:center;justify-content:space-between;width:100%;font-weight:700;min-height:28px}
+table.d th button:focus-visible{outline:3px solid var(--focus)}
+table.d td.nv{text-align:right}
+table.d td.mv{background:var(--t-bad);color:var(--bad);font-weight:700}
+table.d tr.empty td{text-align:center;color:var(--muted)}
+.flag{margin-top:8px;padding:8px 12px;border-radius:9px;background:var(--t-bad);display:none}
+.flag.show{display:block}
+.sumgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin:8px 0}
+.sumcard{border:1px solid var(--line);border-radius:11px;padding:8px 12px;background:var(--surface)}
+.sumcard.vis{border-color:var(--purple);background:var(--t-purple)}
+.sumcard h4{margin-bottom:4px}
+.sumcard dl{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:0}
+.sumcard dt{color:var(--muted)}.sumcard dd{margin:0;font-weight:700;text-align:right}
+.cnt{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:8px 0}
+.cnt input{width:100%;min-height:42px;text-align:center;border:1.5px solid var(--line2);border-radius:7px;background:var(--surface);color:var(--fg);min-width:0}
+.cnt .cn{text-align:center;color:var(--muted);font-size:.8rem;font-weight:700}
+.cnt .tp2{text-align:center;font-size:.78rem;font-weight:800;border-radius:999px;padding:0 6px;margin-top:3px}
+.cnt .tp2.a{background:var(--t-green);color:var(--good)}.cnt .tp2.k{background:var(--head);color:var(--muted)}.cnt .tp2.t{background:var(--t-bad);color:var(--bad)}
+@media (max-width:520px){.cnt{grid-template-columns:repeat(5,minmax(52px,1fr));overflow-x:auto}}
+
+/* skenario (detektif) */
+.sc{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;background:var(--surface)}
+.sc .tx{font-weight:700;margin-bottom:6px}
+.sc .bt{display:flex;gap:6px;flex-wrap:wrap}
+.sc .bt button{flex:1 1 150px;min-height:44px;border:1.5px solid var(--line2);border-radius:9px;background:var(--surface);font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 8px}
+.sc .bt button:hover:not(:disabled){border-color:var(--blue)}
+.sc .why{display:none;margin-top:6px;font-size:.94rem}
+.sc.ok{border-color:var(--good);background:var(--t-green)}.sc.no{border-color:var(--bad);background:var(--t-bad)}
+.sc.ok .why,.sc.no .why{display:block}
+.sc .bt button.right{border-color:var(--good);background:var(--t-green)}.sc .bt button.wrong{border-color:var(--bad);background:var(--t-bad)}
+
+/* kuis */
+.q{border:1px solid var(--line);border-radius:12px;padding:10px 13px;margin-bottom:10px;background:var(--surface)}
+.q.ok{border-color:var(--good);background:var(--t-green)}.q.no{border-color:var(--bad);background:var(--t-bad)}
+.q .qt{font-weight:700;margin-bottom:6px}
+.q .lv{font-size:.74rem;font-weight:800;border-radius:999px;padding:0 8px;margin-left:4px;background:var(--t-navy);color:var(--navy);vertical-align:1px}
+.q .op{display:flex;gap:10px;align-items:center;width:100%;min-height:44px;text-align:left;border:1.5px solid var(--line2);border-radius:9px;background:var(--surface);padding:4px 10px;margin:4px 0}
+.q .op .l{width:27px;height:27px;border-radius:50%;background:var(--head);display:grid;place-items:center;font-weight:700;flex:none}
+.q .op:hover:not(:disabled){border-color:var(--blue)}
+.q .op.right{border-color:var(--good);background:var(--t-green)}.q .op.wrong{border-color:var(--bad);background:var(--t-bad)}
+.q .op.sel{border-color:var(--blue);background:var(--t-blue)}
+.q .op:disabled{cursor:default;opacity:1;color:inherit}
+.q .op[aria-pressed="true"]{border-color:var(--blue);background:var(--t-blue)}
+.q .op.right[aria-pressed="true"]{border-color:var(--good);background:var(--t-green)}
+.q .op.wrong[aria-pressed="true"]{border-color:var(--bad);background:var(--t-bad)}
+.q .fb{display:none;margin-top:6px;font-size:.95rem}.q .fb.show{display:block}
+.q .fld{margin:4px 0}
+.score{font-size:1.5rem;font-weight:800;color:var(--navy)}
+.mrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0;padding:6px 8px;border:1px solid var(--line);border-radius:9px;background:var(--surface)}
+.mrow>span{flex:1 1 220px}.mrow select{flex:1 1 200px}
+select.msel{min-height:42px;border:1.5px solid var(--line2);border-radius:8px;background:var(--surface);color:var(--fg);padding:0 8px;font:inherit;max-width:100%}
+select.msel.okf{border-color:var(--good);background:var(--t-green)}select.msel.nof{border-color:var(--bad);background:var(--t-bad)}
+.ar{display:flex;align-items:center;gap:6px;border:1.5px solid var(--navy);background:var(--t-navy);border-radius:9px;padding:3px 6px;margin:4px 0}
+.ar .no{width:26px;height:26px;border-radius:50%;background:var(--navy);color:var(--surface);display:grid;place-items:center;font-weight:700;font-size:.85rem;flex:none}
+.ar .nm{flex:1;font-weight:600}
+.ar button{min-width:42px;min-height:38px;border:1.5px solid var(--line2);border-radius:6px;background:var(--surface);font-weight:700;color:var(--navy)}
+.ar.ok{border-color:var(--good);background:var(--t-green)}.ar.bad{border-color:var(--bad);background:var(--t-bad)}
+.rub .chal li,.tgs li{cursor:pointer}
+.timer{font-size:1.6rem;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums}
+.sub[hidden]{display:none}
+
+/* refleksi */
+.prog{display:grid;gap:10px}
+.prog .r{display:grid;grid-template-columns:170px 1fr 56px;gap:8px;align-items:center}
+@media (max-width:520px){.prog .r{grid-template-columns:1fr 1fr 48px}}
+.rate{display:grid;gap:8px;margin:8px 0}
+.rate .rw{border:1px solid var(--line);border-radius:11px;padding:8px 11px;background:var(--surface)}
+.rate .ch{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+.rate .ch label{flex:1 1 90px;display:flex;justify-content:center;align-items:center;min-height:40px;border:1.5px solid var(--line2);border-radius:9px;cursor:pointer;font-weight:700;text-align:center;font-size:.9rem;padding:0 6px}
+.rate .ch input{position:absolute;opacity:0;pointer-events:none}
+.rate .ch label:has(input:checked){background:var(--navy);color:var(--surface);border-color:var(--navy)}
+.rate .ch label:has(input:focus-visible){outline:3px solid var(--focus)}
+.src{display:grid;gap:8px}
+.src .it{border:1px solid var(--line);border-radius:11px;padding:8px 13px;background:var(--surface)}
+.src .it a{font-weight:700;overflow-wrap:anywhere}
+.src .it small{display:block;margin-top:2px}
+.search{display:flex;gap:6px;align-items:center;margin:6px 0}
+.search input{flex:1;min-height:42px;border:1.5px solid var(--line2);border-radius:9px;padding:0 10px;background:var(--surface)}
+
+.toast{width:max-content;position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom,0px));transform:translate(-50%,40px);background:var(--navy);color:var(--surface);padding:9px 16px;border-radius:24px;font-weight:700;opacity:0;pointer-events:none;transition:.3s;z-index:120;max-width:92vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+#top{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(70px,env(safe-area-inset-bottom,0px));width:46px;height:46px;border-radius:50%;border:0;background:var(--navy);color:var(--surface);display:none;place-items:center;z-index:30;box-shadow:0 3px 10px rgba(0,0,0,.25);padding:0}
+#top.on{display:grid}
+footer{margin-top:20px;text-align:center;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line);padding-top:14px}
+footer b{color:var(--navy)}
+.noscript{background:var(--t-bad);padding:12px;margin:12px 0;border-radius:8px}
+
+/* animasi muncul */
+.js .rv{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease}
+.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion: reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .js .rv{opacity:1;transform:none}
+}
+@media print{
+  nav.tabs,.tools,#top,#rbar,.btnrow,.toast,.heroprog,.accbar,.fld,.hart,.thm,.ctl{display:none!important}
+  body{background:#fff;color:#000;padding:0;font-size:11pt}
+  .hero{background:#fff;color:#000;border-bottom:2px solid #000}
+  h1,.hero .tp,.hero .sub,.eyebrow{color:#000}
+  .card,details.acc{break-inside:avoid;box-shadow:none}
+  section.pane[hidden]{display:block!important}
+  .sub[hidden]{display:block!important}
+  .js .rv{opacity:1!important;transform:none!important}
+  .svgbox{overflow:visible}
+  details.acc:not([open])>.body{display:block}
+}
+
+/* ===== pemutar audio ===== */
+.aud{border-left:6px solid var(--purple)}
+.aud audio{display:block;width:100%;margin:8px 0}
+.aud .ctrl{display:flex;gap:12px;align-items:center;margin-top:10px}
+.aud .ctrl .btn{min-width:110px}
+.aud .ctrl input[type=range]{flex:1;min-width:0;height:42px;margin:0;accent-color:var(--purple);cursor:pointer}
+.aud .ctrl span{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.amini{position:fixed;left:max(14px,env(safe-area-inset-left,0px));bottom:max(70px,env(safe-area-inset-bottom,0px));z-index:30;min-height:46px;padding:0 16px;border:0;border-radius:24px;background:var(--navy);color:var(--surface);font-weight:700;box-shadow:0 3px 10px rgba(0,0,0,.25);font-variant-numeric:tabular-nums}
+@media print{.aud,.amini{display:none!important}}
+</style>
+<script>document.documentElement.className+=" js";try{var t=localStorage.getItem("bk3tp3.theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></symbol>
+<symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></symbol>
+<symbol id="i-sheet" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></symbol>
+<symbol id="i-flask" viewBox="0 0 24 24"><path d="M10 2v7.5L4 20a1 1 0 0 0 .9 1.5h14.2A1 1 0 0 0 20 20l-6-10.5V2M8.5 2h7"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+<symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+<symbol id="i-edit" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+<symbol id="i-refresh" viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/><path d="M3 12A9 9 0 0 1 18.5 5.8L21 8"/><path d="M21 3v5h-5"/></symbol>
+<symbol id="i-print" viewBox="0 0 24 24"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></symbol>
+<symbol id="i-cards" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></symbol>
+<symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.8 1-2.3A7 7 0 0 0 12 2z"/></symbol>
+<symbol id="i-map" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="12" cy="18" r="3"/><path d="M8.5 7.5 10.5 16M15.5 7.5 13.5 16M9 6h6"/></symbol>
+<symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16.2 7.8-2.1 6.3-6.3 2.1 2.1-6.3z"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></symbol>
+<symbol id="i-table" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M10 4v16"/></symbol>
+<symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></symbol>
+<symbol id="i-sort" viewBox="0 0 24 24"><path d="M7 4v16M3 8l4-4 4 4M17 20V4M13 16l4 4 4-4"/></symbol>
+<symbol id="i-filter" viewBox="0 0 24 24"><path d="M3 4h18l-7 8.5V19l-4 2v-8.5z"/></symbol>
+<symbol id="i-sigma" viewBox="0 0 24 24"><path d="M18 5H6l6 7-6 7h12"/></symbol>
+</svg>
+
+<div id="rbar"></div>
+<div class="wrap">
+<header class="hero" id="mulai"><div class="in">
+<svg class="hart" viewBox="0 0 400 300" aria-hidden="true">
+  <g class="fl1"><g transform="rotate(-7 90 140)"><rect x="30" y="58" width="130" height="165" rx="10" fill="#fff"/><rect x="30" y="58" width="130" height="26" rx="10" fill="#78B0F0"/><rect x="30" y="74" width="130" height="10" fill="#78B0F0"/><path d="M134 66v12M129 72l5 6 5-6" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/><g fill="#1F5FA8"><rect x="46" y="98" width="98" height="10" rx="5"/><rect x="46" y="118" width="82" height="10" rx="5" opacity=".85"/><rect x="46" y="138" width="66" height="10" rx="5" opacity=".7"/><rect x="46" y="158" width="50" height="10" rx="5" opacity=".55"/><rect x="46" y="178" width="34" height="10" rx="5" opacity=".4"/></g><path d="M46 204h98" stroke="#B7C6D6" stroke-width="5" stroke-linecap="round"/></g></g>
+  <g class="fl2"><g transform="rotate(4 215 105)"><rect x="150" y="18" width="140" height="160" rx="10" fill="#fff"/><rect x="150" y="18" width="140" height="26" rx="10" fill="#62C885"/><rect x="150" y="34" width="140" height="10" fill="#62C885"/><path d="M170 62h100l-38 44v38l-24 12v-50z" fill="#DDF2E3" stroke="#1D7A3C" stroke-width="3.5" stroke-linejoin="round"/><g fill="#1D7A3C"><circle cx="196" cy="84" r="3.5"/><circle cx="214" cy="84" r="3.5" opacity=".5"/><circle cx="232" cy="84" r="3.5"/><circle cx="250" cy="84" r="3.5" opacity=".5"/></g></g></g>
+  <g class="fl3"><g transform="rotate(-3 300 200)"><rect x="205" y="130" width="175" height="120" rx="10" fill="#fff"/><rect x="205" y="130" width="175" height="22" rx="10" fill="#F28F52"/><rect x="205" y="142" width="175" height="10" fill="#F28F52"/><text x="248" y="226" font-family="Arial,sans-serif" font-size="56" font-weight="800" fill="#C9561A" text-anchor="middle">&#931;</text><g fill="#C9561A"><rect x="290" y="206" width="20" height="30" rx="3" opacity=".5"/><rect x="318" y="190" width="20" height="46" rx="3" opacity=".75"/><rect x="346" y="172" width="20" height="64" rx="3"/></g></g></g>
+  <g fill="none" stroke="#FFC857" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 9" class="lnkflow"><path d="M150 100C132 100 120 112 112 130"/><path d="M290 110C320 118 330 128 330 150"/></g>
+  <g fill="#FFC857"><circle cx="30" cy="262" r="5" class="blink"/><circle cx="20" cy="30" r="4"/><circle cx="360" cy="270" r="4"/></g>
+</svg>
+<button class="thm" id="thm" type="button" aria-label="Ganti mode terang atau gelap"><svg class="ic" aria-hidden="true"><use href="#i-moon"/></svg></button>
+<div class="txt">
+<div class="eyebrow">Informatika · Fase D · Kelas VII · Berpikir Komputasional (BK3)</div>
+<h1>BK3-TP3 · Sorting, Filtering, dan Peringkasan Data</h1>
+<p class="tp"><b>Tujuan pembelajaran:</b> menerapkan pengolahan data lanjutan (<i>sorting</i>, <i>filtering</i>, dan peringkasan data) menggunakan lembar kerja, lalu menarik kesimpulan dari hasilnya. Alokasi waktu 3 JP.</p>
+<div class="sub">Dengarkan audio di tab <b>Materi</b> dan <b>Ruang praktik</b>. Mulai dari <b>Diagnostik</b>, lanjut ke <b>Materi</b>, coba <b>Ruang praktik</b> (simulator mengurutkan, menyaring, meringkas, dan menarik kesimpulan), kerjakan <b>Latihan</b>, lalu isi <b>Refleksi</b>. <b>Setelah disimpan lewat portal, halaman ini bekerja tanpa internet</b>; hanya tautan di tab Sumber yang butuh internet.</div>
+<div class="heroprog" aria-live="polite"><div class="row"><span>Kemajuan belajarmu</span><span id="hpTxt">0 / 20</span></div><div class="bar"><i id="hpBar"></i></div></div>
+</div>
+</div></header>
+
+<nav class="tabs" aria-label="Bagian halaman"><div class="in" id="tabs" role="tablist">
+<button role="tab" data-t="diagnostik" aria-selected="true"><svg class="ic" aria-hidden="true"><use href="#i-compass"/></svg>Diagnostik</button>
+<button role="tab" data-t="materi" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg>Materi</button>
+<button role="tab" data-t="praktik" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-flask"/></svg>Ruang praktik</button>
+<button role="tab" data-t="latihan" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg>Latihan</button>
+<button role="tab" data-t="refleksi" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-edit"/></svg>Refleksi</button>
+<button role="tab" data-t="sumber" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-link"/></svg>Sumber</button>
+</div></nav>
+<noscript><div class="noscript">Halaman ini memakai JavaScript untuk bagian interaktif. Aktifkan JavaScript di browser.</div></noscript>
+
+<main>
+
+<!-- ===================== DIAGNOSTIK ===================== -->
+<section class="pane" id="p-diagnostik">
+<div class="card rv"><div class="ttl"><span class="ibub g"><svg class="ic" aria-hidden="true"><use href="#i-sheet"/></svg></span><h2 style="margin:0">Skenario: tumpukan nilai yang harus menjawab pertanyaan</h2></div>
+<div class="svgbox"><svg viewBox="0 0 560 200" role="img" aria-label="Ilustrasi meja guru dengan tiga tumpukan lembar ulangan kelas 7A, 7B, dan 7C serta layar tabel nilai" style="max-width:640px">
+<defs><linearGradient id="gwall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#DCEBFA"/><stop offset="1" stop-color="#F1F7FD"/></linearGradient></defs>
+<rect width="560" height="200" rx="14" fill="url(#gwall)"/>
+<rect y="150" width="560" height="50" fill="#C9A66B"/><rect y="150" width="560" height="6" fill="#B08D52"/>
+<g><rect x="40" y="26" width="230" height="110" rx="8" fill="#fff" stroke="#1F4E79" stroke-width="3"/><rect x="40" y="26" width="230" height="22" rx="8" fill="#1F4E79"/><rect x="40" y="40" width="230" height="8" fill="#1F4E79"/>
+<g stroke="#B0BFCF" stroke-width="1.5"><path d="M52 66h206M52 82h206M52 98h206M52 114h206M110 48v76M170 48v76M214 48v76"/></g>
+<g style="font:700 10px Calibri,Carlito,sans-serif;fill:#1F4E79;text-anchor:middle"><text x="81" y="62">Nama</text><text x="140" y="62">Kelas</text><text x="192" y="62">Nilai</text></g>
+<g style="font:600 10px Calibri,Carlito,sans-serif;fill:#17222E;text-anchor:middle"><text x="81" y="78">Rina</text><text x="140" y="78">7A</text><text x="192" y="78">85</text><text x="81" y="94">Dimas</text><text x="140" y="94">7B</text><text x="192" y="94">70</text><text x="81" y="110">Sari</text><text x="140" y="110">7A</text><text x="192" y="110">95</text></g>
+<text x="236" y="96" style="font:800 20px Calibri,Carlito,sans-serif;fill:#C9561A;text-anchor:middle">?</text></g>
+<g><rect x="300" y="116" width="62" height="34" rx="3" fill="#fff" stroke="#8aa0b6" stroke-width="2"/><rect x="304" y="106" width="62" height="34" rx="3" fill="#fff" stroke="#8aa0b6" stroke-width="2"/><rect x="308" y="96" width="62" height="34" rx="3" fill="#fff" stroke="#8aa0b6" stroke-width="2"/><text x="339" y="118" style="font:800 14px Calibri,Carlito,sans-serif;fill:#1F5FA8;text-anchor:middle">7A</text></g>
+<g><rect x="384" y="116" width="62" height="34" rx="3" fill="#fff" stroke="#8aa0b6" stroke-width="2"/><rect x="388" y="106" width="62" height="34" rx="3" fill="#fff" stroke="#8aa0b6" stroke-width="2"/><rect x="392" y="96" width="62" height="34" rx="3" fill="#fff" stroke="#8aa0b6" stroke-width="2"/><text x="423" y="118" style="font:800 14px Calibri,Carlito,sans-serif;fill:#1D7A3C;text-anchor:middle">7B</text></g>
+<g><rect x="468" y="116" width="62" height="34" rx="3" fill="#fff" stroke="#8aa0b6" stroke-width="2"/><rect x="472" y="106" width="62" height="34" rx="3" fill="#fff" stroke="#8aa0b6" stroke-width="2"/><rect x="476" y="96" width="62" height="34" rx="3" fill="#fff" stroke="#8aa0b6" stroke-width="2"/><text x="507" y="118" style="font:800 14px Calibri,Carlito,sans-serif;fill:#C9561A;text-anchor:middle">7C</text></g>
+<g fill="none" stroke="#C9561A" stroke-width="4" stroke-linecap="round"><circle cx="410" cy="52" r="16"/><path d="M422 64l14 14"/></g>
+</svg></div>
+<p>Seorang guru menyimpan nilai ulangan <b>8 murid</b> dari tiga kelas (7A, 7B, 7C) pada <b>satu lembar kerja</b>. Ia ingin menjawab empat pertanyaan dengan cepat dan tepat:</p>
+<ol><li>Siapa murid dengan nilai <b>tertinggi</b>?</li><li>Siapa saja murid <b>kelas 7C</b>?</li><li>Berapa <b>rata-rata</b> nilai tiap kelas?</li><li>Kelas mana yang paling siap melanjutkan materi, dan apa <b>kesimpulannya</b>?</li></ol>
+<div class="callout gold"><b class="h">Catatan</b><p>Semua data dalam halaman ini fiktif dan hanya untuk latihan. Pertanyaan pemandu: <b>alat apa yang dipakai untuk pertanyaan apa, dan bagaimana mengubah deretan angka menjadi kesimpulan?</b></p></div>
+</div>
+
+<div class="card rv"><div class="ttl"><span class="ibub o"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg></span><h2 style="margin:0">Ingat kembali bekalmu</h2></div>
+<p class="small">Catatan singkat dari pengolahan data dasar. Baca dulu, lalu jawab pertanyaan diagnostik di bawah.</p>
+<div class="callout blue"><b class="h">Lembar kerja: baris, kolom, sel, dan rentang</b><p>Data disusun dalam <b>baris</b> (mendatar), <b>kolom</b> (menurun), dan <b>sel</b> (pertemuan keduanya, misalnya <code>D2</code>). <b>Rentang (range)</b> ditulis dari sel awal sampai sel akhir, misalnya <code>D2:D9</code>. Pada tabel yang baik, <b>baris pertama</b> berisi judul kolom dan <b>tiap baris berikutnya</b> berisi satu catatan lengkap (misalnya satu murid).</p></div>
+<div class="callout blue"><b class="h">Fungsi statistik dasar</b><p>Rumus diawali tanda <code>=</code>. Fungsi seperti <code>AVERAGE</code>, <code>MIN</code>, dan <code>MAX</code> menghitung otomatis dari satu rentang sel. Di halaman ini ditambah <code>SUM</code>, <code>COUNT</code>, dan <code>SUBTOTAL</code>.</p></div>
+<div class="callout gold"><b class="h">Catatan</b><p>Diagnostik ini <b>tidak dinilai</b>. Tujuannya agar kamu dan guru tahu bagian mana yang perlu diperkuat.</p></div>
+</div>
+
+<div class="card rv"><div class="ttl"><span class="ibub"><svg class="ic" aria-hidden="true"><use href="#i-compass"/></svg></span><h2 style="margin:0">Pertanyaan diagnostik</h2></div>
+<p class="small">Lima pertanyaan pengetahuan awal, lalu tiga pertanyaan <b>survei</b> (tidak ada jawaban benar atau salah).</p>
+<div id="diagBox"></div><div class="msg" id="diagRes"></div>
+<div class="btnrow"><button class="btn ghost small" type="button" id="diagRst">Ulangi diagnostik</button><button class="btn small" type="button" data-tab="materi">Lanjut ke Materi</button></div>
+</div>
+</section>
+
+<!-- ===================== MATERI ===================== -->
+<section class="pane" id="p-materi" hidden>
+<div class="card aud" id="aud-materi" data-name="materi"><div class="ttl"><span class="ibub p"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg></span><div><h2 style="margin:0">Dengarkan materi</h2><small>Audio materi BK3-TP3 · 5 menit 30 detik</small></div></div>
+<audio controls controlslist="noplaybackrate nodownload" preload="metadata" aria-label="Audio materi BK3-TP3"><source src="audio/bk3-tp3-710353a8.mp3" type="audio/mpeg">Peramban ini tidak mendukung pemutar audio.</audio>
+<div class="ctrl" hidden><button class="btn" type="button">▶ Putar</button><input type="range" min="0" max="330" step="any" value="0" aria-label="Geser posisi audio materi bk3-tp3"><span>0:00 / 5:30</span></div></div>
+<div class="card rv" id="tujuan"><div class="ttl"><span class="ibub"><svg class="ic" aria-hidden="true"><use href="#i-bulb"/></svg></span><h2 style="margin:0">Mulai dari pertanyaan</h2></div>
+<ul><li>Jika hanya kolom Nilai yang diurutkan, apa yang terjadi pada nama murid? Mengapa itu berbahaya?</li><li>Ketika filter dipasang, ke mana perginya baris yang tidak tampil? Apakah datanya dihapus?</li><li>Berapa rata-rata sekelompok angka bila di antaranya ada sel kosong atau teks? Dibagi berapa?</li></ul>
+<nav class="jump" aria-label="Navigasi cepat materi"><a data-go="itp1">ITP-1 Sorting</a><a data-go="itp2">ITP-2 Filtering</a><a data-go="itp3">ITP-3 Peringkasan</a><a data-go="periksa">Memeriksa hasil</a><a data-go="peta">Peta pikiran</a><a data-go="kartu">Kartu istilah</a><a data-go="rangkuman">Rangkuman</a></nav></div>
+
+<div class="card rv"><div class="ttl"><span class="ibub g"><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg></span><h2 style="margin:0">Tujuan dan indikator</h2></div>
+<div class="tablebox"><table class="t">
+<tr><th>Elemen</th><td>Berpikir Komputasional (BK) · Informatika Fase D (Kelas VII)</td></tr>
+<tr><th>TP · BK3-TP3</th><td><b>Menerapkan pengolahan data lanjutan (<i>sorting</i>, <i>filtering</i>, dan peringkasan data) menggunakan lembar kerja, lalu menarik kesimpulan dari hasilnya.</b></td></tr>
+<tr><th>Alokasi waktu</th><td>3 JP</td></tr>
+</table></div>
+<div class="tablebox"><table class="t"><tr><th>ITP</th><th>Murid mampu…</th><th>Ada di</th></tr>
+<tr><td><b>1</b></td><td>mengurutkan data (<i>sorting</i>) menurut satu atau beberapa kriteria pada seluruh tabel.</td><td>Materi A · Praktik 1 · Latihan</td></tr>
+<tr><td><b>2</b></td><td>menyaring data (<i>filtering</i>) dengan satu atau dua kriteria dan membedakannya dari sorting.</td><td>Materi B · Praktik 2 · Latihan</td></tr>
+<tr><td><b>3</b></td><td>meringkas data dengan SUM, AVERAGE, COUNT (dan SUBTOTAL), lalu menarik kesimpulan dari hasilnya.</td><td>Materi C · Praktik 3, 4, 5 · Latihan</td></tr></table></div>
+</div>
+
+<details class="acc rv"><summary>Catatan untuk guru: alur Pembelajaran Mendalam, TPACK-STEM, dan asesmen</summary><div class="body">
+<p class="small">Bagian ini boleh dibuka atau ditutup. Isinya usulan; silakan sesuaikan dengan kondisi kelas.</p>
+<div class="tablebox"><table class="t"><tr><th>Pengalaman belajar</th><th>Kegiatan murid</th><th>Fitur halaman</th><th>Waktu (usulan)</th></tr>
+<tr><td><b>Memahami</b> (berkesadaran)</td><td>Menggali masalah “tumpukan nilai”, mengingat kembali rentang sel dan fungsi dasar, memahami sorting dan filtering serta perbedaannya.</td><td>Diagnostik, Materi A dan B, peta pikiran, kartu istilah</td><td>± 40 menit (1 JP)</td></tr>
+<tr><td><b>Mengaplikasi</b> (bermakna)</td><td>Mengurutkan, menyaring, dan meringkas tabel nilai; membandingkan tiga kelas; menulis kesimpulan; memilih alat yang tepat.</td><td>Materi C, Praktik 1–5</td><td>± 50 menit</td></tr>
+<tr><td><b>Merefleksi</b> (menggembirakan)</td><td>Mengerjakan latihan dan tugas mini di aplikasi lembar kerja, menilai diri, merencanakan kebiasaan kerja dengan data.</td><td>Latihan, Tugas mini, Refleksi</td><td>± 30 menit</td></tr></table></div>
+<h3>TPACK-STEM</h3>
+<ul><li><b>Content:</b> sorting (naik, turun, beberapa level), filtering (kriteria, baris tersembunyi), SUM, AVERAGE, COUNT, SUBTOTAL, dan penulisan kesimpulan.</li><li><b>Pedagogy:</b> inkuiri lewat simulasi “ubah kriteria, amati tabel dan angkanya”, diskusi kasus, tutor sebaya, refleksi.</li><li><b>Technology:</b> Excel, Google Sheets, atau LibreOffice Calc; simulator pada halaman ini bila perangkat terbatas.</li><li><b>Science:</b> membaca pola dari data hasil ulangan atau pengamatan.</li><li><b>Engineering:</b> merancang urutan alat (urutkan, saring, ringkas) untuk menjawab sebuah pertanyaan, termasuk memeriksa hasil.</li><li><b>Mathematics:</b> jumlah, rata-rata, banyak data, perbandingan, dan pembulatan.</li></ul>
+<h3>Dimensi Profil Lulusan yang relevan</h3>
+<p>Penalaran kritis (memilih alat dan memeriksa hasil), kolaborasi (membandingkan temuan dengan teman), komunikasi (kesimpulan yang memuat angka dan makna), kemandirian (menelusuri sebab hasil yang janggal), kewargaan digital (teliti dan jujur dalam mengolah data).</p>
+<h3>Miskonsepsi yang sering muncul</h3>
+<ul><li>“Mengurutkan satu kolom saja sudah cukup.” (nama dan nilai menjadi tidak cocok)</li><li>“Filter menghapus baris yang tidak tampil.”</li><li>“AVERAGE selalu dibagi banyaknya sel dalam rentang.” (sel kosong dan teks tidak dihitung)</li><li>“SUM setelah filter hanya menjumlahkan baris yang tampil.” (SUM tetap menjumlahkan baris tersembunyi)</li><li>“Kesimpulan cukup menyebut angka.”</li></ul>
+<h3>Diferensiasi dan asesmen</h3>
+<ul><li><b>Remedial:</b> ulangi Praktik 1 dan 2, kartu istilah, serta latihan pilihan ganda dan benar-salah.</li><li><b>Pengayaan:</b> uraian HOTS, Tantangan 90 detik, mengolah data dengan 20 baris atau lebih, mencoba MIN, MAX, dan Number Filters “Between”, mengaitkan dengan konsep algoritma.</li><li><b>Asesmen:</b> awal (Diagnostik), formatif (Praktik dan Latihan otomatis), sumatif (uraian dengan rubrik, tugas mini, Refleksi).</li></ul>
+<h3>Catatan teknis</h3>
+<p>Simulator di halaman ini <b>meniru</b> perilaku konsep (disederhanakan); letak menu dan istilah antarversi dan antaraplikasi dapat berbeda (misalnya Google Sheets memakai <i>Data ▸ Sort range</i> dan <i>Data ▸ Create a filter</i>; LibreOffice Calc memakai <i>Data ▸ Sort</i> dan <i>Data ▸ AutoFilter</i>). Setelah konsep dipahami, arahkan murid mencobanya pada aplikasi sungguhan di perangkat sekolah.</p>
+</div></details>
+
+<div class="card rv" id="gambaran"><div class="ttl"><span class="ibub o"><svg class="ic" aria-hidden="true"><use href="#i-table"/></svg></span><h2 style="margin:0">Dari data menjadi informasi</h2></div>
+<p>Data yang banyak baru berguna jika dapat <b>diurutkan</b>, <b>disaring</b>, dan <b>diringkas</b> sampai menjawab pertanyaan. Tiga alat ini dipakai bergantian, dan ujungnya selalu sebuah <b>kesimpulan</b>.</p>
+<div class="flow">
+<div class="step"><div class="n">1</div><b>Sorting</b>Susun ulang semua baris</div>
+<div class="step"><div class="n">2</div><b>Filtering</b>Tampilkan baris yang memenuhi kriteria</div>
+<div class="step"><div class="n">3</div><b>Peringkasan</b>SUM, AVERAGE, COUNT</div>
+<div class="step"><div class="n">4</div><b>Kesimpulan</b>Angka, bandingkan, artinya</div></div>
+<div class="callout blue"><b class="h">POLA KERJA</b><p><b>1) Pahami pertanyaan → 2) siapkan tabel (judul kolom jelas, angka tersimpan sebagai angka) → 3) pilih alat: sorting, filtering, atau peringkasan → 4) periksa hasil → 5) tulis kesimpulan</b>. Nama menu dapat berbeda antarversi; yang penting alurnya.</p></div>
+<h3>Data contoh: nilai ulangan 8 murid</h3>
+<p style="margin-bottom:4px">Data ini dipakai di seluruh halaman. Baris 1 berisi judul kolom, data ada di baris 2 sampai 9.</p>
+<div class="tablebox"><table class="t" style="min-width:340px"><tr><th>Baris</th><th>A: No</th><th>B: Nama</th><th>C: Kelas</th><th>D: Nilai</th></tr>
+<tr><td>2</td><td>1</td><td>Rina</td><td>7A</td><td class="n">85</td></tr>
+<tr><td>3</td><td>2</td><td>Dimas</td><td>7B</td><td class="n">70</td></tr>
+<tr><td>4</td><td>3</td><td>Sari</td><td>7A</td><td class="n">95</td></tr>
+<tr><td>5</td><td>4</td><td>Joko</td><td>7C</td><td class="n">75</td></tr>
+<tr><td>6</td><td>5</td><td>Bayu</td><td>7B</td><td class="n">65</td></tr>
+<tr><td>7</td><td>6</td><td>Wati</td><td>7A</td><td class="n">80</td></tr>
+<tr><td>8</td><td>7</td><td>Maya</td><td>7C</td><td class="n">90</td></tr>
+<tr><td>9</td><td>8</td><td>Tono</td><td>7B</td><td class="n">60</td></tr></table></div>
+</div>
+
+<!-- PETA PIKIRAN -->
+<div class="card rv" id="peta"><div class="ttl"><span class="ibub p"><svg class="ic" aria-hidden="true"><use href="#i-map"/></svg></span><h2 style="margin:0">Peta pikiran</h2></div>
+<p class="small">Ketuk atau tekan Enter pada simpul untuk membaca penjelasannya. Geser ke samping bila layar sempit.</p>
+<div class="svgbox min mm"><svg id="mmSvg" viewBox="0 55 800 450" role="group" aria-label="Peta pikiran sorting, filtering, dan peringkasan data"></svg></div>
+<div class="mminfo" id="mmInfo" aria-live="polite"><b class="t">Pilih salah satu simpul.</b></div>
+<details class="acc" style="margin-top:10px"><summary>Versi teks peta konsep</summary><div class="body">
+<div class="cmap"><div class="cm-root">Pengolahan data lanjutan dengan lembar kerja</div>
+<div class="cm-br">
+<div class="cm-b c-blue"><h4>Sorting (urutkan)</h4><ul><li>Naik (A–Z, kecil ke besar)</li><li>Turun (Z–A, besar ke kecil)</li><li>Beberapa level kriteria</li><li>Selalu seluruh tabel</li></ul><a data-go="itp1">ITP-1</a></div>
+<div class="cm-b c-green"><h4>Filtering (saring)</h4><ul><li>Kriteria: nilai atau angka</li><li>Baris disembunyikan, bukan dihapus</li><li>Dua kolom = dua kriteria sekaligus</li><li>Clear Filter</li></ul><a data-go="itp2">ITP-2</a></div>
+<div class="cm-b c-orange"><h4>Peringkasan</h4><ul><li>SUM, AVERAGE, COUNT</li><li>Sel kosong dan teks tidak dihitung</li><li>SUBTOTAL untuk baris yang tampil</li></ul><a data-go="itp3">ITP-3</a></div>
+<div class="cm-b c-purple"><h4>Kesimpulan</h4><ul><li>Sebut angkanya</li><li>Bandingkan dengan pembanding</li><li>Jelaskan artinya dan tindak lanjut</li></ul><a data-go="itp3">ITP-3</a></div>
+</div></div></details>
+</div>
+
+<div class="accbar"><button class="btn ghost small" type="button" id="accOpen">Buka semua pengayaan</button><button class="btn ghost small" type="button" id="accClose">Tutup semua</button></div>
+
+<!-- ITP 1 -->
+<div class="card itp rv" id="itp1"><div class="row"><div class="ttl"><span class="ibub"><svg class="ic" aria-hidden="true"><use href="#i-bulb"/></svg></span><h2 style="margin:0">A. Mengurutkan data (sorting)</h2></div><button class="btn small" data-paham="1" aria-pressed="false" type="button">Saya paham</button></div>
+<div class="callout blue"><b class="h">KONSEP KUNCI · Sorting</b><p><b>Sorting</b> menyusun ulang <b>baris</b> data menurut isi satu kolom atau lebih. Bisa untuk angka maupun teks, dan berdasarkan satu atau beberapa kondisi. Tidak ada baris yang hilang; hanya urutannya yang berubah.</p></div>
+<div class="tablebox"><table class="t" style="min-width:340px"><tr><th>Jenis urutan</th><th>Angka</th><th>Teks</th></tr>
+<tr><td><b>Naik (ascending)</b></td><td>Kecil ke besar</td><td>A ke Z</td></tr>
+<tr><td><b>Turun (descending)</b></td><td>Besar ke kecil</td><td>Z ke A</td></tr></table></div>
+<p><b>Langkah umum:</b> klik satu sel di dalam tabel, buka <span class="k">Data</span> &gt; <span class="k">Sort</span> (di Excel juga lewat Home &gt; Sort &amp; Filter), pilih kolom kriteria dan jenis urutan, lalu OK. Pastikan opsi <i>My data has headers</i> aktif agar baris judul tidak ikut terurut.</p>
+
+<h3>Seluruh baris harus ikut bergerak</h3>
+<div class="svgbox min"><svg class="flowsvg" id="svgSort" viewBox="0 0 720 200" role="img" aria-label="Tiga tabel kecil: data asli, hasil sorting seluruh tabel yang benar, dan hasil yang salah karena hanya kolom Nilai yang diurutkan" style="max-width:720px"></svg></div>
+<div class="callout"><b class="h">Dua hal yang wajib diingat</b>
+<b>1. Urutkan seluruh tabel, bukan satu kolom saja.</b> Jika hanya kolom Nilai yang diurutkan, nilai terlepas dari namanya dan datanya menjadi salah. Excel akan memberi peringatan; pilih <i>Expand the selection</i>.<br>
+<b>2. Untuk beberapa kriteria, tambahkan level</b> (Add Level / Custom Sort), misalnya Kelas A ke Z, lalu Nilai besar ke kecil.</div>
+<div class="grid2">
+<div><h3>Nilai besar ke kecil</h3>
+<div class="tablebox" style="margin:0"><table class="t" style="min-width:0"><tr><th>Nama</th><th>Kelas</th><th>Nilai</th></tr>
+<tr><td>Sari</td><td>7A</td><td class="n">95</td></tr><tr><td>Maya</td><td>7C</td><td class="n">90</td></tr><tr><td>Rina</td><td>7A</td><td class="n">85</td></tr><tr><td>Wati</td><td>7A</td><td class="n">80</td></tr>
+<tr><td>Joko</td><td>7C</td><td class="n">75</td></tr><tr><td>Dimas</td><td>7B</td><td class="n">70</td></tr><tr><td>Bayu</td><td>7B</td><td class="n">65</td></tr><tr><td>Tono</td><td>7B</td><td class="n">60</td></tr></table></div></div>
+<div><h3>Kelas A–Z, lalu Nilai besar ke kecil</h3>
+<div class="tablebox" style="margin:0"><table class="t" style="min-width:0"><tr><th>Nama</th><th>Kelas</th><th>Nilai</th></tr>
+<tr><td>Sari</td><td>7A</td><td class="n">95</td></tr><tr><td>Rina</td><td>7A</td><td class="n">85</td></tr><tr><td>Wati</td><td>7A</td><td class="n">80</td></tr>
+<tr><td>Dimas</td><td>7B</td><td class="n">70</td></tr><tr><td>Bayu</td><td>7B</td><td class="n">65</td></tr><tr><td>Tono</td><td>7B</td><td class="n">60</td></tr>
+<tr><td>Maya</td><td>7C</td><td class="n">90</td></tr><tr><td>Joko</td><td>7C</td><td class="n">75</td></tr></table></div></div>
+</div>
+<div class="callout gold"><b class="h">Awas: angka yang tersimpan sebagai teks</b><p>Angka yang tersimpan sebagai teks (misalnya diawali tanda petik) diurutkan berbeda dari angka sungguhan. Ubah ke format <i>Number</i> bila urutannya terlihat aneh.</p></div>
+<p class="small">Coba langsung di <a data-go="lab1" href="#">Praktik 1</a>.</p>
+<div class="callout gold"><b class="h">Jawaban ITP-1</b><p><b>Sorting</b> menyusun ulang seluruh baris menurut isi satu kolom atau lebih (naik atau turun, bisa bertingkat dengan Add Level). Seluruh tabel harus ikut bergerak dan opsi <i>My data has headers</i> harus aktif agar nama tetap bersama nilainya dan judul tidak ikut terurut.</p></div>
+</div>
+
+<!-- ITP 2 -->
+<div class="card itp rv" id="itp2"><div class="row"><div class="ttl"><span class="ibub"><svg class="ic" aria-hidden="true"><use href="#i-bulb"/></svg></span><h2 style="margin:0">B. Menyaring data (filtering)</h2></div><button class="btn small" data-paham="2" aria-pressed="false" type="button">Saya paham</button></div>
+<div class="callout blue"><b class="h">KONSEP KUNCI · Filtering</b><p><b>Filtering</b> menampilkan hanya baris yang memenuhi kriteria. Baris lain <b>disembunyikan, bukan dihapus</b>, dan muncul kembali ketika filter dibersihkan. Nomor baris di tepi kiri akan melompat, tanda ada baris yang tersembunyi.</p></div>
+<p><b>Langkah umum:</b> klik sel di dalam tabel, pilih <span class="k">Data</span> &gt; <span class="k">Filter</span> (pintasan <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>L</kbd>), klik panah di judul kolom, lalu pilih nilai yang diinginkan atau gunakan <i>Number Filters</i> (misalnya Greater Than Or Equal To 75). Untuk menampilkan semua data lagi, pilih Clear Filter.</p>
+<div class="tablebox"><table class="t"><tr><th>Kriteria filter</th><th>Baris yang tampil</th></tr>
+<tr><td>Kelas = 7A</td><td>Rina (85), Sari (95), Wati (80)</td></tr>
+<tr><td>Kelas = 7C</td><td>Joko (75), Maya (90)</td></tr>
+<tr><td>Nilai ≥ 75</td><td>Rina, Sari, Wati, Joko, Maya (5 murid)</td></tr>
+<tr><td>Kelas = 7A <b>dan</b> Nilai ≥ 90</td><td>Sari (95)</td></tr></table></div>
+<div class="callout blue"><b class="h">Dua kolom, dua kriteria</b> Jika filter dipasang pada dua kolom, baris yang tampil adalah baris yang memenuhi <b>kedua</b> kriteria sekaligus.</div>
+
+<h3>Sorting atau filtering?</h3>
+<div class="tablebox"><table class="t cmpgrid"><tr><th></th><th>Sorting</th><th>Filtering</th></tr>
+<tr><th class="hd">Apa yang dilakukan</th><td>Menyusun ulang semua baris</td><td>Menampilkan sebagian baris</td></tr>
+<tr><th class="hd">Nasib baris lain</th><td>Tidak ada baris yang hilang dari tampilan</td><td>Sisanya disembunyikan, bukan dihapus</td></tr>
+<tr><th class="hd">Pertanyaan khas</th><td>“Siapa yang tertinggi?”</td><td>“Siapa saja di kelas 7C?”</td></tr></table></div>
+<p class="small">Ketuk satu ciri untuk melihat alatnya dan alasannya.</p>
+<div class="dataraw" id="tdBox"></div>
+<div class="info" id="tdInfo" aria-live="polite"></div>
+
+<h3>Jelajahi kotak dialog dan menu</h3>
+<p class="small">Pilih gambar, lalu ketuk bagian gambar (atau tombol di bawahnya) untuk mengetahui namanya dan gunanya. Letak dan istilah dapat sedikit berbeda antarversi dan antaraplikasi.</p>
+<div class="seg" id="anaSeg" role="group" aria-label="Pilih kotak dialog atau menu"></div>
+<div class="svgbox min win"><svg id="anaSvg" viewBox="0 0 600 330" role="group" aria-label="Gambar kotak dialog" style="max-width:680px"></svg></div>
+<div class="seg" id="anaChips" role="group" aria-label="Bagian gambar"></div>
+<div class="dayinfo" id="anaInfo" aria-live="polite"><b class="t">Pilih salah satu bagian gambar.</b></div>
+<p class="small" style="margin-top:8px">Coba langsung di <a data-go="lab2" href="#">Praktik 2</a>.</p>
+<div class="callout gold"><b class="h">Jawaban ITP-2</b><p><b>Filtering</b> menampilkan hanya baris yang memenuhi kriteria; baris lain disembunyikan (bukan dihapus) dan tampil lagi setelah <i>Clear Filter</i>. Filter pada dua kolom menampilkan baris yang memenuhi kedua kriteria. Sorting mengubah urutan semua baris, filtering mengubah baris mana yang terlihat.</p></div>
+</div>
+
+<!-- ITP 3 -->
+<div class="card itp rv" id="itp3"><div class="row"><div class="ttl"><span class="ibub"><svg class="ic" aria-hidden="true"><use href="#i-bulb"/></svg></span><h2 style="margin:0">C. Meringkas data dan menarik kesimpulan</h2></div><button class="btn small" data-paham="3" aria-pressed="false" type="button">Saya paham</button></div>
+<div class="callout blue"><b class="h">KONSEP KUNCI · Peringkasan</b><p><b>Peringkasan</b> mengubah banyak angka menjadi beberapa angka penting. Tiga fungsi dasarnya <b>SUM</b>, <b>AVERAGE</b>, dan <b>COUNT</b>. Hasilnya baru bermakna setelah dibandingkan dan dijelaskan dalam sebuah <b>kesimpulan</b>.</p></div>
+<div class="tablebox"><table class="t"><tr><th>Fungsi</th><th>Hasil</th><th>Contoh pada kolom Nilai (D2:D9)</th></tr>
+<tr><td><b>SUM</b></td><td>Jumlah semua angka</td><td><code>=SUM(D2:D9)</code> → 620</td></tr>
+<tr><td><b>AVERAGE</b></td><td>Rata-rata angka</td><td><code>=AVERAGE(D2:D9)</code> → 77,5</td></tr>
+<tr><td><b>COUNT</b></td><td>Banyak sel yang berisi angka</td><td><code>=COUNT(D2:D9)</code> → 8</td></tr></table></div>
+<p><b>COUNT hanya menghitung sel berisi angka.</b> Sel kosong atau teks tidak dihitung. Begitu pula SUM dan AVERAGE. Pada range 70, 80, 90, sel kosong, dan teks “izin”: COUNT = 3, SUM = 240, AVERAGE = 240 ÷ 3 = 80. Coba sendiri di <a data-go="lab4" href="#">Praktik 4</a>.</p>
+<div class="callout"><b class="h">Catatan penting setelah menyaring</b> SUM tetap menjumlahkan baris yang tersembunyi oleh filter. Untuk meringkas hanya baris yang tampil, gunakan <code>=SUBTOTAL(109,D2:D9)</code> (jumlah), atau salin hasil saringan ke tempat lain lebih dulu.</div>
+
+<h3>Menarik kesimpulan</h3>
+<ol><li><b>Sebutkan angkanya</b> (rata-rata, jumlah, banyak murid).</li><li><b>Bandingkan</b> dengan pembanding yang jelas (nilai 75, kelas lain, atau data sebelumnya).</li><li><b>Jelaskan artinya</b> dengan kalimat sendiri dan apa tindak lanjutnya.</li></ol>
+<div class="callout blue"><b class="h">Contoh kesimpulan</b>
+“Rata-rata nilai ulangan 77,5 dari 8 murid. Lima murid mencapai nilai 75 atau lebih, sehingga sebagian besar murid sudah baik, tetapi tiga murid masih perlu pendampingan.”</div>
+
+<h3>Menjawab pertanyaan dengan data</h3>
+<div class="tablebox"><table class="t"><tr><th>Pertanyaan</th><th>Alat yang dipakai</th><th>Jawaban</th></tr>
+<tr><td>Siapa murid dengan nilai tertinggi?</td><td>Sorting Nilai turun</td><td>Sari (95)</td></tr>
+<tr><td>Siapa saja murid kelas 7C?</td><td>Filter Kelas = 7C</td><td>Joko dan Maya</td></tr>
+<tr><td>Berapa murid yang ikut ulangan?</td><td>COUNT</td><td>8 murid</td></tr>
+<tr><td>Berapa rata-rata nilai seluruh murid?</td><td>AVERAGE</td><td>77,5</td></tr></table></div>
+
+<h3>Contoh kasus: membandingkan hasil tiga kelas</h3>
+<p>Guru ingin tahu kelas mana yang paling siap melanjutkan materi. Data nilai pada tabel di atas dipakai dengan langkah berikut.</p>
+<ol><li>Saring <b>Kelas = 7A</b>, catat nilai 85, 95, dan 80. Jumlah = 260, banyak murid (COUNT) = 3, rata-rata = 260 ÷ 3 ≈ 86,7.</li>
+<li>Saring <b>Kelas = 7B</b>: nilai 70, 65, 60. Jumlah = 195, banyak murid = 3, rata-rata = 65.</li>
+<li>Saring <b>Kelas = 7C</b>: nilai 75 dan 90. Jumlah = 165, banyak murid = 2, rata-rata = 82,5.</li></ol>
+<div class="tablebox"><table class="t" style="min-width:340px"><tr><th>Kelas</th><th>Banyak murid</th><th>Jumlah nilai</th><th>Rata-rata</th></tr>
+<tr><td>7A</td><td class="n">3</td><td class="n">260</td><td class="n">86,7</td></tr>
+<tr><td>7B</td><td class="n">3</td><td class="n">195</td><td class="n">65</td></tr>
+<tr><td>7C</td><td class="n">2</td><td class="n">165</td><td class="n">82,5</td></tr></table></div>
+<div class="svgbox"><svg class="flowsvg" id="svgAvg" viewBox="0 0 620 240" role="img" aria-label="Diagram batang rata-rata nilai: kelas 7A 86,7; kelas 7B 65; kelas 7C 82,5; dengan garis batas 75" style="max-width:620px"></svg></div>
+<div class="callout blue"><b class="h">Kesimpulan</b> Kelas 7A memiliki rata-rata tertinggi (86,7), sedangkan kelas 7B terendah (65). Kelas 7B perlu penguatan materi sebelum melanjutkan.</div>
+<p style="margin:0"><b>Pengecekan:</b> 260 + 195 + 165 = 620, sama dengan jumlah seluruh nilai, sehingga pengolahan sudah benar. Banyak murid 3 + 3 + 2 = 8 juga cocok.</p>
+<p class="small" style="margin-top:8px">Coba langsung di <a data-go="lab3" href="#">Praktik 3</a>.</p>
+<div class="callout gold"><b class="h">Jawaban ITP-3</b><p>Ringkas dengan <b>SUM</b> (jumlah), <b>AVERAGE</b> (rata-rata), <b>COUNT</b> (banyak angka), dan <b>SUBTOTAL</b> bila hanya baris yang tampil yang dihitung. Tulis kesimpulan dengan tiga unsur: <b>angka</b>, <b>pembanding</b>, dan <b>artinya</b> beserta tindak lanjut.</p></div>
+</div>
+
+<!-- MEMERIKSA HASIL -->
+<div class="card rv" id="periksa"><div class="ttl"><span class="ibub o"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg></span><h2 style="margin:0">D. Memeriksa hasil dan memperbaiki kesalahan</h2></div>
+<h3>Mengapa hasilnya aneh, dan apa solusinya?</h3>
+<div class="tablebox"><table class="t"><tr><th>Gejala</th><th>Penyebab umum</th><th>Solusi</th></tr>
+<tr><td>Nama dan nilai tidak cocok setelah diurutkan</td><td>Hanya satu kolom yang diurutkan</td><td>Urungkan (<kbd>Ctrl</kbd> + <kbd>Z</kbd>), lalu urutkan <b>seluruh tabel</b> atau pilih <i>Expand the selection</i></td></tr>
+<tr><td>Baris judul ikut terurut ke tengah data</td><td><i>My data has headers</i> tidak aktif</td><td>Urungkan, aktifkan opsi itu, lalu urutkan lagi</td></tr>
+<tr><td>Urutan angka terlihat janggal</td><td>Angka tersimpan sebagai teks</td><td>Ubah format sel menjadi <i>Number</i></td></tr>
+<tr><td>Sebagian data “hilang” setelah filter</td><td>Baris disembunyikan oleh filter (bukan dihapus)</td><td><i>Clear Filter</i> untuk menampilkan semua baris</td></tr>
+<tr><td>Jumlah tidak berubah padahal sudah difilter</td><td>SUM tetap menjumlahkan baris tersembunyi</td><td>Gunakan <code>=SUBTOTAL(109,D2:D9)</code></td></tr>
+<tr><td>Rata-rata lebih tinggi dari perkiraan</td><td>Sel kosong atau teks tidak ikut dihitung</td><td>Bandingkan COUNT dengan banyak murid, lalu lengkapi data</td></tr></table></div>
+<h3>Kebiasaan baik saat mengolah data</h3>
+<div class="grid3">
+<div class="kc c-blue"><b>Simpan salinan asli</b><p>Duplikat berkas atau lembar sebelum mengurutkan dan menyaring.</p></div>
+<div class="kc c-green"><b>Pilih seluruh tabel</b><p>Klik satu sel di dalam tabel, atau blok semua kolom sebelum Sort.</p></div>
+<div class="kc c-orange"><b>Judul kolom jelas</b><p>Satu baris judul, tanpa sel kosong di tengah tabel.</p></div>
+<div class="kc c-gold"><b>Periksa tipe data</b><p>Pastikan angka tersimpan sebagai angka, bukan teks.</p></div>
+<div class="kc c-red"><b>Cek silang hasil</b><p>Jumlah per kelas harus sama dengan jumlah seluruh data (620), banyak murid juga (8).</p></div>
+<div class="kc c-purple"><b>Tulis kesimpulan</b><p>Selalu sertakan angka, pembanding, dan artinya, bukan angka saja.</p></div>
+</div>
+</div>
+
+<!-- KARTU ISTILAH -->
+<div class="card rv" id="kartu"><div class="ttl"><span class="ibub o"><svg class="ic" aria-hidden="true"><use href="#i-cards"/></svg></span><h2 style="margin:0">Kartu istilah</h2></div>
+<p class="small">Ketuk kartu untuk membaliknya. Gunakan tombol untuk berpindah. Tombol <b>Acak</b> mengacak urutan kartu.</p>
+<div class="fc"><button class="fcard" id="fcard" type="button" aria-live="polite"><div class="face front"><div class="hint" id="fcNo"></div><div class="term" id="fcTerm"></div><div class="hint">ketuk untuk melihat artinya</div></div><div class="face back"><div id="fcDef"></div><div class="ex" id="fcEx"></div></div></button></div>
+<div class="fcnav"><button class="btn ghost small" type="button" id="fcPrev">Sebelumnya</button><button class="btn ghost small" type="button" id="fcShuf">Acak</button><button class="btn small" type="button" id="fcNext">Berikutnya</button></div>
+</div>
+
+<!-- RANGKUMAN -->
+<div class="card rv" id="rangkuman"><div class="ttl"><span class="ibub g"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg></span><h2 style="margin:0">Rangkuman inti</h2></div>
+<div class="tablebox"><table class="t"><tr><th></th><th>Sorting</th><th>Filtering</th><th>Peringkasan</th></tr>
+<tr><th>Yang dilakukan</th><td>Menyusun ulang semua baris</td><td>Menampilkan baris yang memenuhi kriteria</td><td>Mengubah banyak angka menjadi angka ringkas</td></tr>
+<tr><th>Nasib baris</th><td>Semua tetap tampil, urutan berubah</td><td>Sisanya disembunyikan (bukan dihapus)</td><td>Data asli tidak berubah</td></tr>
+<tr><th>Alat</th><td>Data ▸ Sort, Add Level</td><td>Data ▸ Filter, Number Filters</td><td>SUM, AVERAGE, COUNT, SUBTOTAL</td></tr>
+<tr><th>Kesalahan umum</th><td>Hanya satu kolom diurutkan</td><td>Mengira baris terhapus</td><td>SUM menghitung baris tersembunyi; kosong dan teks tidak dihitung</td></tr></table></div>
+<ul><li><b>Sorting</b> menyusun ulang <b>seluruh baris</b>; <b>filtering</b> menampilkan sebagian baris dan menyembunyikan sisanya.</li><li><b>SUM</b>, <b>AVERAGE</b>, dan <b>COUNT</b> hanya menghitung sel berisi angka; untuk baris yang tampil setelah filter gunakan <b>SUBTOTAL</b>.</li><li>Kesimpulan yang baik memuat <b>angka</b>, <b>pembanding</b>, dan <b>artinya</b> beserta tindak lanjut.</li><li>Periksa hasil dengan cek silang (jumlah per kelas, banyak murid) sebelum menyimpulkan.</li></ul>
+<div class="callout purple"><b class="h">Jembatan ke berpikir komputasional</b><p>Sorting mirip <b>algoritma pengurutan</b>; filtering mirip <b>seleksi kondisi</b> (“tampilkan jika kriteria terpenuhi”, seperti <i>if</i> pada pemrograman); peringkasan mirip <b>menjumlahkan sambil mengulang</b> dan menyimpan hasil pada variabel; menulis kesimpulan mirip <b>abstraksi</b>, yaitu memilih informasi penting dari banyak data.</p></div>
+<div class="btnrow"><button class="btn" type="button" data-tab="praktik">Lanjut ke Ruang praktik</button></div>
+</div>
+</section>
+
+<!-- ===================== PRAKTIK ===================== -->
+<section class="pane" id="p-praktik" hidden>
+<div class="card aud" id="aud-praktik" data-name="praktik"><div class="ttl"><span class="ibub p"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg></span><div><h2 style="margin:0">Dengarkan panduan praktik</h2><small>Audio praktik BK3-TP3 · 2 menit 40 detik</small></div></div>
+<audio controls controlslist="noplaybackrate nodownload" preload="metadata" aria-label="Audio praktik BK3-TP3"><source src="audio/bk3-tp3-98483f1d.mp3" type="audio/mpeg">Peramban ini tidak mendukung pemutar audio.</audio>
+<div class="ctrl" hidden><button class="btn" type="button">▶ Putar</button><input type="range" min="0" max="160" step="any" value="0" aria-label="Geser posisi audio praktik bk3-tp3"><span>0:00 / 2:40</span></div></div>
+<div class="card rv"><div class="ttl"><span class="ibub o"><svg class="ic" aria-hidden="true"><use href="#i-flask"/></svg></span><h2 style="margin:0">Ruang praktik</h2></div>
+<p>Lima kegiatan untuk <b>mengoperasikan</b> pengolahan data pada tabel nilai 8 murid. Simulator menirukan perilaku lembar kerja (disederhanakan). Nomor di kolom <b>Baris</b> adalah nomor baris di lembar kerja; jika melompat, ada baris yang disembunyikan. Selesaikan <b>misi</b> di tiap kegiatan; tanda centang muncul otomatis.</p>
+<nav class="jump" aria-label="Navigasi cepat praktik"><a data-go="lab1">1 Sorting</a><a data-go="lab2">2 Filtering</a><a data-go="lab3">3 Ringkasan dan kesimpulan</a><a data-go="lab4">4 COUNT, SUM, AVERAGE</a><a data-go="lab5">5 Pilih alat</a></nav></div>
+
+<div class="card lab doc rv" id="lab1"><div class="row"><div class="ttl"><span class="ibub d"><svg class="ic" aria-hidden="true"><use href="#i-sort"/></svg></span><h2 style="margin:0">Praktik 1 · Mengurutkan data (sorting)</h2></div><span class="pill ok donebadge">Selesai</span></div>
+<p>Atur kolom dan arah urutan (atau klik judul kolom pada tabel), lalu amati nilai dan namanya. Coba juga <b>kesalahan umum</b> untuk melihat akibatnya.</p>
+<div id="lab1Mount"></div>
+<div class="labgrid" style="margin-top:10px"><div><b>Misi</b><ul class="chal" id="lab1Chal"></ul></div><div><div class="callout gold"><b class="h">Petunjuk</b><p>Sorting harus menggerakkan <b>seluruh baris</b>. Pada urutan dua level, level kedua hanya bekerja bila nilai level pertama sama.</p></div></div></div>
+</div>
+
+<div class="card lab sheet rv" id="lab2"><div class="row"><div class="ttl"><span class="ibub g"><svg class="ic" aria-hidden="true"><use href="#i-filter"/></svg></span><h2 style="margin:0">Praktik 2 · Menyaring data (filtering)</h2></div><span class="pill ok donebadge">Selesai</span></div>
+<p>Pilih kelas dan/atau kriteria nilai. Perhatikan jumlah baris yang tampil dan nomor baris yang melompat.</p>
+<div id="lab2Mount"></div>
+<div class="labgrid" style="margin-top:10px"><div><b>Misi</b><ul class="chal" id="lab2Chal"></ul></div><div><div class="callout gold"><b class="h">Petunjuk</b><p>Dua kriteria bekerja bersamaan: baris yang tampil memenuhi <b>kelas</b> dan <b>nilai</b> sekaligus. Kosongkan kolom angka bila tidak ingin memakai kriteria nilai.</p></div></div></div>
+</div>
+
+<div class="card lab slide rv" id="lab3"><div class="row"><div class="ttl"><span class="ibub o"><svg class="ic" aria-hidden="true"><use href="#i-sigma"/></svg></span><h2 style="margin:0">Praktik 3 · Meringkas data dan menulis kesimpulan</h2></div><span class="pill ok donebadge">Selesai</span></div>
+<p>Saring data, lalu bandingkan panel kiri (seluruh data, <code>=SUM(D2:D9)</code>) dengan panel ungu (hanya baris yang tampil, <code>=SUBTOTAL(109,D2:D9)</code>). Saat tidak ada filter, keduanya sama. Tekan tombol untuk membuat kalimat kesimpulan.</p>
+<div id="lab3Mount"></div>
+<div class="labgrid" style="margin-top:10px"><div><b>Misi</b><ul class="chal" id="lab3Chal"></ul></div><div><div class="callout blue"><b class="h">Catatan</b><p>Kalimat kesimpulan contoh memuat <b>angka</b>, <b>pembanding</b> (nilai 75), dan <b>artinya</b>. Tulis kesimpulanmu sendiri dengan kata-katamu di tugas mini.</p></div></div></div>
+</div>
+
+<div class="card lab rv" id="lab4"><div class="row"><div class="ttl"><span class="ibub o"><svg class="ic" aria-hidden="true"><use href="#i-table"/></svg></span><h2 style="margin:0">Praktik 4 · Mengapa COUNT, SUM, dan AVERAGE melewati teks?</h2></div><span class="pill ok donebadge">Selesai</span></div>
+<p>Ubah isi kelima sel (C2:C6) lalu lihat hasilnya. Coba kosongkan sel, ketik teks seperti <code>izin</code>, atau ganti angkanya.</p>
+<div class="cnt" id="cnt"></div>
+<div id="cntOut" class="callout" style="margin:0"></div>
+<div class="btnrow"><button class="btn ghost small" type="button" id="cntRst">Kembalikan isi awal</button></div>
+<div class="labgrid" style="margin-top:10px"><div><b>Misi</b><ul class="chal" id="lab4Chal"></ul></div><div><div class="callout gold"><b class="h">Petunjuk</b><p>AVERAGE = jumlah ÷ <b>banyak angka</b>, bukan banyak sel. Angka ditulis tanpa spasi; koma atau titik desimal boleh dipakai.</p></div></div></div>
+</div>
+
+<div class="card lab rv" id="lab5"><div class="row"><div class="ttl"><span class="ibub o"><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg></span><h2 style="margin:0">Praktik 5 · Detektif alat: sorting, filtering, atau peringkasan?</h2></div><span class="pill ok donebadge">Selesai</span></div>
+<p>Baca tiap situasi, lalu pilih alat yang <b>paling tepat</b>. Selesai bila semua situasi terjawab dengan benar.</p>
+<div id="dtBox"></div><div class="row"><b id="dtScore">Benar: 0 / 8</b><button class="btn ghost small" type="button" id="dtRst">Ulangi</button></div>
+</div>
+</section>
+
+<!-- ===================== LATIHAN ===================== -->
+<section class="pane" id="p-latihan" hidden>
+<div class="card rv"><div class="ttl"><span class="ibub"><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg></span><h2 style="margin:0">Latihan</h2></div>
+<p>Pilih bentuk soal. Label <b>L1</b> memahami, <b>L2</b> mengaplikasi, <b>L3</b> merefleksi. Jawaban diperiksa setelah seluruh soal pada satu bagian selesai dijawab (tekan <b>Periksa</b>), kecuali soal uraian. Untuk jawaban desimal, boleh memakai koma atau titik.</p>
+<div class="seg" id="subSeg" role="group" aria-label="Bentuk soal"></div></div>
+<div class="card sub" id="sub-mcq"><h3 style="margin-top:0">Pilihan ganda</h3><p class="small">Pilih satu jawaban untuk setiap soal, lalu tekan Periksa untuk melihat hasil dan penjelasannya.</p><div id="qb-mcq"></div><div class="btnrow"><button class="btn small" type="button" data-chk="mcq">Periksa</button><button class="btn ghost small" type="button" data-rst="mcq">Ulangi</button><b id="sc-mcq" class="score"></b></div></div>
+<div class="card sub" id="sub-multi" hidden><h3 style="margin-top:0">Pilihan ganda kompleks</h3><p class="small">Pilih <b>semua</b> jawaban yang benar, lalu tekan Periksa.</p><div id="qb-multi"></div><div class="btnrow"><button class="btn small" type="button" data-chk="multi">Periksa</button><button class="btn ghost small" type="button" data-rst="multi">Ulangi</button><b id="sc-multi" class="score"></b></div></div>
+<div class="card sub" id="sub-tf" hidden><h3 style="margin-top:0">Benar atau salah</h3><p class="small">Tentukan apakah setiap pernyataan benar atau salah, lalu tekan Periksa.</p><div id="qb-tf"></div><div class="btnrow"><button class="btn small" type="button" data-chk="tf">Periksa</button><button class="btn ghost small" type="button" data-rst="tf">Ulangi</button><b id="sc-tf" class="score"></b></div></div>
+<div class="card sub" id="sub-match" hidden><h3 style="margin-top:0">Menjodohkan</h3><p class="small">Pasangkan setiap butir dengan alat yang sesuai, lalu tekan Periksa.</p><div id="qb-match"></div><div class="btnrow"><button class="btn small" type="button" data-chk="match">Periksa</button><button class="btn ghost small" type="button" data-rst="match">Ulangi</button><b id="sc-match" class="score"></b></div></div>
+<div class="card sub" id="sub-short" hidden><h3 style="margin-top:0">Isian singkat</h3><p class="small">Ketik satu kata, frasa, atau angka singkat, lalu tekan Periksa atau Enter.</p><div id="qb-short"></div><div class="btnrow"><button class="btn small" type="button" data-chk="short">Periksa</button><button class="btn ghost small" type="button" data-rst="short">Ulangi</button><b id="sc-short" class="score"></b></div></div>
+<div class="card sub" id="sub-order" hidden><h3 style="margin-top:0">Mengurutkan</h3><p class="small">Susun langkah dengan tombol ▲ ▼, lalu tekan Periksa.</p><div id="qb-order"></div><div class="btnrow"><button class="btn small" type="button" data-chk="order">Periksa</button><button class="btn ghost small" type="button" data-rst="order">Acak ulang</button><b id="sc-order" class="score"></b></div></div>
+<div class="card sub" id="sub-uraian" hidden><h3 style="margin-top:0">Soal uraian (termasuk HOTS)</h3><p class="small">Tulis jawabanmu dulu, baru buka kunci dan rubrik. Centang butir rubrik yang sudah kamu penuhi untuk menilai dirimu.</p><div id="qb-uraian"></div></div>
+<div class="card sub" id="sub-tugas" hidden><h3 style="margin-top:0">Tugas mini (dikerjakan di Excel, Sheets, atau Calc)</h3><p class="small">Kerjakan di aplikasi lembar kerja, lalu ketuk langkah yang sudah selesai. Berkas tidak dikirim ke mana pun dari halaman ini.</p><ul class="chal tgs" id="tgsList"></ul><div class="callout blue"><b class="h">Ingat</b><p>Kesimpulanmu harus memuat <b>angka</b>, <b>perbandingan</b>, dan <b>artinya</b>. Contoh: “Rata-rata kelas 7A 86,7 dan kelas 7B 65. Kelas 7B tertinggal sehingga perlu penguatan materi.”</p></div></div>
+<div class="card sub" id="sub-tantang" hidden><h3 style="margin-top:0">Tantangan 90 detik</h3><p class="small">Jawab sebanyak mungkin dari soal acak (pilihan ganda dan benar-salah) sebelum waktu habis.</p><div id="qb-tantang"></div></div>
+</section>
+
+<!-- ===================== REFLEKSI ===================== -->
+<section class="pane" id="p-refleksi" hidden>
+<div class="card rv"><div class="ttl"><span class="ibub p"><svg class="ic" aria-hidden="true"><use href="#i-edit"/></svg></span><h2 style="margin:0">Refleksi</h2></div>
+<p class="small">Catatan ini tersimpan di perangkatmu saja dan tidak dikirim ke mana pun. Gunakan tombol Unduh bila ingin menyerahkannya kepada guru.</p>
+<h3>Pertanyaan refleksi</h3><div id="refBox"></div>
+<h3>Penilaian diri</h3><div class="rate" id="rateBox"></div>
+<h3>Rencana tindak lanjutku</h3><p class="small">Ketuk komitmen yang akan kamu lakukan.</p><div id="protBox"></div>
+<div class="btnrow"><button class="btn" type="button" id="refSave">Simpan refleksi</button><button class="btn ghost" type="button" id="refDl"><svg class="ic" aria-hidden="true"><use href="#i-dl"/></svg>Unduh catatan (.txt)</button></div></div>
+<div class="card rv"><h2>Ringkasan kemajuan</h2><div class="prog" id="progBox"></div>
+<div class="callout green" id="progMsg" style="margin-top:12px"><b class="h">Terus semangat</b><p>Kerjakan kegiatan yang belum selesai, lalu kembali ke sini.</p></div>
+<div class="btnrow"><button class="btn ghost" type="button" id="btnPrint"><svg class="ic" aria-hidden="true"><use href="#i-print"/></svg>Cetak</button><button class="btn ghost" type="button" id="btnReset"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Ulang dari awal</button></div>
+<p class="small" style="margin:10px 0 0">Kemajuan disimpan di peramban ini saja dan tidak dikirim ke guru.</p></div>
+</section>
+
+<!-- ===================== SUMBER ===================== -->
+<section class="pane" id="p-sumber" hidden>
+<div class="card rv"><div class="ttl"><span class="ibub"><svg class="ic" aria-hidden="true"><use href="#i-link"/></svg></span><h2 style="margin:0">Sumber belajar</h2></div>
+<p class="small">Tautan dibuka dan diperiksa pada 16 November 2026 dan dapat berubah. Mulailah dari buku siswa, lalu pakai tutorial untuk berlatih.</p>
+<h3>Buku resmi</h3>
+<div class="src">
+<div class="it"><a href="https://static-sc.cloudapp.web.id/content/pdf/bukuteks/kurikulum21/BS_INFORMATIKA_VII.pdf" target="_blank" rel="noopener">Buku Siswa Informatika Kelas VII (Kemendikbudristek)</a><small>Bab 2 Pengolahan Data: fungsi statistik dasar AVERAGE, MIN, MAX (hlm. 73–74), D. Pengolahan Data Lanjutan: Sort (hlm. 77–78) dan Filter (hlm. 79–80). Aktivitas VII-BK-23-P dan VII-BK-25-P. Bahasa Indonesia.</small></div>
+</div>
+<h3>Panduan sorting dan filtering</h3>
+<div class="src">
+<div class="it"><a href="https://support.microsoft.com/en-us/excel/sort-data-in-a-range-or-table-in-excel" target="_blank" rel="noopener">Sort data in a range or table in Excel (Microsoft Support)</a><small>Urutan naik dan turun, beberapa level, opsi “My data has headers”, angka yang tersimpan sebagai teks. Bahasa Inggris.</small></div>
+<div class="it"><a href="https://support.microsoft.com/en-us/office/filter-data-in-a-range-or-table-7fbe34f4-8382-431d-942e-41e9a88f6a96" target="_blank" rel="noopener">Filter data in a range or table in Excel (Microsoft Support)</a><small>Data &gt; Filter, Number Filters, menghapus filter; filter hanya menyembunyikan data. Bahasa Inggris.</small></div>
+<div class="it"><a href="https://www.telkomsel.com/jelajah/jelajah-lifestyle/cara-mudah-mengurutkan-data-di-microsoft-excel-dengan-cepat" target="_blank" rel="noopener">Cara Mudah Mengurutkan Data di Microsoft Excel dengan Cepat (Telkomsel)</a><small>Urutkan satu kolom dan beberapa kolom sekaligus dengan Add Level. Bahasa Indonesia.</small></div>
+<div class="it"><a href="https://openclassrooms.com/us/courses/5873051-master-the-basics-of-spreadsheets/6010316-filter-and-sort-data-to-find-information-quickly" target="_blank" rel="noopener">Filter and sort data to find information quickly (OpenClassrooms)</a><small>Filter menurut nilai atau kondisi, sorting A→Z dan Z→A, beberapa level. Bahasa Inggris.</small></div>
+</div>
+<h3>Panduan rumus dasar</h3>
+<div class="src">
+<div class="it"><a href="https://teknologi.bisnis.com/read/20250731/84/1897101/rumus-rumus-dasar-microsoft-excel-dan-contohnya" target="_blank" rel="noopener">Rumus-rumus Dasar Microsoft Excel dan Contohnya (Bisnis.com)</a><small>SUM, AVERAGE, MAX, MIN, COUNT; contoh COUNT 5 angka dan 3 teks menghasilkan 5. Bahasa Indonesia.</small></div>
+<div class="it"><a href="https://support.microsoft.com/en-us/excel/learn-more-about-sum" target="_blank" rel="noopener">Learn more about SUM (Microsoft Support)</a><small>Sintaks SUM dan jumlah cepat di bilah status. Bahasa Inggris.</small></div>
+</div>
+<div class="callout green"><b class="h">Aplikasi untuk berlatih</b><p>Microsoft Excel, Google Sheets (di peramban, perlu akun Google), atau LibreOffice Calc (gratis). Menu Data &gt; Sort dan Data &gt; Filter ada di ketiganya.</p></div>
+<h3>Pencarian cepat</h3>
+<div class="search"><input type="search" id="srcQ" placeholder="Cari sumber, misalnya: excel, filter, buku" aria-label="Cari sumber"><span class="small" id="srcN"></span></div>
+</div>
+</section>
+</main>
+
+<footer class="rv">
+<p>Disusun oleh <b>Parida Indrawati, S.Pd.</b><br>Mata pelajaran Informatika<br>SMA Negeri 2 Tanjung Raja</p>
+</footer>
+</div>
+
+<button class="amini" id="audMini" type="button" hidden></button>
+<button id="top" type="button" aria-label="Kembali ke atas"><svg class="ic" aria-hidden="true"><use href="#i-up"/></svg></button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(function(){"use strict";
+/* ===== util ===== */
+var $=function(s,r){return (r||document).querySelector(s)};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var KEY="bk3tp3.";
+function sget(k,d){try{var v=localStorage.getItem(KEY+k);return v===null?d:JSON.parse(v)}catch(e){return d}}
+function sset(k,v){try{localStorage.setItem(KEY+k,JSON.stringify(v))}catch(e){}}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function mk(html){var d=document.createElement("div");d.innerHTML=html.trim();return d.firstChild}
+function f1(x){return String(Math.round(x*10)/10).replace(".",",")}
+function f2(x){return String(Math.round(x*100)/100).replace(".",",")}
+var toastT;
+function toast(msg){var t=$("#toast");t.textContent=msg;t.classList.add("on");clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove("on")},2200)}
+
+/* ===== tema ===== */
+function curDark(){var a=document.documentElement.getAttribute("data-theme");if(a)return a==="dark";return window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches}
+function paintThemeIcon(){var u=$("#thm use");if(u)u.setAttribute("href",curDark()?"#i-sun":"#i-moon")}
+$("#thm").addEventListener("click",function(){var t=curDark()?"light":"dark";document.documentElement.setAttribute("data-theme",t);try{localStorage.setItem("bk3tp3.theme",t)}catch(e){}paintThemeIcon()});
+paintThemeIcon();
+
+/* ===== kemajuan ===== */
+var PROG=[
+ {k:"diag",l:"Diagnostik",g:0},{k:"p1",l:"Paham ITP-1",g:0},{k:"p2",l:"Paham ITP-2",g:0},{k:"p3",l:"Paham ITP-3",g:0},{k:"kartu",l:"Kartu istilah",g:0},
+ {k:"lab1",l:"Praktik 1 · Sorting",g:1},{k:"lab2",l:"Praktik 2 · Filtering",g:1},{k:"lab3",l:"Praktik 3 · Ringkasan dan kesimpulan",g:1},{k:"lab4",l:"Praktik 4 · COUNT, SUM, AVERAGE",g:1},{k:"lab5",l:"Praktik 5 · Pilih alat",g:1},
+ {k:"mcq",l:"Pilihan ganda",g:2},{k:"multi",l:"Ganda kompleks",g:2},{k:"tf",l:"Benar-salah",g:2},{k:"match",l:"Menjodohkan",g:2},{k:"short",l:"Isian singkat",g:2},{k:"order",l:"Mengurutkan",g:2},{k:"uraian",l:"Uraian",g:2},{k:"tugas",l:"Tugas mini",g:2},{k:"tantang",l:"Tantangan 90 detik",g:2},
+ {k:"refleksi",l:"Refleksi",g:3}];
+var GROUPS=["Memahami","Mengaplikasi (praktik)","Latihan","Merefleksi"];
+var done=sget("done",{});
+function updProg(){
+  var n=PROG.filter(function(p){return done[p.k]}).length;
+  $("#hpTxt").textContent=n+" / "+PROG.length;$("#hpBar").style.width=(n/PROG.length*100)+"%";
+  $$("[data-paham]").forEach(function(b){var on=!!done["p"+b.dataset.paham];b.setAttribute("aria-pressed",on?"true":"false");b.textContent=on?"Sudah paham ✓":"Saya paham"});
+  ["lab1","lab2","lab3","lab4","lab5"].forEach(function(k){var c=$("#"+k);if(c)c.classList.toggle("isdone",!!done[k])});
+  renderProgress();
+}
+function mark(k,msg){if(done[k])return;done[k]=1;sset("done",done);updProg();toast(msg||"Kemajuan tersimpan ✓")}
+function renderProgress(){
+  var box=$("#progBox");if(!box)return;
+  var h="";
+  GROUPS.forEach(function(g,gi){var items=PROG.filter(function(p){return p.g===gi});var c=items.filter(function(p){return done[p.k]}).length;var pc=Math.round(c/items.length*100);
+    h+='<div class="r"><b>'+g+'</b><div class="bar" role="progressbar" aria-label="'+g+'" aria-valuemin="0" aria-valuemax="'+items.length+'" aria-valuenow="'+c+'"><i style="width:'+pc+'%"></i></div><span>'+c+'/'+items.length+'</span></div>'});
+  box.innerHTML=h;
+  var n=PROG.filter(function(p){return done[p.k]}).length;var m=$("#progMsg");
+  if(m){var left=PROG.filter(function(p){return !done[p.k]}).map(function(p){return p.l});
+    m.innerHTML=n===PROG.length?'<b class="h">Semua kegiatan selesai</b><p>Hebat! Kamu sudah menuntaskan seluruh kegiatan BK3-TP3: mengurutkan, menyaring, meringkas, dan menarik kesimpulan dari data.</p>':'<b class="h">Terus semangat ('+n+' dari '+PROG.length+')</b><p>Belum selesai: '+esc(left.slice(0,6).join(", "))+(left.length>6?", dan lainnya":"")+'.</p>'}
+}
+$$("[data-paham]").forEach(function(b){b.addEventListener("click",function(){var k="p"+b.dataset.paham;if(done[k]){delete done[k];sset("done",done);updProg()}else mark(k,"Bagus! ITP-"+b.dataset.paham+" ditandai paham")})});
+
+/* ===== tab dan navigasi ===== */
+var TABS=["diagnostik","materi","praktik","latihan","refleksi","sumber"];
+var io=null;
+function revealAll(){
+  var els=$$(".rv:not(.in)");
+  if(!("IntersectionObserver" in window)){els.forEach(function(e){e.classList.add("in")});return}
+  if(!io)io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.06,rootMargin:"0px 0px -4% 0px"});
+  els.forEach(function(e){io.observe(e)});
+}
+function showTab(t,noscroll){
+  if(TABS.indexOf(t)<0)t="diagnostik";
+  TABS.forEach(function(n){var p=$("#p-"+n);if(p)p.hidden=(n!==t)});
+  $$("#tabs button").forEach(function(b){b.setAttribute("aria-selected",b.dataset.t===t?"true":"false")});
+  try{history.replaceState(null,"","#"+t)}catch(e){}
+  if(!noscroll){var y=$("nav.tabs").offsetTop;window.scrollTo({top:Math.max(0,y),behavior:"smooth"})}
+  if(t==="refleksi")renderProgress();
+  revealAll();
+}
+$$("#tabs button").forEach(function(b){b.addEventListener("click",function(){showTab(b.dataset.t)})});
+$$("[data-tab]").forEach(function(b){b.addEventListener("click",function(){showTab(b.dataset.tab)})});
+function goTo(id){
+  var e=document.getElementById(id);if(!e)return;
+  var p=e.closest("section.pane");if(p&&p.hidden)showTab(p.id.replace("p-",""),true);
+  setTimeout(function(){e.scrollIntoView({behavior:"smooth",block:"start"})},60);
+}
+document.addEventListener("click",function(ev){var a=ev.target.closest("[data-go]");if(a){ev.preventDefault();goTo(a.dataset.go)}});
+document.addEventListener("keydown",function(ev){if((ev.key==="Enter"||ev.key===" ")&&ev.target.matches&&ev.target.matches("a[data-go]")){ev.preventDefault();goTo(ev.target.dataset.go)}});
+$$("a[data-go]").forEach(function(a){a.setAttribute("role","button");a.tabIndex=0});
+
+/* ===== progres baca, kembali ke atas ===== */
+var topBtn=$("#top");
+window.addEventListener("scroll",function(){var h=document.documentElement;var m=h.scrollHeight-h.clientHeight;$("#rbar").style.width=(m>0?h.scrollTop/m*100:0)+"%";topBtn.classList.toggle("on",h.scrollTop>600)},{passive:true});
+topBtn.addEventListener("click",function(){window.scrollTo({top:0,behavior:"smooth"})});
+window.addEventListener("beforeprint",function(){$$(".rv").forEach(function(e){e.classList.add("in")})});
+$("#btnPrint").addEventListener("click",function(){window.print()});
+$("#btnReset").addEventListener("click",function(){
+  if(!window.confirm("Hapus semua kemajuan dan catatan di halaman ini?"))return;
+  try{Object.keys(localStorage).forEach(function(k){if(k.indexOf(KEY)===0&&k!==KEY+"theme")localStorage.removeItem(k)})}catch(e){}
+  location.reload();
+});
+$("#accOpen").addEventListener("click",function(){$$("#p-materi details.acc").forEach(function(d){d.open=true})});
+$("#accClose").addEventListener("click",function(){$$("#p-materi details.acc").forEach(function(d){d.open=false})});
+
+/* ===== pembangun soal pilihan ganda (diagnostik, latihan, tantangan) ===== */
+var LETTERS=["A","B","C","D","E"];
+function mcEl(q,i,onAns,opts){
+  opts=opts||{};
+  var d=mk('<div class="q"><div class="qt">'+(opts.noNum?'':(i+1)+'. ')+q.q+(q.lv?'<span class="lv">'+q.lv+'</span>':'')+'</div><div class="ops"></div><div class="fb" aria-live="polite"></div></div>');
+  var ops=$(".ops",d),btns=[];
+  function finish(j){
+    if(d.dataset.ans)return;d.dataset.ans="1";
+    var ok=(j===q.a);d.classList.add(ok?"ok":"no");
+    btns.forEach(function(x,k){x.disabled=true;if(k===q.a)x.classList.add("right");else if(k===j)x.classList.add("wrong")});
+    var fb=$(".fb",d);fb.innerHTML=(opts.survey?'':(ok?'<b>Tepat.</b> ':'<b>Belum tepat.</b> '))+(q.w||"");if(q.w||!opts.survey)fb.classList.add("show");
+    onAns&&onAns(i,j,ok);
+    return ok;
+  }
+  q.o.forEach(function(t,j){
+    var b=mk('<button class="op" type="button"'+(opts.defer?' aria-pressed="false"':'')+'><span class="l">'+LETTERS[j]+'</span><span>'+t+'</span></button>');
+    b.addEventListener("click",function(){
+      if(opts.defer){
+        if(d.dataset.ans)return;
+        btns.forEach(function(x){x.setAttribute("aria-pressed","false")});
+        b.setAttribute("aria-pressed","true");d.dataset.sel=String(j);return;
+      }
+      finish(j);
+    });
+    btns.push(b);ops.appendChild(b);
+  });
+  if(opts.defer)d.reveal=function(){return !!finish(+d.dataset.sel)};
+  return d;
+}
+
+/* ===== diagnostik ===== */
+var DIAG=[
+ {q:"Penulisan <b>D2:D9</b> pada lembar kerja disebut …",o:["Rentang (range) sel kolom D dari baris 2 sampai 9","Satu sel di kolom D baris 29","Nama lembar kerja","Rumus penjumlahan"],a:0,w:"Rentang ditulis dari sel awal sampai sel akhir. D2:D9 berarti semua sel di kolom D dari baris 2 sampai baris 9. Lihat Materi C.",sec:"itp3"},
+ {q:"Fungsi untuk menghitung <b>rata-rata</b> sekelompok angka adalah …",o:["SUM","AVERAGE","COUNT","MAX"],a:1,w:"AVERAGE menghitung rata-rata; SUM menjumlahkan; COUNT menghitung banyak sel berisi angka; MAX mencari nilai terbesar. Lihat Materi C.",sec:"itp3"},
+ {q:"Mengurutkan angka dari <b>kecil ke besar</b> disebut urutan …",o:["Naik (ascending)","Turun (descending)","Acak","Terbalik"],a:0,w:"Naik: angka dari kecil ke besar, teks dari A ke Z. Turun adalah kebalikannya. Lihat Materi A.",sec:"itp1"},
+ {q:"Daftar 8 murid disaring sehingga hanya murid kelas 7C yang tampil. Nasib baris murid kelas lain adalah …",o:["Dihapus permanen","Disembunyikan sementara","Dipindah ke lembar lain","Nilainya diubah menjadi nol"],a:1,w:"Filter hanya menyembunyikan baris yang tidak memenuhi kriteria. Baris itu muncul lagi saat filter dibersihkan. Lihat Materi B.",sec:"itp2"},
+ {q:"Agar nama murid tetap cocok dengan nilainya setelah data diurutkan, yang harus diurutkan adalah …",o:["Kolom Nilai saja","Kolom Nama saja","Seluruh tabel (semua kolom ikut bergerak)","Baris judul saja"],a:2,w:"Sorting harus menggerakkan seluruh baris. Jika hanya satu kolom yang bergerak, isi baris tercampur. Lihat Materi A.",sec:"itp1"}];
+var SURV=[
+ {q:"Seberapa sering kamu memakai lembar kerja (Excel, Sheets, atau Calc)?",o:["Hampir setiap hari","Beberapa kali sebulan","Jarang","Belum pernah"]},
+ {q:"Pernahkah kamu mengurutkan atau menyaring data pada lembar kerja?",o:["Sering","Pernah satu dua kali","Belum pernah","Tidak yakin"]},
+ {q:"Perangkat apa yang paling sering kamu pakai untuk belajar?",o:["Ponsel","Laptop","Komputer sekolah","Tablet"]}];
+var diagState=sget("diag",{a:{},s:{}});
+function buildDiag(){
+  var box=$("#diagBox");box.innerHTML="";
+  var SECN={itp1:"Materi A (sorting)",itp2:"Materi B (filtering)",itp3:"Materi C (peringkasan dan kesimpulan)"};
+  function recheck(){
+    var n=Object.keys(diagState.a).length;
+    if(n===DIAG.length){
+      var c=0,miss=[];DIAG.forEach(function(q,i){if(diagState.a[i]===q.a)c++;else if(miss.indexOf(q.sec)<0)miss.push(q.sec)});
+      var r=$("#diagRes");r.className="msg show okk";
+      r.innerHTML="<b>Kamu menjawab benar "+c+" dari "+DIAG.length+".</b> "+(miss.length?'Perkuat bagian: '+miss.map(function(s){return '<a data-go="'+s+'" href="#">'+SECN[s]+'</a>'}).join(", ")+".":"Bekalmu sudah baik. Lanjutkan ke Materi untuk memperdalam.");
+      mark("diag","Diagnostik selesai ✓");
+    }
+  }
+  DIAG.forEach(function(q,i){
+    var e=mcEl(q,i,function(i2,j){diagState.a[i2]=j;sset("diag",diagState);recheck()});
+    box.appendChild(e);
+    if(diagState.a[i]!==undefined){var bs=$$(".op",e);if(bs[diagState.a[i]])bs[diagState.a[i]].click()}
+  });
+  box.appendChild(mk('<h3>Survei awal <small>(tidak dinilai)</small></h3>'));
+  SURV.forEach(function(q,i){
+    var qq={q:q.q,o:q.o,a:-1,lv:"survei"};
+    var e=mcEl(qq,DIAG.length+i,function(i2,j){diagState.s[i]=j;sset("diag",diagState)},{survey:true});
+    box.appendChild(e);
+    var o=$$(".op",e);
+    o.forEach(function(b){b.addEventListener("click",function(){b.classList.remove("wrong");b.classList.add("sel");e.classList.remove("no");e.classList.add("ok")})});
+    if(diagState.s[i]!==undefined&&o[diagState.s[i]])o[diagState.s[i]].click();
+  });
+}
+buildDiag();
+$("#diagRst").addEventListener("click",function(){diagState={a:{},s:{}};sset("diag",diagState);$("#diagRes").className="msg";buildDiag();toast("Diagnostik diulang")});
+
+/* ===== peta pikiran (SVG) ===== */
+var MM=[
+ {id:"srt",label:"Sorting",c:"var(--doc)",ang:-145,span:[-170,-125],d:"Menyusun ulang seluruh baris menurut isi satu kolom atau lebih. Tidak ada baris yang hilang; hanya urutannya yang berubah.",
+  leaf:[["Naik (ascending)","Angka dari kecil ke besar; teks dari A ke Z."],["Turun (descending)","Angka dari besar ke kecil; teks dari Z ke A."],["Beberapa level","Add Level: kriteria kedua bekerja hanya bila kriteria pertama sama, misalnya Kelas A ke Z lalu Nilai besar ke kecil."],["Seluruh tabel","Semua kolom ikut bergerak agar nama tetap bersama nilainya. Aktifkan My data has headers agar baris judul tidak ikut terurut."]]},
+ {id:"flt",label:"Filtering",c:"var(--sheet)",ang:-35,span:[-55,-10],d:"Menampilkan hanya baris yang memenuhi kriteria. Baris lain disembunyikan, bukan dihapus.",
+  leaf:[["Kriteria","Memilih nilai tertentu (misalnya Kelas = 7C) atau memakai Number Filters (misalnya Greater Than Or Equal To 75)."],["Disembunyikan","Baris yang tidak memenuhi kriteria hanya disembunyikan. Nomor baris di tepi kiri melompat sebagai tandanya."],["Dua kriteria","Filter pada dua kolom menampilkan baris yang memenuhi kedua kriteria sekaligus."],["Clear Filter","Membersihkan filter sehingga semua baris tampil kembali."]]},
+ {id:"rng",label:"Peringkasan",c:"var(--slide)",ang:35,span:[10,55],d:"Mengubah banyak angka menjadi beberapa angka penting dengan fungsi lembar kerja.",
+  leaf:[["SUM","Jumlah semua angka. Contoh =SUM(D2:D9) menghasilkan 620."],["AVERAGE","Rata-rata angka. Contoh =AVERAGE(D2:D9) menghasilkan 77,5. Sel kosong dan teks tidak ikut dihitung."],["COUNT","Banyak sel yang berisi angka. Contoh =COUNT(D2:D9) menghasilkan 8."],["SUBTOTAL","=SUBTOTAL(109,D2:D9) menjumlahkan hanya baris yang tampil setelah filter; SUM tetap menjumlahkan baris tersembunyi."]]},
+ {id:"ksm",label:"Kesimpulan",c:"var(--purple)",ang:145,span:[125,170],d:"Angka baru bermakna setelah dibandingkan dan dijelaskan dalam sebuah kesimpulan.",
+  leaf:[["Sebut angkanya","Sebutkan rata-rata, jumlah, atau banyak murid."],["Bandingkan","Bandingkan dengan pembanding yang jelas: nilai 75, kelas lain, atau data sebelumnya."],["Jelaskan artinya","Jelaskan dengan kalimat sendiri apa artinya dan apa tindak lanjutnya."],["Cek silang","Periksa hasil: jumlah per kelas harus sama dengan jumlah seluruh data (620) dan banyak murid sama dengan 8."]]}];
+function polar(a,rx,ry){var r=a*Math.PI/180;return [400+rx*Math.cos(r),280+ry*Math.sin(r)]}
+function buildMM(){
+  var svg=$("#mmSvg"),nodes={};
+  svg.setAttribute("viewBox","0 30 800 500");
+  nodes.root={t:"Pengolahan data lanjutan",d:"Tiga alat pada lembar kerja dipakai bergantian: sorting (urutkan), filtering (saring), dan peringkasan (SUM, AVERAGE, COUNT). Ujungnya selalu sebuah kesimpulan yang memuat angka, pembanding, dan artinya."};
+  var lines="",nds="";
+  MM.forEach(function(b){
+    var mp=polar(b.ang,175,125);
+    var steps=b.leaf.length,a0=b.span[0],a1=b.span[1];
+    b.leaf.forEach(function(lf,i){
+      var a=a0+(a1-a0)*i/(steps-1);var p=polar(a,330,240);
+      var w=lf[0].length*6.8+24;var x=Math.max(w/2+6,Math.min(800-w/2-6,p[0])),y=p[1];
+      var id=b.id+i;nodes[id]={t:lf[0],d:lf[1],br:b.id};
+      lines+='<path class="ln" data-br="'+b.id+'" d="M'+mp[0].toFixed(1)+' '+mp[1].toFixed(1)+' Q'+((mp[0]+x)/2).toFixed(1)+' '+((mp[1]+y)/2-8).toFixed(1)+' '+x.toFixed(1)+' '+y.toFixed(1)+'" style="stroke:'+b.c+'"/>';
+      nds+='<g class="nd leaf" data-id="'+id+'" data-br="'+b.id+'" tabindex="0" role="button" aria-label="'+esc(lf[0])+'"><rect x="'+(x-w/2).toFixed(1)+'" y="'+(y-13)+'" width="'+w.toFixed(1)+'" height="26" rx="13" style="stroke:'+b.c+'"/><text x="'+x.toFixed(1)+'" y="'+(y+4.5)+'">'+esc(lf[0])+'</text></g>';
+    });
+    nodes[b.id]={t:b.label,d:b.d,br:b.id};
+    lines='<path class="ln" data-br="'+b.id+'" d="M400 280 Q'+((400+mp[0])/2).toFixed(1)+' '+((280+mp[1])/2).toFixed(1)+' '+mp[0].toFixed(1)+' '+mp[1].toFixed(1)+'" style="stroke:'+b.c+';stroke-width:4"/>'+lines;
+    nds+='<g class="nd main" data-id="'+b.id+'" data-br="'+b.id+'" tabindex="0" role="button" aria-label="'+esc(b.label)+'" style="--c:'+b.c+'"><rect x="'+(mp[0]-78).toFixed(1)+'" y="'+(mp[1]-19).toFixed(1)+'" width="156" height="38" rx="19"/><text x="'+mp[0].toFixed(1)+'" y="'+(mp[1]+5).toFixed(1)+'">'+esc(b.label)+'</text></g>';
+  });
+  svg.innerHTML=lines+'<g class="nd root" data-id="root" tabindex="0" role="button" aria-label="Pengolahan data lanjutan"><circle cx="400" cy="280" r="62"/><text x="400" y="270">Pengolahan</text><text x="400" y="288">data</text><text x="400" y="306">lanjutan</text></g>'+nds;
+  function sel(id){
+    var n=nodes[id];
+    $$(".nd",svg).forEach(function(g){g.classList.toggle("on",g.dataset.id===id)});
+    var br=n.br;
+    $$(".ln",svg).forEach(function(l){l.classList.toggle("dim",!!br&&l.dataset.br!==br)});
+    $$(".nd.leaf,.nd.main",svg).forEach(function(g){g.classList.toggle("dim",!!br&&g.dataset.br!==br)});
+    if(!br){$$(".ln,.nd",svg).forEach(function(g){g.classList.remove("dim")})}
+    $("#mmInfo").innerHTML='<b class="t">'+esc(n.t)+'</b><br>'+esc(n.d);
+  }
+  $$(".nd",svg).forEach(function(g){
+    g.addEventListener("click",function(){sel(g.dataset.id)});
+    g.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();sel(g.dataset.id)}});
+  });
+}
+buildMM();
+
+/* ===== gambar alur: sorting salah dan benar, diagram rata-rata ===== */
+var ROWS=[
+ {no:2,nama:"Rina",kelas:"7A",nilai:85},{no:3,nama:"Dimas",kelas:"7B",nilai:70},
+ {no:4,nama:"Sari",kelas:"7A",nilai:95},{no:5,nama:"Joko",kelas:"7C",nilai:75},
+ {no:6,nama:"Bayu",kelas:"7B",nilai:65},{no:7,nama:"Wati",kelas:"7A",nilai:80},
+ {no:8,nama:"Maya",kelas:"7C",nilai:90},{no:9,nama:"Tono",kelas:"7B",nilai:60}
+];
+var COLN={nama:"Nama",kelas:"Kelas",nilai:"Nilai"};
+function buildSortSvg(){
+  var desc=ROWS.slice().sort(function(a,b){return b.nilai-a.nilai});
+  var orig={};ROWS.forEach(function(r){orig[r.nama]=r.nilai});
+  function tbl(x,title,rows,bad){
+    var s='<text x="'+(x+100)+'" y="14" style="font:800 12.5px var(--font);fill:var(--navy)">'+esc(title)+'</text>';
+    s+='<rect x="'+x+'" y="22" width="200" height="16" class="box" style="fill:var(--head);stroke:var(--line2);stroke-width:1.5"/>';
+    var cs=[8,88,150];["Nama","Kelas","Nilai"].forEach(function(h,i){s+='<text x="'+(x+cs[i])+'" y="34" style="font:800 11px var(--font);fill:var(--navy);text-anchor:start">'+h+'</text>'});
+    rows.forEach(function(r,i){
+      var y=38+i*15,wrong=bad&&r.nilai!==orig[r.nama];
+      s+='<rect x="'+x+'" y="'+y+'" width="200" height="15" style="fill:'+(wrong?'var(--t-bad)':'var(--surface)')+';stroke:var(--line);stroke-width:1"/>';
+      s+='<text x="'+(x+8)+'" y="'+(y+11)+'" style="font:600 11px var(--font);fill:var(--fg);text-anchor:start">'+esc(r.nama)+'</text>';
+      s+='<text x="'+(x+88)+'" y="'+(y+11)+'" style="font:600 11px var(--font);fill:var(--fg);text-anchor:start">'+r.kelas+'</text>';
+      s+='<text x="'+(x+150)+'" y="'+(y+11)+'" style="font:'+(wrong?'800':'600')+' 11px var(--font);fill:'+(wrong?'var(--bad)':'var(--fg)')+';text-anchor:start">'+r.nilai+(wrong?' ✗':'')+'</text>';
+    });
+    return s;
+  }
+  var wrongRows=ROWS.map(function(r,i){return {nama:r.nama,kelas:r.kelas,nilai:desc[i].nilai}});
+  var s=tbl(10,"1. Data asli",ROWS,false)+tbl(260,"2. Seluruh tabel (benar)",desc,false)+tbl(510,"3. Hanya kolom Nilai (salah)",wrongRows,true);
+  s+='<path class="arr" d="M214 100 H252"/><path d="M244 92 l8 8 -8 8" style="fill:none;stroke:var(--accent);stroke-width:4;stroke-linecap:round;stroke-linejoin:round"/>';
+  s+='<path class="arr" d="M464 100 H502"/><path d="M494 92 l8 8 -8 8" style="fill:none;stroke:var(--accent);stroke-width:4;stroke-linecap:round;stroke-linejoin:round"/>';
+  s+='<text x="360" y="186" style="font:600 11.5px var(--font);fill:var(--muted)">Tabel 3: Rina “memiliki” nilai 95 padahal nilai aslinya 85 (sel merah = nilai yang bukan miliknya).</text>';
+  $("#svgSort").innerHTML=s;
+}
+buildSortSvg();
+function buildAvgSvg(){
+  var data=[["Kelas 7A","3 murid",86.7],["Kelas 7B","3 murid",65],["Kelas 7C","2 murid",82.5]];
+  var y0=190,k=1.7,s="";
+  [0,25,50,75,100].forEach(function(v){var y=y0-v*k;s+='<line x1="60" y1="'+y+'" x2="600" y2="'+y+'" style="stroke:var(--line);stroke-width:'+(v===0?2:1)+'"/><text x="52" y="'+(y+4)+'" style="font:500 11px var(--font);fill:var(--muted);text-anchor:end">'+v+'</text>'});
+  data.forEach(function(d,i){
+    var cx=150+i*160,h=d[2]*k,ok=d[2]>=75;
+    s+='<rect x="'+(cx-45)+'" y="'+(y0-h)+'" width="90" height="'+h+'" rx="4" style="fill:'+(ok?'var(--sheet)':'var(--accent)')+'"/>';
+    s+='<text x="'+cx+'" y="'+(y0-h-6)+'" style="font:800 13px var(--font);fill:var(--fg)">'+f1(d[2])+'</text>';
+    s+='<text x="'+cx+'" y="'+(y0+16)+'" style="font:700 12px var(--font);fill:var(--fg)">'+d[0]+'</text><text x="'+cx+'" y="'+(y0+30)+'" class="s">'+d[1]+'</text>';
+  });
+  var ty=y0-75*k;
+  s+='<line x1="60" y1="'+ty+'" x2="600" y2="'+ty+'" style="stroke:var(--navy);stroke-width:2.5;stroke-dasharray:7 5"/><text x="604" y="'+(ty+4)+'" style="font:800 11px var(--font);fill:var(--navy);text-anchor:start">75</text>';
+  s+='<text x="330" y="236" class="s">Rata-rata nilai per kelas. Hijau: di atas batas 75; oranye: di bawah batas 75 (garis putus-putus).</text>';
+  var svg=$("#svgAvg");svg.setAttribute("viewBox","0 0 640 244");svg.innerHTML=s;
+}
+buildAvgSvg();
+
+/* ===== anatomi kotak dialog ===== */
+function R(x,y,w,h,c,st){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" class="'+(c||"")+'"'+(st?' style="'+st+'"':"")+'/>'}
+function T(x,y,t,c){return '<text x="'+x+'" y="'+y+'" class="wtx '+(c||"")+'">'+esc(t)+'</text>'}
+function frame(color,title,tabs){
+  var s=R(8,6,584,318,"wbg","rx:12")+'<path d="M8 34V18a12 12 0 0 1 12-12h560a12 12 0 0 1 12 12v16z" style="fill:'+color+'"/>'+T(22,25,title,"w");
+  s+='<circle cx="540" cy="20" r="5" fill="#fff" opacity=".5"/><circle cx="558" cy="20" r="5" fill="#fff" opacity=".5"/><circle cx="576" cy="20" r="5" fill="#fff" opacity=".5"/>';
+  s+=R(8,34,584,24,"wtab");
+  var x=16;tabs.forEach(function(t,i){var w=t.length*6.4+18;if(i===0)s+=R(x-4,36,w,22,"wrib","rx:5");s+=T(x+4,50,t,i===0?"":"g");x+=w+4});
+  return s;
+}
+function HS(id,n,x,y,w,h,label,bx,by){
+  var cx=(bx!==undefined)?bx:x+w-10,cy=(by!==undefined)?by:(h>26?y+h-10:y+h/2);
+  return '<g class="hs" data-id="'+id+'" tabindex="0" role="button" aria-label="'+n+'. '+esc(label)+'"><rect class="hit" x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'"/><circle class="bdg" cx="'+cx+'" cy="'+cy+'" r="8"/><text class="bdgt" x="'+cx+'" y="'+(cy+4)+'">'+n+'</text></g>';
+}
+function dlgFrame(color,title){
+  var s=R(8,6,584,318,"wgray","rx:12")+R(56,14,488,304,"wbg","rx:8");
+  s+='<path d="M56 42V22a8 8 0 0 1 8-8h472a8 8 0 0 1 8 8v20z" style="fill:'+color+'"/>'+T(70,33,title,"w")+T(522,33,"✕","w");
+  return s;
+}
+function chk(x,y,on){return R(x-7,y-7,14,14,"cell","rx:2")+(on?'<path d="M'+(x-4)+' '+y+'l3 3 5-6" fill="none" stroke="var(--good)" stroke-width="2.5"/>':"")}
+var ANA={
+ srt:{name:"Kotak dialog Sort (Data ▸ Sort)",color:"var(--doc)",
+  parts:[["add","Add Level (Tambah level)","Menambah satu baris kriteria urutan. Pakai untuk urutan dua level atau lebih, misalnya Kelas A ke Z lebih dulu, lalu Nilai besar ke kecil. Level kedua hanya bekerja bila nilai level pertama sama."],
+   ["lvl","Delete Level dan Copy Level","Delete Level menghapus satu baris kriteria; Copy Level menyalinnya agar mudah diubah sedikit."],
+   ["opt","Options…","Pengaturan tambahan, misalnya urutan menurut baris (bukan kolom) dan huruf besar atau kecil. Biasanya tidak perlu diubah."],
+   ["hdr","My data has headers","Dicentang bila baris pertama berisi judul kolom. Dengan begitu judul tidak ikut terurut dan nama kolom (Nama, Kelas, Nilai) muncul di daftar Column."],
+   ["col","Column (Kolom)","Memilih kolom yang menjadi kriteria: baris pertama “Sort by”, baris berikutnya “Then by”. Pada gambar: Kelas lebih dulu, lalu Nilai."],
+   ["on","Sort On (Diurutkan menurut)","Dasar urutan. Untuk data biasa pilih Cell Values (isi sel); pilihan lain: warna sel atau warna huruf."],
+   ["ord","Order (Urutan)","Arah urutan. Teks: A to Z atau Z to A. Angka: Smallest to Largest (kecil ke besar) atau Largest to Smallest (besar ke kecil)."],
+   ["ok","OK dan Cancel","OK melaksanakan pengurutan pada seluruh baris tabel; Cancel membatalkan. Setelah itu periksa bahwa nama masih cocok dengan nilainya."]],
+  svg:function(){var s=dlgFrame("var(--doc)","Sort");
+   s+=R(66,50,100,26,"cell","rx:5")+T(116,67,"Add Level","c")+R(172,50,100,26,"cell","rx:5")+T(222,67,"Delete Level","c")+R(278,50,100,26,"cell","rx:5")+T(328,67,"Copy Level","c")+R(386,50,72,26,"cell","rx:5")+T(422,67,"Options…","c");
+   s+=chk(76,98,true)+T(90,102,"My data has headers","");
+   s+=T(76,128,"Column","g")+T(236,128,"Sort On","g")+T(370,128,"Order","g");
+   s+=R(70,134,150,26,"wpg","rx:4")+T(76,151,"Sort by   Kelas","")+R(228,134,126,26,"wpg","rx:4")+T(234,151,"Cell Values","")+R(362,134,172,26,"wpg","rx:4")+T(368,151,"A to Z","");
+   s+=R(70,168,150,26,"wpg","rx:4")+T(76,185,"Then by   Nilai","")+R(228,168,126,26,"wpg","rx:4")+T(234,185,"Cell Values","")+R(362,168,172,26,"wpg","rx:4")+T(368,185,"Largest to Smallest","");
+   s+=R(70,212,464,44,"wpg","rx:4")+T(78,229,"Pengurutan berlaku untuk seluruh baris tabel, bukan satu kolom saja.","")+T(78,246,"Nama, Kelas, dan Nilai tetap satu baris yang utuh.","g");
+   s+=R(346,274,84,28,"cell","rx:5")+T(388,292,"OK","c")+R(442,274,84,28,"cell","rx:5")+T(484,292,"Cancel","c");
+   s+=HS("add",1,62,46,108,34,"Add Level")+HS("lvl",2,172,46,208,34,"Delete Level dan Copy Level",370,63)+HS("opt",3,384,46,78,34,"Options")+HS("hdr",4,64,86,200,24,"My data has headers",206,98)+HS("col",5,66,114,158,86,"Column",212,126)+HS("on",6,226,114,132,86,"Sort On",346,126)+HS("ord",7,360,114,178,86,"Order",526,126)+HS("ok",8,342,270,190,36,"OK dan Cancel");return s}},
+ flt:{name:"Panah filter pada judul kolom (Data ▸ Filter)",color:"var(--sheet)",
+  parts:[["btn","Tombol Filter (Data ▸ Filter)","Memasang atau melepas filter pada tabel. Pintasannya Ctrl + Shift + L. Setelah aktif, tiap judul kolom mendapat tanda panah."],
+   ["arr","Panah di judul kolom","Membuka menu filter untuk kolom itu. Kolom yang sedang disaring biasanya menampilkan ikon corong pada panahnya."],
+   ["srt","Sort A to Z dan Sort Z to A","Menu filter juga memuat perintah urutkan untuk kolom itu. Untuk angka tampil sebagai Smallest to Largest atau Largest to Smallest."],
+   ["nf","Number Filters (Text Filters)","Menyaring dengan syarat, misalnya Greater Than Or Equal To 75 atau Between. Untuk kolom teks, menu ini bernama Text Filters."],
+   ["lst","Daftar nilai dengan kotak centang","Centang nilai yang ingin ditampilkan. Pada gambar hanya 7A yang dicentang sehingga hanya murid kelas 7A yang tampil. Select All mencentang atau melepas semuanya."],
+   ["ok","OK dan Cancel","OK menerapkan saringan. Baris lain disembunyikan, bukan dihapus. Untuk menampilkan semuanya lagi pilih Clear Filter."],
+   ["rn","Nomor baris yang melompat","Setelah disaring, nomor baris di tepi kiri menjadi 2, 4, 7: baris 3, 5, 6, 8, 9 hanya tersembunyi. Inilah tanda bahwa data masih ada."]],
+  svg:function(){var s=frame("var(--sheet)","Nilai_Ulangan.xlsx · Excel",["Data","Home","Insert"]);
+   s+=R(14,62,70,24,"cell","rx:5")+T(49,78,"▼ Filter","c")+R(92,62,76,24,"cell","rx:5")+T(130,78,"Clear","c")+R(176,62,76,24,"cell","rx:5")+T(214,78,"Sort","c");
+   s+=R(20,98,24,24,"hdr")+R(44,98,46,24,"hdr")+T(48,114,"No","")+R(90,98,110,24,"hdr")+T(96,114,"Nama","")+R(200,98,100,24,"hdr")+T(206,114,"Kelas  ▾","")+R(300,98,100,24,"hdr")+T(306,114,"Nilai  ▾","");
+   [["2","1","Rina"],["4","3","Sari"],["7","6","Wati"]].forEach(function(r,i){var y=124+i*24;s+=R(20,y,24,24,"hdr")+T(32,y+16,r[0],"c")+R(44,y,46,24,"cell")+T(48,y+16,r[1],"")+R(90,y,110,24,"cell")+T(96,y+16,r[2],"")});
+   s+=R(214,126,204,190,"wbg","rx:6","stroke:var(--line2);stroke-width:2");
+   s+=T(226,146,"Sort A to Z","")+T(226,164,"Sort Z to A","")+L(220,172,412,172)+T(226,190,"Text Filters","")+T(380,190,"▸","");
+   s+=R(224,198,184,20,"wpg","rx:4")+T(230,212,"Search","g");
+   s+=chk(234,234,false)+T(248,238,"(Select All)","")+chk(234,252,true)+T(248,256,"7A","")+chk(234,270,false)+T(248,274,"7B","")+chk(234,288,false)+T(248,292,"7C","");
+   s+=R(312,296,46,18,"cell","rx:4")+T(335,309,"OK","c")+R(362,296,50,18,"cell","rx:4")+T(387,309,"Cancel","c");
+   s+=HS("btn",1,12,60,76,28,"Tombol Filter")+HS("arr",2,200,96,100,28,"Panah di judul kolom",290,110)+HS("srt",3,218,132,196,40,"Sort A to Z dan Z to A",404,146)+HS("nf",4,218,178,196,22,"Number Filters",404,189)+HS("lst",5,218,224,196,74,"Daftar nilai",404,236)+HS("ok",6,308,294,108,24,"OK dan Cancel",416,296)+HS("rn",7,18,122,76,76,"Nomor baris yang melompat",86,134);return s}}
+};
+function L(x1,y1,x2,y2){return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" class="wln"/>'}
+var anaKind="srt";
+function paintAna(){
+  var a=ANA[anaKind];
+  $("#anaSvg").innerHTML=a.svg();
+  $("#anaSvg").setAttribute("aria-label","Gambar "+a.name);
+  var ch=$("#anaChips");ch.innerHTML="";
+  a.parts.forEach(function(p,i){var b=mk('<button type="button" data-id="'+p[0]+'" aria-pressed="false">'+(i+1)+'. '+esc(p[1])+'</button>');b.addEventListener("click",function(){selAna(p[0])});ch.appendChild(b)});
+  $$("#anaSvg .hs").forEach(function(g){g.addEventListener("click",function(){selAna(g.dataset.id)});g.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();selAna(g.dataset.id)}})});
+  $("#anaInfo").innerHTML='<b class="t">'+a.name+'</b><br>Pilih salah satu bagian gambar.';
+}
+function selAna(id){
+  var a=ANA[anaKind];
+  var i=a.parts.findIndex(function(p){return p[0]===id});if(i<0)return;
+  $$("#anaSvg .hs").forEach(function(g){g.classList.toggle("on",g.dataset.id===id)});
+  $$("#anaChips button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.id===id?"true":"false")});
+  $("#anaInfo").innerHTML='<b class="t">'+(i+1)+'. '+esc(a.parts[i][1])+'</b><br>'+esc(a.parts[i][2]);
+}
+(function(){
+  var seg=$("#anaSeg");
+  [["srt","Dialog Sort","d","i-sort"],["flt","Menu filter kolom","s","i-filter"]].forEach(function(x){
+    var b=mk('<button type="button" class="'+x[2]+'" data-k="'+x[0]+'" aria-pressed="'+(x[0]==="srt")+'"><svg class="ic" aria-hidden="true"><use href="#'+x[3]+'"/></svg>'+x[1]+'</button>');
+    b.addEventListener("click",function(){anaKind=x[0];$$("#anaSeg button").forEach(function(y){y.setAttribute("aria-pressed",y===b?"true":"false")});paintAna()});
+    seg.appendChild(b)});
+  paintAna();
+})();
+
+/* ===== ciri: sorting, filtering, atau peringkasan ===== */
+var TD=[["Menyusun ulang semua baris menurut satu kolom","Sorting","Tidak ada baris yang hilang dari tampilan; hanya urutannya yang berubah."],
+ ["Baris yang tidak memenuhi kriteria disembunyikan","Filtering","Baris itu tidak dihapus dan muncul lagi setelah Clear Filter."],
+ ["Nomor baris di tepi kiri melompat","Filtering","Itu tanda ada baris yang tersembunyi oleh filter."],
+ ["Perlu Add Level untuk kriteria kedua","Sorting","Level kedua bekerja hanya bila nilai pada level pertama sama."],
+ ["Menghasilkan satu angka seperti 77,5","Peringkasan","AVERAGE, SUM, dan COUNT mengubah banyak angka menjadi angka ringkas."],
+ ["Menjawab “siapa saja murid kelas 7C?”","Filtering","Saring Kelas = 7C; hanya Joko dan Maya yang tampil."],
+ ["Menjawab “siapa yang nilainya tertinggi?”","Sorting","Urutkan Nilai besar ke kecil; baris teratas (Sari, 95) adalah jawabannya."],
+ ["Mengabaikan sel kosong dan teks","Peringkasan","SUM, AVERAGE, dan COUNT hanya menghitung sel berisi angka."]];
+(function(){
+  var box=$("#tdBox");
+  TD.forEach(function(t){var b=mk('<button type="button" class="btn ghost small">'+esc(t[0])+'</button>');
+    b.addEventListener("click",function(){var n=$("#tdInfo");n.classList.add("show");n.innerHTML='<b>'+esc(t[0])+'</b> → <b>'+t[1]+'</b>. '+esc(t[2])});box.appendChild(b)});
+})();
+
+/* ===== kartu istilah ===== */
+var CARDS=[["Sorting (pengurutan)","Menyusun ulang seluruh baris data menurut isi satu kolom atau lebih.","Tidak ada baris yang hilang."],
+ ["Naik (ascending)","Urutan angka dari kecil ke besar atau teks dari A ke Z.","Smallest to Largest, A to Z."],
+ ["Turun (descending)","Urutan angka dari besar ke kecil atau teks dari Z ke A.","Largest to Smallest, Z to A."],
+ ["Add Level","Menambah kriteria urutan berikutnya; bekerja bila nilai pada kriteria sebelumnya sama.","Contoh: Kelas A–Z, lalu Nilai besar ke kecil."],
+ ["My data has headers","Opsi yang menandai baris pertama sebagai judul kolom sehingga tidak ikut terurut.","Aktifkan sebelum menekan OK."],
+ ["Filtering (penyaringan)","Menampilkan hanya baris yang memenuhi kriteria; baris lain disembunyikan, bukan dihapus.","Pintasan: Ctrl + Shift + L."],
+ ["Kriteria","Syarat yang harus dipenuhi baris agar tampil, misalnya Kelas = 7C atau Nilai ≥ 75.","Dua kolom berarti dua kriteria sekaligus."],
+ ["Number Filters","Menu filter untuk syarat angka, misalnya Greater Than Or Equal To 75.","Untuk teks bernama Text Filters."],
+ ["Clear Filter","Membersihkan filter sehingga semua baris tampil kembali.","Datanya tidak pernah hilang."],
+ ["Rentang (range)","Kumpulan sel dari sel awal sampai sel akhir.","D2:D9 = kolom D, baris 2 sampai 9."],
+ ["SUM","Fungsi yang menjumlahkan semua angka pada rentang.","=SUM(D2:D9) → 620"],
+ ["AVERAGE","Fungsi yang menghitung rata-rata angka pada rentang; sel kosong dan teks tidak dihitung.","=AVERAGE(D2:D9) → 77,5"],
+ ["COUNT","Fungsi yang menghitung banyak sel yang berisi angka.","=COUNT(D2:D9) → 8"],
+ ["SUBTOTAL","Fungsi yang meringkas hanya baris yang tampil setelah filter.","=SUBTOTAL(109,D2:D9) menjumlahkan baris tampil."],
+ ["Kesimpulan","Kalimat yang memuat angka, pembanding, dan artinya beserta tindak lanjut.","Bukan hanya menyebut angka."],
+ ["Cek silang","Memeriksa hasil dengan cara lain, misalnya jumlah per kelas harus sama dengan jumlah seluruh data.","260 + 195 + 165 = 620."]];
+var fcOrder=CARDS.map(function(c,i){return i}),fcI=0,fcSeen={};
+function paintCard(){
+  var c=CARDS[fcOrder[fcI]];
+  $("#fcard").classList.remove("flip");
+  $("#fcNo").textContent="Kartu "+(fcI+1)+" dari "+CARDS.length;
+  $("#fcTerm").textContent=c[0];$("#fcDef").textContent=c[1];$("#fcEx").textContent=c[2];
+  fcSeen[fcOrder[fcI]]=1;if(Object.keys(fcSeen).length>=CARDS.length)mark("kartu","Semua kartu istilah sudah dibuka ✓");
+}
+$("#fcard").addEventListener("click",function(){this.classList.toggle("flip")});
+$("#fcNext").addEventListener("click",function(){fcI=(fcI+1)%CARDS.length;paintCard()});
+$("#fcPrev").addEventListener("click",function(){fcI=(fcI-1+CARDS.length)%CARDS.length;paintCard()});
+$("#fcShuf").addEventListener("click",function(){fcOrder=shuffle(fcOrder);fcI=0;paintCard();toast("Kartu diacak")});
+paintCard();
+
+/* ===== misi praktik ===== */
+var CHD=sget("ch",{});
+function chalList(ul,key,items,labKey){
+  ul.innerHTML=items.map(function(i){return '<li'+(i.b?' class="bonus"':'')+'><span class="ck"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span><span class="tx">'+i.t+'</span></li>'}).join("");
+  var ready=false;
+  return function check(){
+    var all=true;
+    items.forEach(function(c,k){
+      var id=key+k;
+      if(!CHD[id]&&c.ok()){CHD[id]=1;sset("ch",CHD);if(ready)toast("Misi tercapai ✓")}
+      ul.children[k].classList.toggle("done",!!CHD[id]);
+      if(!c.b&&!CHD[id])all=false;
+    });
+    ready=true;
+    if(all)mark(labKey,"Praktik selesai ✓");
+  };
+}
+
+/* ===== simulator tabel nilai (dipakai Praktik 1, 2, dan 3) ===== */
+function dirLabels(col){return col==="nilai"?[["asc","Kecil ke besar"],["desc","Besar ke kecil"]]:[["asc","A ke Z"],["desc","Z ke A"]]}
+function fillDir(sel,col,cur){sel.innerHTML=dirLabels(col).map(function(d){return '<option value="'+d[0]+'"'+(d[0]===cur?" selected":"")+'>'+d[1]+'</option>'}).join("")}
+function cmpRows(a,b,c,d){var x=a[c],y=b[c],r=(typeof x==="number")?x-y:String(x).localeCompare(String(y),"id");return d==="desc"?-r:r}
+function stats(list){
+  var n=list.length,sum=list.reduce(function(a,r){return a+r.nilai},0);
+  return {n:n,sum:sum,avg:n?sum/n:null,min:n?Math.min.apply(null,list.map(function(r){return r.nilai})):null,max:n?Math.max.apply(null,list.map(function(r){return r.nilai})):null};
+}
+function mkSim(root,cfg,onChange){
+  var st={s1c:"",s1d:"asc",s2c:"",s2d:"asc",kelas:"",op:">=",val:"",detach:false};
+  var fl={hdr:false,seen:false,cleared:false,concl:null};
+  var opt='<option value="">(tidak diurutkan)</option><option value="nama">Nama</option><option value="kelas">Kelas</option><option value="nilai">Nilai</option>';
+  var h='<div class="ctl">';
+  if(cfg.sort)h+='<div class="box"><b class="h">Sorting</b><label>Urutkan berdasarkan <select class="s1c" aria-label="Kolom urutan pertama">'+opt+'</select><select class="s1d" aria-label="Arah urutan pertama"></select></label>'+
+    '<label>Lalu berdasarkan <select class="s2c" aria-label="Kolom urutan kedua">'+opt.replace("(tidak diurutkan)","(tidak ada)")+'</select><select class="s2d" aria-label="Arah urutan kedua"></select></label>'+
+    '<label><input type="checkbox" class="detach"> Urutkan hanya kolom itu saja (kesalahan umum)</label></div>';
+  if(cfg.filter)h+='<div class="box"><b class="h">Filtering</b><label>Kelas <select class="fKelas" aria-label="Filter kelas"><option value="">Semua</option><option>7A</option><option>7B</option><option>7C</option></select></label>'+
+    '<label>Nilai <select class="fOp" aria-label="Operator filter nilai"><option value="&gt;=">≥ (lebih besar atau sama dengan)</option><option value="&gt;">&gt; (lebih besar dari)</option><option value="&lt;=">≤ (lebih kecil atau sama dengan)</option><option value="&lt;">&lt; (lebih kecil dari)</option><option value="=">= (sama dengan)</option></select>'+
+    '<input class="in fVal" inputmode="decimal" placeholder="mis. 75" aria-label="Angka pembanding filter nilai"></label><button type="button" class="btn small ghost fClear">Hapus filter</button></div>';
+  h+='</div><div class="dwrap"><table class="d tb"></table></div><div class="flag" role="status"></div><div class="callout blue hint" style="margin:8px 0 0" role="status"></div>';
+  if(cfg.summary)h+='<div class="sumgrid sg"></div><div class="btnrow"><button type="button" class="btn cbtn">Tulis kesimpulan contoh</button></div><div class="callout blue cout" style="margin:0" role="status">Tekan tombol untuk membuat kalimat kesimpulan dari baris yang sedang tampil.</div>';
+  h+='<div class="btnrow"><button type="button" class="btn ghost small rst">Reset tampilan</button></div>';
+  root.innerHTML=h;
+  function q(s){return root.querySelector(s)}
+  function valNum(){var v=st.val.trim().replace(",",".");return v===""||isNaN(Number(v))?null:Number(v)}
+  function passes(r){
+    if(st.kelas&&r.kelas!==st.kelas)return false;
+    var v=valNum();
+    if(v!==null){switch(st.op){case ">=":if(!(r.nilai>=v))return false;break;case ">":if(!(r.nilai>v))return false;break;case "<=":if(!(r.nilai<=v))return false;break;case "<":if(!(r.nilai<v))return false;break;case "=":if(r.nilai!==v)return false;break}}
+    return true;
+  }
+  function view(){
+    var shown=ROWS.filter(passes),sorted=shown.slice();
+    if(st.s1c){sorted.sort(function(a,b){var r=cmpRows(a,b,st.s1c,st.s1d);if(r===0&&st.s2c)r=cmpRows(a,b,st.s2c,st.s2d);return r})}
+    var display=sorted,changed=null;
+    if(st.detach&&st.s1c){
+      var vals=sorted.map(function(r){return r[st.s1c]});
+      display=shown.map(function(r,i){var o={no:r.no,nama:r.nama,kelas:r.kelas,nilai:r.nilai,mv:false};if(o[st.s1c]!==vals[i]){o[st.s1c]=vals[i];o.mv=true;if(!changed)changed={nama:r.nama,was:r[st.s1c],now:vals[i]}}return o});
+    }
+    return {shown:shown,display:display,changed:changed};
+  }
+  function renderTable(){
+    var v=view(),t='<thead><tr><th class="g">Baris</th><th class="g">No</th>';
+    ["nama","kelas","nilai"].forEach(function(c){
+      var cur=st.s1c===c,ar=cur?(st.s1d==="asc"?" ▲":" ▼"):"";
+      t+='<th aria-sort="'+(cur?(st.s1d==="asc"?"ascending":"descending"):"none")+'">'+(cfg.sort?'<button type="button" data-sort="'+c+'" title="Klik untuk mengurutkan">'+COLN[c]+'<span>'+(ar||"⇅")+'</span></button>':COLN[c])+'</th>';
+    });
+    t+='</tr></thead><tbody>';
+    if(!v.display.length)t+='<tr class="empty"><td colspan="5">Tidak ada baris yang memenuhi kriteria.</td></tr>';
+    v.display.forEach(function(r){
+      var orig=ROWS.filter(function(x){return x.nama===r.nama})[0];
+      var rn=(st.detach&&st.s1c)?orig.no:r.no;
+      t+='<tr><td class="g">'+rn+'</td><td class="g">'+(rn-1)+'</td><td'+(r.mv&&st.s1c==="nama"?' class="mv"':"")+'>'+esc(r.nama)+'</td><td'+(r.mv&&st.s1c==="kelas"?' class="mv"':"")+'>'+esc(r.kelas)+'</td><td class="nv'+(r.mv&&st.s1c==="nilai"?" mv":"")+'">'+r.nilai+'</td></tr>';
+    });
+    q(".tb").innerHTML=t+'</tbody>';
+    var f=q(".flag");
+    if(v.changed){
+      fl.seen=true;f.classList.add("show");
+      f.innerHTML='<b>Datanya rusak.</b> Hanya kolom '+COLN[st.s1c]+' yang bergerak, jadi isinya terlepas dari baris asalnya: '+esc(v.changed.nama)+' sekarang tampak punya '+COLN[st.s1c].toLowerCase()+' <b>'+esc(v.changed.now)+'</b>, padahal aslinya <b>'+esc(v.changed.was)+'</b>. Hilangkan centang untuk mengurutkan seluruh tabel.';
+    }else{f.classList.remove("show");f.textContent=""}
+    var hidden=ROWS.length-v.shown.length;
+    q(".hint").innerHTML='Menampilkan <b>'+v.shown.length+' dari '+ROWS.length+'</b> baris.'+(hidden?' <b>'+hidden+' baris disembunyikan</b>, bukan dihapus (nomor baris melompat). Hapus filter untuk menampilkannya lagi.':' Tidak ada baris yang disembunyikan.');
+    return v;
+  }
+  function renderSummary(v){
+    if(!cfg.summary)return;
+    var a=stats(ROWS),b=stats(v.shown);
+    function card(t,f,s,cls){return '<div class="sumcard'+cls+'"><h4>'+t+'</h4><dl><dt>SUM (jumlah)</dt><dd>'+s.sum+'</dd><dt>AVERAGE (rata-rata)</dt><dd>'+(s.avg===null?"#DIV/0!":f2(s.avg))+'</dd><dt>COUNT (banyak)</dt><dd>'+s.n+'</dd><dt>MIN</dt><dd>'+(s.min===null?"-":s.min)+'</dd><dt>MAX</dt><dd>'+(s.max===null?"-":s.max)+'</dd></dl><div style="margin-top:4px;color:var(--muted)">'+f+'</div></div>'}
+    q(".sg").innerHTML=card("Seluruh data (8 baris)","<code>=SUM(D2:D9)</code>",a,"")+card("Hanya baris yang tampil ("+b.n+" baris)","<code>=SUBTOTAL(109,D2:D9)</code>",b," vis");
+  }
+  function render(){var v=renderTable();renderSummary(v);if(onChange)onChange()}
+  function sync(){
+    if(cfg.sort){fillDir(q(".s1d"),st.s1c,st.s1d);fillDir(q(".s2d"),st.s2c,st.s2d);q(".s1c").value=st.s1c;q(".s2c").value=st.s2c;q(".detach").checked=st.detach}
+    if(cfg.filter){q(".fKelas").value=st.kelas;q(".fOp").value=st.op;q(".fVal").value=st.val}
+  }
+  if(cfg.sort){
+    q(".s1c").addEventListener("change",function(){st.s1c=this.value;st.s1d="asc";sync();render()});
+    q(".s2c").addEventListener("change",function(){st.s2c=this.value;st.s2d="asc";sync();render()});
+    q(".s1d").addEventListener("change",function(){st.s1d=this.value;render()});
+    q(".s2d").addEventListener("change",function(){st.s2d=this.value;render()});
+    q(".detach").addEventListener("change",function(){st.detach=this.checked;render()});
+    q(".tb").addEventListener("click",function(e){
+      var b=e.target.closest("button[data-sort]");if(!b)return;var c=b.dataset.sort;fl.hdr=true;
+      if(st.s1c===c)st.s1d=st.s1d==="asc"?"desc":"asc";else{st.s1c=c;st.s1d="asc"}
+      sync();render();
+    });
+  }
+  if(cfg.filter){
+    q(".fKelas").addEventListener("change",function(){st.kelas=this.value;render()});
+    q(".fOp").addEventListener("change",function(){st.op=this.value;render()});
+    q(".fVal").addEventListener("input",function(){st.val=this.value;render()});
+    q(".fClear").addEventListener("click",function(){if(st.kelas||valNum()!==null)fl.cleared=true;st.kelas="";st.val="";sync();render()});
+  }
+  q(".rst").addEventListener("click",function(){
+    st={s1c:"",s1d:"asc",s2c:"",s2d:"asc",kelas:"",op:">=",val:"",detach:false};fl.concl=null;
+    if(cfg.summary)q(".cout").textContent="Tekan tombol untuk membuat kalimat kesimpulan dari baris yang sedang tampil.";
+    sync();render();
+  });
+  if(cfg.summary)q(".cbtn").addEventListener("click",function(){
+    var v=view(),s=stats(v.shown),out;
+    var scope=st.kelas?"kelas "+st.kelas:(valNum()!==null?"murid yang tampil":"seluruh murid");
+    if(!s.n){out="Tidak ada baris yang tampil, jadi belum ada yang bisa disimpulkan. Ubah kriteria filter."}
+    else{
+      var k=v.shown.filter(function(r){return r.nilai>=75}).length,pct=Math.round(k/s.n*100);
+      out="Rata-rata nilai "+scope+" adalah "+f1(s.avg)+" dari "+s.n+" murid (tertinggi "+s.max+", terendah "+s.min+"). "+k+" dari "+s.n+" murid ("+pct+"%) mencapai nilai 75 atau lebih. "+(k===s.n?"Artinya seluruh murid pada kelompok ini sudah mencapai batas, sehingga materi dapat dilanjutkan.":(pct>=50?"Artinya sebagian besar murid sudah baik, tetapi "+(s.n-k)+" murid masih perlu pendampingan.":"Artinya lebih dari separuh murid belum mencapai batas, sehingga materi perlu diperkuat lebih dulu."));
+      fl.concl={kelas:st.kelas,val:valNum(),op:st.op};
+    }
+    q(".cout").textContent=out;
+    render();
+  });
+  sync();render();
+  return {st:st,fl:fl,valNum:valNum,get st_(){return st},state:function(){return st}};
+}
+/* simulator mengganti objek st saat reset, jadi misi membaca lewat state() */
+var chk1,chk2,chk3;
+var sim1=mkSim($("#lab1Mount"),{sort:true,filter:false,summary:false},function(){if(chk1)chk1()});
+var sim2=mkSim($("#lab2Mount"),{sort:false,filter:true,summary:false},function(){if(chk2)chk2()});
+var sim3=mkSim($("#lab3Mount"),{sort:false,filter:true,summary:true},function(){if(chk3)chk3()});
+chk1=chalList($("#lab1Chal"),"l1_",[
+ {t:"Urutkan seluruh tabel menurut <b>Nilai</b> dari besar ke kecil. Murid teratas adalah Sari (95).",ok:function(){var s=sim1.state();return s.s1c==="nilai"&&s.s1d==="desc"&&!s.detach}},
+ {t:"Urutkan dua level: <b>Kelas A ke Z</b>, lalu <b>Nilai besar ke kecil</b> (tanpa mencentang kesalahan umum).",ok:function(){var s=sim1.state();return s.s1c==="kelas"&&s.s1d==="asc"&&s.s2c==="nilai"&&s.s2d==="desc"&&!s.detach}},
+ {t:"Centang <b>kesalahan umum</b>, lalu baca peringatan “Datanya rusak”. Pelajari mengapa nama dan nilai menjadi tidak cocok.",ok:function(){return sim1.fl.seen}},
+ {b:true,t:"Klik judul kolom <b>Nama</b> pada tabel sampai urutannya A ke Z.",ok:function(){var s=sim1.state();return sim1.fl.hdr&&s.s1c==="nama"&&s.s1d==="asc"&&!s.detach}}
+],"lab1");
+chk2=chalList($("#lab2Chal"),"l2_",[
+ {t:"Saring <b>Kelas = 7C</b> sehingga hanya Joko dan Maya yang tampil.",ok:function(){var s=sim2.state();return s.kelas==="7C"&&sim2.valNum()===null}},
+ {t:"Saring <b>Kelas = 7A</b> dan <b>Nilai ≥ 90</b> sehingga hanya Sari yang tampil.",ok:function(){var s=sim2.state();return s.kelas==="7A"&&s.op===">="&&sim2.valNum()===90}},
+ {t:"Saring <b>Nilai ≥ 75</b> pada semua kelas sehingga 5 murid tampil.",ok:function(){var s=sim2.state();return !s.kelas&&s.op===">="&&sim2.valNum()===75}},
+ {t:"Saring <b>Kelas = 7B</b> dan perhatikan nomor baris yang melompat (3, 6, 9). Itu tanda baris lain hanya disembunyikan.",ok:function(){var s=sim2.state();return s.kelas==="7B"&&sim2.valNum()===null}},
+ {b:true,t:"Saring <b>Nilai &lt; 70</b> (Bayu dan Tono), lalu tekan <b>Hapus filter</b> sampai 8 baris tampil kembali.",ok:function(){var s=sim2.state();return sim2.fl.cleared&&!s.kelas&&sim2.valNum()===null}}
+],"lab2");
+chk3=chalList($("#lab3Chal"),"l3_",[
+ {t:"Saring <b>Kelas = 7A</b>. Bandingkan: panel kiri tetap SUM 620, panel ungu menunjukkan SUM 260.",ok:function(){var s=sim3.state();return s.kelas==="7A"&&sim3.valNum()===null}},
+ {t:"Saring <b>Kelas = 7B</b>, tekan <b>Tulis kesimpulan contoh</b>, dan baca rata-ratanya (65).",ok:function(){var c=sim3.fl.concl;return !!c&&c.kelas==="7B"&&c.val===null}},
+ {t:"Saring <b>Nilai ≥ 75</b> pada semua kelas, lalu tulis kesimpulan (5 murid, rata-rata 85).",ok:function(){var c=sim3.fl.concl;return !!c&&!c.kelas&&c.op===">="&&c.val===75}},
+ {b:true,t:"Tulis kesimpulan untuk <b>Kelas = 7C</b> (rata-rata 82,5), lalu bandingkan dengan 7A dan 7B.",ok:function(){var c=sim3.fl.concl;return !!c&&c.kelas==="7C"&&c.val===null}}
+],"lab3");
+chk1();chk2();chk3();
+
+/* ===== praktik 4: COUNT, SUM, AVERAGE ===== */
+var CNT0=["70","80","90","","izin"],CNT=CNT0.slice(),cntTouched=false;
+function cntNums(){var nums=[],others=0;CNT.forEach(function(x){var t=x.trim().replace(",",".");if(t!==""&&!isNaN(Number(t)))nums.push(Number(t));else others++});return {nums:nums,others:others,sum:nums.reduce(function(a,b){return a+b},0)}}
+function cellType(x){var t=x.trim().replace(",",".");if(t==="")return ["k","kosong"];return isNaN(Number(t))?["t","teks"]:["a","angka"]}
+var chk4;
+function renderCnt(){
+  var c=cntNums();
+  $("#cntOut").innerHTML='<b>COUNT</b> = '+c.nums.length+' &nbsp; <b>SUM</b> = '+f2(c.sum)+' &nbsp; <b>AVERAGE</b> = '+(c.nums.length?f2(c.sum/c.nums.length):"#DIV/0!")+'<br>'+(c.nums.length?'Hitung manual: '+f2(c.sum)+' ÷ '+c.nums.length+' = '+f2(c.sum/c.nums.length)+(c.others?", bukan dibagi 5.":"."):"Tidak ada angka di range ini, sehingga tidak ada yang bisa dibagi.")+(c.others?' '+c.others+' sel kosong atau berisi teks tidak ikut dihitung.':"");
+  $$("#cnt .tp2").forEach(function(e,i){var t=cellType(CNT[i]);e.className="tp2 "+t[0];e.textContent=t[1]});
+  if(chk4)chk4();
+}
+function buildCnt(){
+  $("#cnt").innerHTML=CNT.map(function(v,i){var t=cellType(v);return '<div><div class="cn">C'+(i+2)+'</div><input value="'+esc(v)+'" data-i="'+i+'" aria-label="Sel C'+(i+2)+'" autocomplete="off" spellcheck="false"><div class="tp2 '+t[0]+'">'+t[1]+'</div></div>'}).join("");
+}
+buildCnt();
+$("#cnt").addEventListener("input",function(e){var i=e.target.dataset.i;if(i===undefined)return;CNT[+i]=e.target.value;cntTouched=true;renderCnt()});
+$("#cntRst").addEventListener("click",function(){CNT=CNT0.slice();buildCnt();renderCnt()});
+chk4=chalList($("#lab4Chal"),"l4_",[
+ {t:"Ganti teks “izin” (C6) dengan <b>100</b>: COUNT menjadi 4 dan AVERAGE 85 (340 ÷ 4).",ok:function(){var c=cntNums();return cntTouched&&c.nums.length===4&&c.sum===340&&c.others===1}},
+ {t:"Isi sel kosong (C5) dengan <b>0</b> dan biarkan “izin”. Amati: angka 0 <b>dihitung</b> (COUNT 4, AVERAGE 60), sedangkan sel kosong tidak.",ok:function(){var c=cntNums();return cntTouched&&CNT[3].trim()==="0"&&c.nums.length===4&&c.sum===240}},
+ {t:"Isi kelima sel dengan angka sehingga <b>COUNT = 5</b>.",ok:function(){var c=cntNums();return cntTouched&&c.nums.length===5}},
+ {b:true,t:"Kosongkan semua sel. AVERAGE menjadi <b>#DIV/0!</b> karena tidak ada angka untuk dibagi.",ok:function(){var c=cntNums();return cntTouched&&c.nums.length===0}}
+],"lab4");
+renderCnt();
+
+/* ===== praktik 5: detektif alat ===== */
+var DT=[["Mencari murid dengan nilai tertinggi pada daftar nilai.","s","Urutkan Nilai dari besar ke kecil; baris teratas adalah jawabannya."],
+ ["Menampilkan hanya murid kelas 7C.","f","Filter Kelas = 7C; baris lain disembunyikan, bukan dihapus."],
+ ["Mengetahui rata-rata nilai seluruh murid.","r","AVERAGE meringkas banyak angka menjadi satu angka (77,5)."],
+ ["Menyusun daftar nama murid dari A sampai Z.","s","Sorting teks naik (A ke Z) pada kolom Nama, dengan seluruh baris ikut bergerak."],
+ ["Mencari murid yang nilainya di bawah 70.","f","Number Filters (Less Than 70) menampilkan Bayu dan Tono saja."],
+ ["Mengetahui berapa murid yang ikut ulangan.","r","COUNT menghitung banyak sel berisi angka pada kolom Nilai (8)."],
+ ["Menyusun daftar dengan kelas A sampai Z, lalu di tiap kelas nilai dari terbesar.","s","Sorting dua level: Add Level untuk kriteria kedua."],
+ ["Mengetahui jumlah nilai hanya untuk baris yang tampil setelah menyaring Kelas = 7A.","r","Peringkasan dengan SUBTOTAL(109, …) karena SUM tetap menjumlahkan baris tersembunyi (260, bukan 620)."]];
+var DN={s:"Sorting (urutkan)",f:"Filtering (saring)",r:"Peringkasan (SUM, AVERAGE, COUNT)"},DI={s:"i-sort",f:"i-filter",r:"i-sigma"};
+var dtState={};
+function dtBuild(){
+  var box=$("#dtBox");box.innerHTML="";dtState={};dtScore();
+  DT.forEach(function(d,i){
+    var h='<div class="sc" data-i="'+i+'"><div class="tx">'+(i+1)+". "+esc(d[0])+'</div><div class="bt">';
+    ["s","f","r"].forEach(function(k){h+='<button type="button" data-k="'+k+'"><svg class="ic" aria-hidden="true"><use href="#'+DI[k]+'"/></svg>'+DN[k]+'</button>'});
+    h+='</div><div class="why" aria-live="polite"></div></div>';
+    var e=mk(h);
+    $$("button",e).forEach(function(b){b.addEventListener("click",function(){
+      if(dtState[i])return;
+      var ok=b.dataset.k===d[1];
+      $(".why",e).innerHTML=ok?"<b>Tepat.</b> "+esc(d[2]):"<b>Belum tepat.</b> Coba alat lain. Petunjuk: pikirkan apakah yang dicari urutannya, baris tertentu, atau satu angka ringkas.";
+      if(ok){e.classList.remove("no");e.classList.add("ok");b.classList.add("right");dtState[i]=1;$$("button",e).forEach(function(x){x.disabled=true})}
+      else{e.classList.add("no");b.classList.add("wrong");b.disabled=true}
+      dtScore();
+    })});
+    box.appendChild(e);
+  });
+}
+function dtScore(){var n=Object.keys(dtState).length;$("#dtScore").textContent="Benar: "+n+" / "+DT.length;if(n===DT.length)mark("lab5","Praktik 5 selesai ✓")}
+$("#dtRst").addEventListener("click",function(){dtBuild();toast("Situasi diulang")});
+dtBuild();
+
+/* ===== soal latihan ===== */
+var MCQ=[
+ {lv:"L1",q:"Kolom Nilai diurutkan tanpa ikut mengurutkan kolom Nama. Apa akibatnya?",o:["Nilai terlepas dari namanya sehingga setiap nama memiliki nilai yang salah","Tidak ada akibat, tabel tetap benar","Baris judul dihapus","Hanya kolom Nama yang hilang"],a:0,w:"Sorting harus menggerakkan seluruh baris. Jika hanya satu kolom bergerak, isi baris tercampur. Urutkan seluruh tabel."},
+ {lv:"L1",q:"Apa perbedaan sorting dan filtering?",o:["Sorting menyusun ulang semua baris; filtering hanya menampilkan baris yang memenuhi kriteria dan menyembunyikan sisanya","Sorting menghapus data; filtering menambah data","Keduanya sama, hanya beda nama menu","Sorting hanya untuk teks; filtering hanya untuk angka"],a:0,w:"Sorting mengubah urutan tanpa menyembunyikan apa pun. Filtering menyembunyikan baris yang tidak memenuhi kriteria (tidak menghapusnya)."},
+ {lv:"L1",q:"Mengurutkan kolom Nama dari <b>A ke Z</b> termasuk urutan …",o:["Naik (ascending)","Turun (descending)","Acak","Bertingkat"],a:0,w:"Teks A ke Z dan angka kecil ke besar disebut urutan naik."},
+ {lv:"L2",q:"Filter <b>Kelas = 7A</b> dan <b>Nilai ≥ 90</b> pada tabel nilai menampilkan siapa?",o:["Sari (95)","Rina (85) dan Sari (95)","Sari (95) dan Maya (90)","Wati (80)"],a:0,w:"Murid 7A bernilai 85, 95, 80. Hanya 95 yang mencapai 90 atau lebih. Maya (90) berada di kelas 7C."},
+ {lv:"L2",q:"Setelah menyaring <b>Kelas = 7B</b> (nilai 70, 65, 60), rata-rata nilai yang tampil adalah …",o:["60","65","70","75"],a:1,w:"Jumlah 70 + 65 + 60 = 195; banyak murid 3; 195 ÷ 3 = 65."},
+ {lv:"L2",q:"Kelas 7A disaring dan tampil 3 baris (jumlah 260), tetapi <code>=SUM(D2:D9)</code> tetap menghasilkan 620. Penyebabnya …",o:["SUM tetap menjumlahkan baris yang tersembunyi oleh filter","Filter menghapus sebagian data","Rumusnya salah ketik","Kolom Nilai tersimpan sebagai teks"],a:0,w:"SUM menjumlahkan seluruh rentang termasuk baris tersembunyi. Untuk baris yang tampil gunakan SUBTOTAL(109, D2:D9)."},
+ {lv:"L3",q:"Manakah kesimpulan yang paling baik?",o:["Nilainya bagus semua.","Rata-rata kelas 7A 86,7 dan kelas 7B 65. Kelas 7B tertinggal sehingga perlu penguatan materi.","Rata-rata 7A adalah 86,7.","Kelas 7B jelek."],a:1,w:"Kesimpulan yang baik menyebut angka, membandingkannya, dan menjelaskan artinya serta tindak lanjutnya."},
+ {lv:"L3",q:"Guru ingin tahu kelas mana yang paling siap melanjutkan materi. Urutan alat yang paling tepat adalah …",o:["Saring tiap kelas, ringkas dengan SUM, COUNT, dan AVERAGE, lalu bandingkan rata-ratanya","Urutkan kolom Nama saja","Hapus kelas dengan nilai terendah","Jumlahkan semua nilai lalu bagi dengan 3"],a:0,w:"Saring per kelas, hitung ringkasannya, bandingkan, lalu tulis kesimpulan. Cek silang: 260 + 195 + 165 = 620."}];
+var MULTI=[
+ {lv:"L1",q:"Pilih <b>semua</b> pernyataan yang benar tentang filter.",o:["Baris yang tidak memenuhi kriteria disembunyikan, bukan dihapus","Menghapus filter menampilkan semua baris lagi","Dengan filter pada dua kolom, baris yang tampil memenuhi kedua kriteria","Filter mengurutkan data dari kecil ke besar","SUM otomatis hanya menjumlahkan baris yang tampil"],a:[0,1,2],w:"Filter menyembunyikan baris, bukan mengurutkan. SUM tetap menjumlahkan baris tersembunyi; untuk baris yang tampil gunakan SUBTOTAL(109, …)."},
+ {lv:"L2",q:"Pilih <b>semua</b> hal yang <b>tidak</b> dihitung oleh COUNT, SUM, dan AVERAGE pada sebuah rentang.",o:["Sel kosong","Sel berisi teks seperti “izin”","Sel berisi angka 0","Sel berisi angka 85"],a:[0,1],w:"Hanya sel berisi angka yang dihitung. Angka 0 tetap angka, sehingga dihitung."},
+ {lv:"L3",q:"Pilih <b>semua</b> langkah yang membantu mengurutkan tabel dengan aman.",o:["Menyimpan salinan data asli lebih dulu","Mengaktifkan My data has headers","Mengurutkan seluruh tabel, bukan satu kolom","Memeriksa bahwa nama masih cocok dengan nilainya","Mengurutkan hanya kolom Nilai agar lebih cepat"],a:[0,1,2,3],w:"Salinan, opsi judul kolom, seluruh tabel, dan pemeriksaan akhir menjaga data tetap utuh. Mengurutkan satu kolom merusak data."}];
+var TFQ=[
+ {lv:"L1",q:"Filter menghapus baris yang tidak memenuhi kriteria.",o:["Benar","Salah"],a:1,w:"Baris hanya disembunyikan dan muncul lagi setelah Clear Filter."},
+ {lv:"L1",q:"Sorting hanya mengubah urutan baris; tidak ada baris yang hilang.",o:["Benar","Salah"],a:0,w:"Semua baris tetap ada; yang berubah hanya urutannya."},
+ {lv:"L1",q:"Urutan turun pada angka berarti dari besar ke kecil.",o:["Benar","Salah"],a:0,w:"Turun (descending): besar ke kecil untuk angka, Z ke A untuk teks."},
+ {lv:"L1",q:"COUNT juga menghitung sel kosong dan sel berisi teks.",o:["Benar","Salah"],a:1,w:"COUNT hanya menghitung sel berisi angka."},
+ {lv:"L2",q:"Jika hanya kolom Nilai yang diurutkan, setiap nilai tetap cocok dengan nama pemiliknya.",o:["Benar","Salah"],a:1,w:"Nilai terlepas dari namanya sehingga datanya menjadi salah. Urutkan seluruh tabel."},
+ {lv:"L2",q:"<code>=SUBTOTAL(109,D2:D9)</code> menjumlahkan hanya baris yang tampil setelah filter.",o:["Benar","Salah"],a:0,w:"Kode 109 adalah jumlah yang mengabaikan baris tersembunyi oleh filter."},
+ {lv:"L3",q:"Kesimpulan yang baik cukup menyebut angka rata-ratanya saja.",o:["Benar","Salah"],a:1,w:"Kesimpulan perlu angka, pembanding, dan artinya beserta tindak lanjut."}];
+var MATCH=[["Menyusun daftar dari nilai terbesar ke terkecil","s"],["Menampilkan hanya murid kelas 7C","f"],["Menghitung rata-rata nilai","r"],["Baris lain disembunyikan, bukan dihapus","f"],["Add Level untuk kriteria urutan kedua","s"],["SUM, AVERAGE, dan COUNT","r"]];
+function nz(s){return String(s).toLowerCase().replace(/\s+/g,"").replace(/,/g,".")}
+var SHORT=[
+ ["Range C2:C6 berisi 70, 80, 90, sel kosong, dan teks “izin”. Hasil COUNT = …",["3"],"3: hanya 70, 80, dan 90 yang berupa angka."],
+ ["Pada range yang sama, hasil AVERAGE = …",["80"],"SUM = 240 dan AVERAGE = 240 ÷ 3 = 80, bukan dibagi 5."],
+ ["Nilai kelas 7A adalah 85, 95, dan 80. Rata-ratanya (satu angka desimal) = …",["86.7","86.67","86.666"],"260 ÷ 3 ≈ 86,7."],
+ ["Fungsi yang menjumlahkan semua angka pada rentang adalah …",["sum"],"SUM."],
+ ["Fungsi yang menjumlahkan hanya baris yang tampil setelah filter adalah …",["subtotal"],"SUBTOTAL (misalnya =SUBTOTAL(109,D2:D9))."]];
+var ORDER=[
+ {q:"Urutkan langkah mengurutkan tabel nilai dari besar ke kecil.",s:["Klik satu sel di dalam tabel","Buka Data ▸ Sort","Pastikan My data has headers aktif","Pilih kolom Nilai dan urutan Largest to Smallest, lalu OK","Periksa bahwa nama masih cocok dengan nilainya"]},
+ {q:"Urutkan langkah menyaring Kelas = 7A lalu menghitung rata-ratanya.",s:["Klik satu sel di dalam tabel","Pilih Data ▸ Filter","Klik panah di judul kolom Kelas dan pilih 7A","Catat nilai yang tampil (85, 95, 80)","Hitung rata-rata 260 ÷ 3 ≈ 86,7 dan tulis kesimpulan"]}];
+var URAIAN=[
+ {lv:"L2",q:"Jelaskan perbedaan <i>sorting</i> dan <i>filtering</i>, lengkap dengan satu pertanyaan yang dijawab oleh masing-masing.",key:"Sorting menyusun ulang seluruh baris menurut isi satu kolom atau lebih; semua baris tetap tampil. Pertanyaan: “siapa murid dengan nilai tertinggi?” (urutkan Nilai besar ke kecil). Filtering hanya menampilkan baris yang memenuhi kriteria dan menyembunyikan sisanya (tidak menghapus). Pertanyaan: “siapa saja murid kelas 7C?” (filter Kelas = 7C).",rub:["Sorting: menyusun ulang semua baris, tidak ada yang hilang","Filtering: menampilkan sebagian baris, sisanya disembunyikan bukan dihapus","Satu pertanyaan yang sesuai untuk sorting","Satu pertanyaan yang sesuai untuk filtering"]},
+ {lv:"L2",q:"Mengapa pengurutan harus dilakukan pada seluruh tabel? Jelaskan akibatnya bila hanya kolom Nilai yang diurutkan.",key:"Setiap baris adalah satu catatan utuh (nama, kelas, nilai). Jika hanya kolom Nilai yang diurutkan, nilai berpindah dari barisnya sehingga nama tidak lagi cocok dengan nilainya, misalnya Rina tampak bernilai 95 padahal aslinya 85. Jadi pilih seluruh tabel atau Expand the selection, aktifkan My data has headers, dan periksa hasilnya.",rub:["Menyebut bahwa satu baris adalah satu catatan utuh","Menjelaskan akibat: nilai terlepas dari nama pemiliknya","Memberi contoh data yang menjadi salah","Menyebut cara mencegah (seluruh tabel, My data has headers, periksa hasil)"]},
+ {lv:"L3",q:"Nilai ulangan tiga kelas disimpan pada satu tabel. Jelaskan langkah menentukan kelas yang paling siap melanjutkan materi, lalu tulis kesimpulannya.",key:"Saring tiap kelas (7A, 7B, 7C), lalu hitung jumlah, banyak murid (COUNT), dan rata-rata (AVERAGE): 7A 260 ÷ 3 ≈ 86,7; 7B 195 ÷ 3 = 65; 7C 165 ÷ 2 = 82,5. Cek silang: 260 + 195 + 165 = 620 dan 3 + 3 + 2 = 8. Kesimpulan: Kelas 7A memiliki rata-rata tertinggi (86,7), sedangkan kelas 7B terendah (65) dan berada di bawah batas 75, sehingga kelas 7B perlu penguatan materi sebelum melanjutkan.",rub:["Menyaring tiap kelas dan meringkas dengan SUM, COUNT, dan AVERAGE","Menyebut angka rata-rata tiap kelas dengan benar","Membandingkan dengan kelas lain atau batas 75","Menjelaskan artinya dan tindak lanjut, serta melakukan cek silang"]},
+ {lv:"L3",q:"Kaitkan sorting, filtering, dan peringkasan dengan konsep pada berpikir komputasional atau pemrograman.",key:"Sorting mirip algoritma pengurutan: menyusun elemen menurut aturan tertentu. Filtering mirip seleksi kondisi (if): tampilkan baris jika kriteria terpenuhi. Peringkasan mirip mengulang sambil menjumlahkan dan menyimpan hasil pada variabel (SUM, COUNT). Menulis kesimpulan mirip abstraksi: memilih informasi penting dari banyak data.",rub:["Sorting dikaitkan dengan algoritma pengurutan","Filtering dikaitkan dengan seleksi kondisi (if)","Peringkasan dikaitkan dengan pengulangan dan variabel","Kesimpulan dikaitkan dengan abstraksi"]}];
+var TUGAS=["Buat berkas <code>Nilai_Kelas7.xlsx</code> berisi nama dan tiga nilai dari lima temanmu (kolom Nama, Nilai 1, Nilai 2, Nilai 3).","Hitung <b>Total</b> dan <b>Rata-rata</b> tiap murid dengan <code>SUM</code> dan <code>AVERAGE</code>.","<b>Urutkan</b> seluruh tabel dari rata-rata tertinggi. Periksa bahwa nama tetap cocok dengan nilainya.","<b>Saring</b> murid dengan rata-rata di atas 75 (Number Filters ▸ Greater Than).","Tuliskan <b>satu kalimat kesimpulan</b> yang memuat angka, perbandingan, dan artinya."];
+
+function setScore(id,t){var e=$("#sc-"+id);if(e)e.textContent=t}
+function buildMCQ(){var box=$("#qb-mcq");box.innerHTML="";setScore("mcq","");MCQ.forEach(function(q,i){box.appendChild(mcEl(q,i,null,{defer:true}))})}
+function buildTF(){var box=$("#qb-tf");box.innerHTML="";setScore("tf","");TFQ.forEach(function(q,i){box.appendChild(mcEl(q,i,null,{defer:true}))})}
+function chkSection(id,total,msg){
+  var qs=$$("#qb-"+id+" .q");
+  if(qs.some(function(d){return d.dataset.sel===undefined&&!d.dataset.ans})){toast("Jawab semua soal pada bagian ini dulu");return}
+  var c=0;qs.forEach(function(d){if(d.dataset.ans){if(d.classList.contains("ok"))c++}else if(d.reveal())c++});
+  setScore(id,"Skor: "+c+" / "+total);mark(id,msg)}
+function chkMCQ(){chkSection("mcq",MCQ.length,"Pilihan ganda selesai ✓")}
+function chkTF(){chkSection("tf",TFQ.length,"Benar-salah selesai ✓")}
+function buildMulti(){var box=$("#qb-multi");box.innerHTML="";setScore("multi","");
+  MULTI.forEach(function(q,i){var d=mk('<div class="q" data-i="'+i+'"><div class="qt">'+(i+1)+". "+q.q+'<span class="lv">'+q.lv+'</span></div><div class="ops"></div><div class="fb"></div></div>');
+    q.o.forEach(function(t,j){var b=mk('<button class="op" type="button" aria-pressed="false" data-j="'+j+'"><span class="l">'+LETTERS[j]+"</span><span>"+t+"</span></button>");b.addEventListener("click",function(){if(d.dataset.chk)return;b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")==="true"?"false":"true")});$(".ops",d).appendChild(b)});box.appendChild(d)})}
+function chkMulti(){var c=0;
+  if($$("#qb-multi .q").some(function(d){return !$$(".op",d).some(function(b){return b.getAttribute("aria-pressed")==="true"})&&!d.dataset.chk})){toast("Pilih minimal satu jawaban pada tiap soal");return}
+  $$("#qb-multi .q").forEach(function(d){var q=MULTI[+d.dataset.i],sel=[];d.dataset.chk="1";
+    $$(".op",d).forEach(function(b,j){var on=b.getAttribute("aria-pressed")==="true";if(on)sel.push(j);b.disabled=true;if(q.a.indexOf(j)>=0)b.classList.add("right");else if(on)b.classList.add("wrong")});
+    var ok=sel.length===q.a.length&&sel.every(function(x){return q.a.indexOf(x)>=0});if(ok)c++;d.classList.add(ok?"ok":"no");
+    var fb=$(".fb",d);fb.innerHTML=(ok?"<b>Tepat.</b> ":"<b>Belum tepat.</b> Jawaban benar: "+q.a.map(function(x){return LETTERS[x]}).join(", ")+". ")+q.w;fb.classList.add("show")});
+  setScore("multi","Skor: "+c+" / "+MULTI.length);mark("multi","Ganda kompleks selesai ✓")}
+function buildMatch(){var box=$("#qb-match");box.innerHTML="";setScore("match","");
+  MATCH.forEach(function(m,i){box.appendChild(mk('<div class="mrow"><span>'+(i+1)+". "+m[0]+'</span><select class="msel" data-i="'+i+'" aria-label="Pasangan butir '+(i+1)+'"><option value="">— pilih —</option><option value="s">Sorting</option><option value="f">Filtering</option><option value="r">Peringkasan</option></select></div>'))})}
+function chkMatch(){var sels=$$("#qb-match select"),c=0;
+  if(sels.some(function(s){return !s.value})){toast("Lengkapi semua pasangan dulu");return}
+  sels.forEach(function(s){var ok=s.value===MATCH[+s.dataset.i][1];s.classList.remove("okf","nof");s.classList.add(ok?"okf":"nof");if(ok)c++});
+  setScore("match","Skor: "+c+" / "+MATCH.length);mark("match","Menjodohkan selesai ✓")}
+function buildShort(){var box=$("#qb-short");box.innerHTML="";setScore("short","");
+  SHORT.forEach(function(q,i){box.appendChild(mk('<div class="q"><div class="qt">'+(i+1)+". "+q[0]+'</div><input class="in-t" type="text" data-i="'+i+'" autocomplete="off" aria-label="Jawaban nomor '+(i+1)+'" style="max-width:340px;width:100%"><div class="fb"></div></div>'))});
+  $$("#qb-short input").forEach(function(ip){ip.addEventListener("keydown",function(e){if(e.key==="Enter")chkShort()})})}
+function chkShort(){var c=0;
+  $$("#qb-short .q").forEach(function(d){var ip=$("input",d),q=SHORT[+ip.dataset.i],v=nz(ip.value);var ok=v!==""&&q[1].some(function(a){return nz(a)===v});if(ok)c++;d.classList.remove("ok","no");d.classList.add(ok?"ok":"no");var fb=$(".fb",d);fb.innerHTML=ok?"<b>Tepat.</b> "+esc(q[2]):"<b>Belum tepat.</b> Jawaban: "+esc(q[2]);fb.classList.add("show")});
+  setScore("short","Skor: "+c+" / "+SHORT.length);mark("short","Isian singkat selesai ✓")}
+var ordState=[];
+function buildOrder(){var box=$("#qb-order");box.innerHTML="";setScore("order","");ordState=[];
+  ORDER.forEach(function(o,si){var idx=o.s.map(function(x,i){return i}),sh2=shuffle(idx),tries=0;while(sh2.every(function(v,i){return v===i})&&tries++<10)sh2=shuffle(idx);ordState[si]=sh2;
+    box.appendChild(mk('<div class="q" data-s="'+si+'"><div class="qt">'+(si+1)+". "+esc(o.q)+'</div><div class="list"></div></div>'));paintOrder(si)})}
+function paintOrder(si){var d=$('#qb-order .q[data-s="'+si+'"] .list'),o=ORDER[si];d.innerHTML="";
+  ordState[si].forEach(function(v,pos){var r=mk('<div class="ar"><span class="no">'+(pos+1)+'</span><span class="nm">'+esc(o.s[v])+'</span><button type="button" aria-label="Naik">▲</button><button type="button" aria-label="Turun">▼</button></div>');
+    var bs=$$("button",r);bs[0].addEventListener("click",function(){mv(si,pos,-1)});bs[1].addEventListener("click",function(){mv(si,pos,1)});d.appendChild(r)})}
+function mv(si,pos,dir){var a=ordState[si],n=pos+dir;if(n<0||n>=a.length)return;var t=a[pos];a[pos]=a[n];a[n]=t;paintOrder(si)}
+function chkOrder(){var c=0,tot=0;
+  ORDER.forEach(function(o,si){var rows=$$('#qb-order .q[data-s="'+si+'"] .ar');ordState[si].forEach(function(v,pos){tot++;var ok=v===pos;if(ok)c++;rows[pos].classList.remove("ok","bad");rows[pos].classList.add(ok?"ok":"bad")})});
+  setScore("order","Skor: "+c+" / "+tot+" langkah di tempat yang benar");mark("order","Mengurutkan selesai ✓")}
+function chalRender(ul,items){ul.innerHTML=items.map(function(i){return '<li><span class="ck"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span><span class="tx">'+i.t+'</span></li>'}).join("")}
+var urState={};
+function buildUraian(){var box=$("#qb-uraian");box.innerHTML="";
+  URAIAN.forEach(function(u,i){var d=mk('<div class="q"><div class="qt">'+(i+1)+". "+u.q+'<span class="lv">'+u.lv+'</span></div><textarea class="in-t" rows="4" placeholder="Tulis jawabanmu di sini…" aria-label="Jawaban uraian '+(i+1)+'"></textarea><div class="btnrow"><button class="btn small" type="button">Lihat kunci dan rubrik</button></div><div class="rv2" hidden><div class="callout green"><b class="h">Kunci (contoh jawaban)</b><p>'+esc(u.key)+'</p></div><b>Rubrik penilaian diri</b> <small>(ketuk butir yang sudah kamu penuhi)</small><ul class="chal rub"></ul><b class="uscore"></b></div></div>');
+    var ta=$("textarea",d),btn=$("button",d),rv=$(".rv2",d),ul=$(".rub",d);chalRender(ul,u.rub.map(function(t){return {t:esc(t)}}));
+    function upd(){$(".uscore",d).textContent="Butir terpenuhi: "+$$("li.done",ul).length+" / "+u.rub.length}
+    $$("li",ul).forEach(function(li){li.tabIndex=0;li.setAttribute("role","checkbox");li.setAttribute("aria-checked","false");function tg(){li.classList.toggle("done");li.setAttribute("aria-checked",li.classList.contains("done")?"true":"false");upd()}li.addEventListener("click",tg);li.addEventListener("keydown",function(e){if(e.key===" "||e.key==="Enter"){e.preventDefault();tg()}})});
+    upd();
+    btn.addEventListener("click",function(){if(ta.value.trim().length<20){toast("Tulis jawabanmu dulu (minimal beberapa kalimat)");return}rv.hidden=false;btn.disabled=true;urState[i]=1;if(Object.keys(urState).length===URAIAN.length)mark("uraian","Soal uraian selesai ✓")});
+    box.appendChild(d)})}
+var tgsDone=sget("tgs",{});
+(function(){
+  var ul=$("#tgsList");chalRender(ul,TUGAS.map(function(t){return {t:t}}));
+  function paint(){$$("li",ul).forEach(function(li,k){li.classList.toggle("done",!!tgsDone[k]);li.setAttribute("aria-checked",tgsDone[k]?"true":"false")});if(Object.keys(tgsDone).filter(function(k){return tgsDone[k]}).length===TUGAS.length)mark("tugas","Tugas mini selesai ✓")}
+  $$("li",ul).forEach(function(li,k){li.tabIndex=0;li.setAttribute("role","checkbox");function tg(){tgsDone[k]=!tgsDone[k];sset("tgs",tgsDone);paint()}li.addEventListener("click",tg);li.addEventListener("keydown",function(e){if(e.key===" "||e.key==="Enter"){e.preventDefault();tg()}})});
+  paint();
+})();
+/* tantangan 90 detik */
+var pool=MCQ.concat(TFQ),tt=null,tgm={};
+function buildTantang(){
+  var box=$("#qb-tantang"),best=sget("best",0);
+  box.innerHTML='<div class="row"><div>Waktu <span class="timer" id="tmr">90</span> detik</div><div>Benar: <b id="tgOk">0</b> · Terjawab: <b id="tgN">0</b> · Terbaik: <b id="tgBest">'+best+'</b></div></div><div id="tgQ"></div><div class="btnrow"><button class="btn warn" type="button" id="tgGo">Mulai tantangan</button></div><div class="msg" id="tgRes"></div>';
+  $("#tgGo").addEventListener("click",startTG);
+}
+function startTG(){
+  clearInterval(tt);tgm={t:90,ok:0,n:0,q:shuffle(pool),i:0};$("#tgRes").className="msg";$("#tgGo").disabled=true;$("#tmr").textContent="90";$("#tgOk").textContent="0";$("#tgN").textContent="0";
+  nextTG();
+  tt=setInterval(function(){tgm.t--;$("#tmr").textContent=tgm.t;if(tgm.t<=0)endTG()},1000);
+}
+function nextTG(){
+  var host=$("#tgQ");host.innerHTML="";
+  if(tgm.i>=tgm.q.length){endTG();return}
+  var q=tgm.q[tgm.i];
+  host.appendChild(mcEl(q,tgm.i,function(i2,j,ok){tgm.n++;if(ok)tgm.ok++;$("#tgOk").textContent=tgm.ok;$("#tgN").textContent=tgm.n;setTimeout(function(){if(tgm.t>0){tgm.i++;nextTG()}},850)},{noNum:true}));
+}
+function endTG(){
+  clearInterval(tt);$("#tmr").textContent="0";$("#tgQ").innerHTML="";$("#tgGo").disabled=false;$("#tgGo").textContent="Main lagi";
+  var best=sget("best",0);if(tgm.ok>best){best=tgm.ok;sset("best",best)}$("#tgBest").textContent=best;
+  var r=$("#tgRes");r.className="msg show okk";r.innerHTML="<b>Waktu habis.</b> Kamu menjawab benar "+tgm.ok+" dari "+tgm.n+" soal."+(tgm.ok>=5?" Target tercapai ✓":" Target: 5 jawaban benar. Coba lagi!");
+  if(tgm.ok>=5)mark("tantang","Tantangan 90 detik tercapai ✓");
+}
+var BUILD={mcq:buildMCQ,multi:buildMulti,tf:buildTF,match:buildMatch,short:buildShort,order:buildOrder};
+var CHECK={mcq:chkMCQ,tf:chkTF,multi:chkMulti,match:chkMatch,short:chkShort,order:chkOrder};
+Object.keys(BUILD).forEach(function(k){BUILD[k]()});buildUraian();buildTantang();
+$$("[data-rst]").forEach(function(b){b.addEventListener("click",function(){BUILD[b.dataset.rst]();toast("Soal diulang")})});
+$$("[data-chk]").forEach(function(b){b.addEventListener("click",function(){CHECK[b.dataset.chk]()})});
+var SUBS=[["mcq","Pilihan ganda"],["multi","Ganda kompleks"],["tf","Benar-salah"],["match","Menjodohkan"],["short","Isian singkat"],["order","Mengurutkan"],["uraian","Uraian"],["tugas","Tugas mini"],["tantang","Tantangan 90 detik"]];
+(function(){var seg=$("#subSeg");SUBS.forEach(function(s,i){var b=mk('<button type="button" aria-pressed="'+(i===0)+'">'+s[1]+"</button>");b.addEventListener("click",function(){$$("#subSeg button").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});SUBS.forEach(function(t){$("#sub-"+t[0]).hidden=(t[0]!==s[0])})});seg.appendChild(b)})})();
+
+/* ===== refleksi ===== */
+var REFQ=["Alat mana (sorting, filtering, atau peringkasan) yang paling sering akan kamu pakai untuk data sehari-hari, dan mengapa?","Bagian mana yang masih membingungkan (misalnya urutan dua level, filter dua kolom, atau SUBTOTAL)? Apa rencanamu?","Data apa di sekolah atau di rumahmu yang bisa kamu urutkan, saring, dan ringkas, lalu apa kesimpulan yang ingin kamu tarik?"];
+var RATE=["Saya dapat mengurutkan seluruh tabel menurut satu atau dua kriteria dan menjelaskan mengapa semua kolom harus ikut bergerak (ITP-1).","Saya dapat menyaring data dengan satu atau dua kriteria dan membedakan baris tersembunyi dari baris terhapus (ITP-2).","Saya dapat menjelaskan perbedaan sorting dan filtering (ITP-1 dan ITP-2).","Saya dapat meringkas data dengan SUM, AVERAGE, dan COUNT serta tahu bahwa sel kosong dan teks tidak dihitung (ITP-3).","Saya dapat menulis kesimpulan yang memuat angka, perbandingan, dan artinya (ITP-3)."];
+var LEVELS=["Belum","Mulai paham","Paham","Bisa mengajarkan"];
+var PLEDGE=["Saya akan menyimpan salinan data asli sebelum mengurutkan atau menyaring.","Saya akan memilih seluruh tabel dan mengaktifkan My data has headers sebelum mengurutkan.","Saya akan memeriksa hasil dengan cek silang sebelum menyimpulkan.","Saya akan menulis kesimpulan yang memuat angka, pembanding, dan artinya.","Saya akan membantu temanku yang masih bingung membedakan sorting dan filtering."];
+var REF=sget("ref",{who:"",kls:"",t:{},r:{},p:{}});
+(function(){
+  var rb=$("#refBox");
+  rb.innerHTML='<div class="fld"><label>Nama<input type="text" id="rfName" maxlength="60" autocomplete="off"></label><label>Kelas<input type="text" id="rfKls" maxlength="20" autocomplete="off" style="width:110px"></label></div>';
+  REFQ.forEach(function(q,i){rb.appendChild(mk('<div style="margin:8px 0"><b>'+(i+1)+". "+esc(q)+'</b><textarea class="in-t" rows="3" data-i="'+i+'" aria-label="Refleksi '+(i+1)+'"></textarea></div>'))});
+  $("#rfName").value=REF.who||"";$("#rfKls").value=REF.kls||"";
+  $$("#refBox textarea").forEach(function(t){t.value=REF.t[t.dataset.i]||"";t.addEventListener("input",function(){REF.t[t.dataset.i]=t.value;sset("ref",REF)})});
+  $("#rfName").addEventListener("input",function(){REF.who=this.value;sset("ref",REF)});$("#rfKls").addEventListener("input",function(){REF.kls=this.value;sset("ref",REF)});
+  var rt=$("#rateBox");
+  RATE.forEach(function(r,i){var h='<div class="rw"><div>'+esc(r)+'</div><div class="ch" role="radiogroup" aria-label="'+esc(r)+'">';LEVELS.forEach(function(l,j){h+='<label><input type="radio" name="rt'+i+'" value="'+j+'"'+(REF.r[i]===j?" checked":"")+">"+l+"</label>"});h+="</div></div>";var e=mk(h);$$("input",e).forEach(function(x){x.addEventListener("change",function(){REF.r[i]=+x.value;sset("ref",REF)})});rt.appendChild(e)});
+  var pb=$("#protBox"),seg=mk('<div class="seg" style="flex-direction:column;align-items:stretch"></div>');
+  PLEDGE.forEach(function(p,i){var b=mk('<button type="button" aria-pressed="'+(REF.p[i]?"true":"false")+'" style="border-radius:12px;text-align:left;justify-content:flex-start">'+esc(p)+"</button>");b.addEventListener("click",function(){var on=b.getAttribute("aria-pressed")!=="true";b.setAttribute("aria-pressed",on?"true":"false");REF.p[i]=on;sset("ref",REF)});seg.appendChild(b)});pb.appendChild(seg);
+})();
+$("#refSave").addEventListener("click",function(){
+  var tn=Object.keys(REF.t).filter(function(k){return (REF.t[k]||"").trim().length>=10}).length,rn=Object.keys(REF.r).length;
+  if(tn>=2&&rn>=3){sset("ref",REF);mark("refleksi","Refleksi tersimpan ✓");toast("Refleksi tersimpan ✓")}else toast("Isi minimal 2 pertanyaan refleksi dan 3 penilaian diri")
+});
+$("#refDl").addEventListener("click",function(){
+  var n=PROG.filter(function(p){return done[p.k]}).length;
+  var t="REFLEKSI BK3-TP3 · SORTING, FILTERING, DAN PERINGKASAN DATA\nInformatika Fase D · Kelas VII\n\nNama : "+(REF.who||"-")+"\nKelas: "+(REF.kls||"-")+"\nKemajuan: "+n+" / "+PROG.length+"\n\n";
+  REFQ.forEach(function(q,i){t+=(i+1)+". "+q+"\n   "+((REF.t[i]||"-").replace(/\n/g,"\n   "))+"\n\n"});
+  t+="PENILAIAN DIRI\n";RATE.forEach(function(r,i){t+="- "+r+": "+(REF.r[i]!==undefined?LEVELS[REF.r[i]]:"-")+"\n"});
+  t+="\nRENCANA TINDAK LANJUT\n";var any=false;PLEDGE.forEach(function(p,i){if(REF.p[i]){t+="- "+p+"\n";any=true}});if(!any)t+="-\n";
+  t+="\nMateri disusun oleh Parida Indrawati, S.Pd., SMA Negeri 2 Tanjung Raja.\n";
+  try{var blob=new Blob([t],{type:"text/plain;charset=utf-8"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="Refleksi BK3-TP3.txt";document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500);toast("Catatan diunduh")}catch(e){toast("Peramban tidak mendukung unduhan")}
+});
+
+/* ===== pencarian sumber ===== */
+var srcItems=$$("#p-sumber .src .it");
+function srcFilter(){var q=$("#srcQ").value.trim().toLowerCase(),n=0;srcItems.forEach(function(it){var m=!q||it.textContent.toLowerCase().indexOf(q)>=0;it.style.display=m?"":"none";if(m)n++});$("#srcN").textContent=q?n+" sumber cocok":""}
+$("#srcQ").addEventListener("input",srcFilter);
+
+/* ===== audio ===== */
+(function(){
+  var mini=$("#audMini"),list=[],cur=null;
+  function tm(s){s=Math.floor(s||0);var d=s%60;return Math.floor(s/60)+":"+(d<10?"0":"")+d}
+  function toggle(a){if(a.paused)a.play();else a.pause()}
+  function paintMini(){
+    mini.hidden=!(cur&&cur.away&&cur.a.currentTime>0&&!cur.a.ended);
+    if(cur)mini.textContent=(cur.a.paused?"▶ Lanjutkan audio ":"❚❚ Jeda audio ")+cur.name+" "+tm(cur.a.currentTime);
+  }
+  $$(".aud").forEach(function(card){
+    var a=$("audio",card),ctrl=$(".ctrl",card),btn=$("button",ctrl),seek=$("input",ctrl),time=$("span",ctrl);
+    var p={a:a,name:card.dataset.name,away:true};list.push(p);
+    function paint(){
+      var d=a.duration||+seek.max;
+      btn.textContent=a.paused?"▶ Putar":"❚❚ Jeda";
+      seek.max=d;if(!a.seeking)seek.value=a.currentTime;seek.setAttribute("aria-valuetext",tm(a.currentTime)+" dari "+tm(d));
+      time.textContent=tm(a.currentTime)+" / "+tm(d);
+      paintMini();
+    }
+    a.controls=false;ctrl.hidden=false;
+    ["loadedmetadata","timeupdate","pause","ended","seeked"].forEach(function(e){a.addEventListener(e,paint)});
+    a.addEventListener("play",function(){cur=p;list.forEach(function(o){if(o!==p)o.a.pause()});paint()});
+    seek.addEventListener("input",function(){cur=p;a.currentTime=+seek.value;paint()});
+    btn.addEventListener("click",function(){toggle(a)});
+    if("IntersectionObserver" in window)new IntersectionObserver(function(e){p.away=!e[e.length-1].isIntersecting;paintMini()}).observe(card);
+    paint();
+  });
+  mini.addEventListener("click",function(){if(cur)toggle(cur.a)});
+})();
+
+/* ===== mulai ===== */
+updProg();
+(function(){var h=(location.hash||"").replace("#","");showTab(TABS.indexOf(h)>=0?h:"diagnostik",true);window.scrollTo(0,0)})();
+window.addEventListener("hashchange",function(){var h=(location.hash||"").replace("#","");if(TABS.indexOf(h)>=0)showTab(h,true)});
+
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Proyek Data Jajanan Sehat · Informatika Kelas VII</title>
+<style>
+:root{--h:#1f6f43;--k:#b97d00;--m:#c0362c;--t:#17211b;--b:#eef3ea;--p:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--b);color:var(--t);font:16px/1.55 Verdana,Geneva,sans-serif}
+main{max-width:900px;margin:auto;padding:12px}h1,h2,h3{font-family:"Trebuchet MS",sans-serif;line-height:1.2;margin:.2em 0 .5em}
+header{background:var(--p);border:3px solid var(--t);padding:16px}header h1{font-size:2.1rem;border-bottom:12px solid var(--t);padding-bottom:6px}
+section{background:var(--p);border:1px solid #b9c6b5;border-radius:6px;padding:16px;margin:12px 0}
+nav{display:flex;flex-wrap:wrap;gap:6px;position:sticky;top:0;background:var(--b);padding:8px 0;z-index:2}
+button{font:inherit;border:2px solid var(--h);background:var(--p);color:var(--h);border-radius:5px;padding:7px 12px;cursor:pointer}
+button.on,button.u{background:var(--h);color:#fff}
+input,textarea,select{font:inherit;width:100%;padding:7px;border:1px solid #8a9a86;border-radius:4px}textarea{min-height:62px}
+label{display:block;margin:8px 0}.g{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+.w{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.88rem}th,td{border:1px solid #b9c6b5;padding:6px;text-align:left;vertical-align:top}th{background:#dce8d7}
+.chk label{display:inline-block;margin-right:14px}.chk input,.q input{width:auto}
+.bar{display:grid;grid-template-columns:110px 1fr 36px;gap:8px;align-items:center;margin:5px 0;font-size:.85rem}.bar i{display:block;height:20px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#pie{width:150px;height:150px;border-radius:50%;background:#ddd;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.tab{display:none}.tab.on{display:block}
+@media print{nav,button,.np{display:none!important}body{background:#fff;font-size:12px}section{break-inside:avoid}body.info header,body.info .tab,body.info section:not(#info){display:none}body.info #t3{display:block}body.info #t3 #info{display:block}}
+body{font-size:14px;overflow-wrap:anywhere}header h1{font-size:1.45rem;border-bottom-width:6px}h2{font-size:1.1rem}h3{font-size:1rem}input,textarea,select{font-size:16px}
+@media screen and (max-width:600px){main{padding:8px}header,section{padding:11px}nav{flex-wrap:nowrap;overflow-x:auto}nav button{white-space:nowrap;font-size:13px}table{font-size:12px}th,td{padding:4px}.bar{grid-template-columns:84px 1fr 28px}#rub,#rub tbody,#rub tr,#rub th,#rub td{display:block;width:100%}#rub tr{margin-bottom:10px}#rub td:nth-of-type(-n+4)::before{font-weight:bold}#rub td:nth-of-type(1)::before{content:"4: "}#rub td:nth-of-type(2)::before{content:"3: "}#rub td:nth-of-type(3)::before{content:"2: "}#rub td:nth-of-type(4)::before{content:"1: "}table:has(#rub) thead{display:none}}
+</style></head><body><main>
+<header>
+<h1>Data Jajanan Sehat</h1>
+<p><b>Proyek Kokurikuler Informatika · Kelas VII Semester Genap · Fase D</b><br>SMP Negeri 4 Rantau Panjang · Guru: Herman Jaya, S.Pd.</p>
+<p>Apa jajanan favorit di sekolah kita, dan sudahkah itu pilihan yang baik? Jawab dengan <b>data</b>, bukan tebakan.</p>
+<p>4 JP (1 + 2 + 1) · BK3-TP1, BK3-TP2, BK4-TP1 s.d. TP3 · Dimensi: Kesehatan dan Penalaran Kritis · Produk: infografis</p>
+</header>
+<nav><button class="on">Panduan</button><button>1. Rencana</button><button>2. Data</button><button>3. Infografis</button><button>4. Nilai & refleksi</button></nav>
+
+<div class="tab on">
+<section><h2>Tujuan dan indikator</h2><p>Mengolah dan menyajikan data jajanan untuk mendukung pilihan yang sehat. Murid mampu:</p><ul><li>mengumpulkan dan memasukkan data dengan benar;</li><li>mengolah data dengan rumus sederhana;</li><li>menyajikan hasil dan memberi saran berdasarkan data.</li></ul></section>
+<section><h2>Alur proyek</h2><div class="w"><table><tr><th>Tahap</th><th>Kegiatan</th><th>Pengalaman belajar mendalam</th></tr><tr><td>Orientasi, 1 JP</td><td>Menyusun survei</td><td>Memahami (berkesadaran)</td></tr><tr><td>Pelaksanaan, 2 JP</td><td>Mengumpulkan dan mengolah data</td><td>Mengaplikasi (bermakna)</td></tr><tr><td>Laporan, 1 JP</td><td>Infografis dan presentasi</td><td>Merefleksi (menggembirakan)</td></tr></table></div></section>
+<section><h2>TPACK-STEM</h2><div class="w"><table><tr><th>Sains</th><td>Gula, garam, lemak, dan kebersihan makanan</td></tr><tr><th>Teknologi</th><td>Halaman ini dan lembar kerja (spreadsheet)</td></tr><tr><th>Rekayasa</th><td>Merancang formulir survei dan infografis</td></tr><tr><th>Matematika</th><td>Jumlah, rata-rata, persentase, diagram</td></tr><tr><th>TPACK</th><td>Konten: pengolahan data. Pedagogi: proyek kelompok. Teknologi: simulasi data dan grafik otomatis.</td></tr></table></div></section>
+<section><h2>Sumber belajar</h2><ul><li><a href="https://buku.kemendikdasmen.go.id" target="_blank">Portal buku Kemendikdasmen</a>. Panduan Guru Informatika VII (Edisi Revisi 2023), Bab 2, mulai hlm. 91</li><li><a href="https://ayosehat.kemkes.go.id" target="_blank">Ayo Sehat, Kementerian Kesehatan</a></li><li><a href="https://cekbpom.pom.go.id" target="_blank">Cek izin produk, BPOM</a></li><li><a href="https://support.google.com/docs" target="_blank">Bantuan Google Spreadsheet</a></li></ul></section>
+</div>
+
+<div class="tab">
+<section><h2>Identitas kelompok</h2><div class="g"><label>Nama kelompok<input data-s="kel"></label><label>Kelas<input data-s="kls"></label><label>Anggota dan peran (pewawancara, pencatat, pengolah, juru bicara)<textarea data-s="agt"></textarea></label></div></section>
+<section><h2>Cek awal (bukan untuk nilai)</h2><label>Jajanan apa yang menurutmu sehat? Mengapa?<textarea data-s="d1"></textarea></label><label>Pernahkah kamu membuat tabel atau grafik? Ceritakan.<textarea data-s="d2"></textarea></label></section>
+<section><h2>Rencana survei</h2><label>Pertanyaan yang ingin dijawab<textarea data-s="tanya" placeholder="Contoh: Berapa persen murid memilih jajanan yang perlu dibatasi?"></textarea></label><label>Dugaan awal<textarea data-s="duga"></textarea></label><label>Tempat, waktu, dan jumlah responden<input data-s="tmp" placeholder="Contoh: kantin, jam istirahat, 30 responden"></label>
+<p><b>Pertanyaan survei:</b> "Jajanan apa yang paling sering kamu beli di sekolah?" Setiap responden memilih satu.</p>
+<p><b>Etika data:</b> jangan mencatat nama, nomor induk, atau foto responden. Minta izin dulu dan hargai yang menolak.</p></section>
+</div>
+
+<div class="tab">
+<section><h2>Masukkan data jajanan</h2><div class="g"><label>Nama jajanan<input id="n"></label><label>Harga (Rp)<input id="hr" type="number" min="0"></label><label>Jumlah pemilih<input id="j" type="number" min="0"></label></div>
+<div class="chk"><label><input type="checkbox" class="f"> Sangat manis</label><label><input type="checkbox" class="f"> Sangat asin/gurih</label><label><input type="checkbox" class="f"> Digoreng/berlemak</label><label><input type="checkbox" class="f"> Terbuka/kurang bersih</label></div>
+<p><button class="u" onclick="add()">Tambah data</button> <button onclick="contoh()">Isi data contoh</button> <button onclick="urut()">Urutkan pemilih terbanyak</button></p>
+<p id="msg" role="status"></p>
+<label>Saring kategori<select id="fil" onchange="draw()"><option value="">Semua</option><option>Pilihan baik</option><option>Batasi</option><option>Sesekali saja</option></select></label>
+<div class="w"><table><thead><tr><th>Jajanan</th><th>Harga</th><th>Pemilih</th><th>Kategori</th><th></th></tr></thead><tbody id="tb"></tbody></table></div>
+<p>Kategori kelas: tanpa tanda = <b style="color:var(--h)">Pilihan baik</b>; 1 tanda = <b style="color:var(--k)">Batasi</b>; 2 tanda atau lebih = <b style="color:var(--m)">Sesekali saja</b>. Ini panduan sederhana hasil pengamatan, bukan uji laboratorium.</p></section>
+<section><h2>Olah dengan rumus</h2><div class="w"><table><thead><tr><th>Ringkasan</th><th>Rumus (data di A2:D100)</th><th>Hasil</th></tr></thead><tbody id="rum"></tbody></table></div><p>Pemisah rumus (<code>;</code> atau <code>,</code>) mengikuti pengaturan bahasa lembar kerja.</p>
+<p><button onclick="csv()">Unduh data CSV</button></p></section>
+</div>
+
+<div class="tab" id="t3">
+<section id="info"><h2 id="jud">Infografis Jajanan Sekolah Kita</h2><p id="sub"></p>
+<h3>Jumlah pemilih tiap jajanan</h3><div id="bars"></div>
+<h3>Persentase pemilih per kategori</h3><div class="g"><div id="pie" role="img" aria-label="Diagram lingkaran kategori"></div><div id="leg"></div></div>
+<h3>Temuan kami</h3><p id="o1"></p><h3>Saran kami</h3><p id="o2"></p></section>
+<section class="np"><label>Temuan (sebut angkanya)<textarea data-s="temu" placeholder="Contoh: 12 dari 30 responden (40%) memilih ..."></textarea></label><label>Saran yang dapat dilakukan<textarea data-s="saran"></textarea></label><button class="u" onclick="cetak()">Cetak infografis / simpan PDF</button></section>
+</div>
+
+<div class="tab">
+<section><h2>Asesmen formatif</h2><div id="kuis"></div><button class="u" onclick="nilaiKuis()">Periksa jawaban</button> <b id="skor" role="status"></b></section>
+<section><h2>Asesmen sumatif proyek (diisi guru)</h2><div class="w"><table><thead><tr><th>Aspek</th><th>4 Sangat baik</th><th>3 Baik</th><th>2 Cukup</th><th>1 Perlu bimbingan</th><th>Skor</th></tr></thead><tbody id="rub"></tbody></table></div><p><b id="na">Nilai: -</b></p></section>
+<section><h2>Refleksi</h2><label>Data apa yang mengubah dugaanmu?<textarea data-s="r1"></textarea></label><label>Satu pilihan jajan yang akan kamu ubah, dan alasannya<textarea data-s="r2"></textarea></label><label>Bagian paling menyenangkan dan paling sulit<textarea data-s="r3"></textarea></label></section>
+<section><p>Mengetahui,<br>Kepala Sekolah<br><br><br><b>Herlinawati, S.Pd.I.</b></p><p>Guru Informatika<br><br><br><b>Herman Jaya, S.Pd.</b></p></section>
+</div>
+<p class="np"><button onclick="print()">Cetak halaman ini</button> <button onclick="simpan()">Unduh berkas proyek</button> <label>Buka berkas proyek<input type="file" accept=".json" onchange="buka(this)"></label></p>
+</main>
+<script>
+const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)],KEY="jajanan7";
+const W={"Pilihan baik":"#1f6f43","Batasi":"#e0a100","Sesekali saja":"#c0362c"};
+let S={rows:[],txt:{},rub:{}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const kat=r=>r.f===0?"Pilihan baik":r.f===1?"Batasi":"Sesekali saja";
+const rp=n=>"Rp"+Math.round(n).toLocaleString("id-ID");
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+$$("nav button").forEach((b,i)=>b.onclick=()=>{$$("nav button").forEach((x,k)=>x.classList.toggle("on",k==i));$$(".tab").forEach((x,k)=>x.classList.toggle("on",k==i))});
+function add(){const n=$("#n").value.trim(),h=+$("#hr").value,j=+$("#j").value;
+if(!n||$("#hr").value===""||$("#j").value===""||h<0||j<0||!Number.isInteger(j)){$("#msg").textContent="Lengkapi nama, harga, dan jumlah pemilih (bilangan bulat, tidak negatif).";return}
+S.rows.push({n,h,j,f:$$(".f").filter(c=>c.checked).length});$("#n").value=$("#hr").value=$("#j").value="";$$(".f").forEach(c=>c.checked=false);$("#msg").textContent="Data ditambahkan.";draw()}
+function contoh(){if(S.rows.length){$("#msg").textContent="Data contoh hanya bisa diisi saat tabel kosong.";return}
+S.rows=[["Buah potong (contoh)",3000,6,0],["Pempek goreng (contoh)",5000,12,2],["Es sirup (contoh)",2000,8,1],["Kue kukus (contoh)",2000,4,0]].map(a=>({n:a[0],h:a[1],j:a[2],f:a[3]}));$("#msg").textContent="Ini data contoh. Hapus sebelum mengisi data hasil survei.";draw()}
+function hapus(i){S.rows.splice(i,1);draw()}
+function urut(){S.rows.sort((a,b)=>b.j-a.j);draw()}
+function draw(){const R=S.rows,f=$("#fil").value,tot=R.reduce((a,r)=>a+r.j,0),per=k=>R.filter(r=>kat(r)==k).reduce((a,r)=>a+r.j,0);
+$("#tb").innerHTML=R.map((r,i)=>f&&kat(r)!=f?"":`<tr><td>${esc(r.n)}</td><td>${rp(r.h)}</td><td>${r.j}</td><td style="color:${W[kat(r)]}"><b>${kat(r)}</b></td><td><button aria-label="Hapus" onclick="hapus(${i})">Hapus</button></td></tr>`).join("")||'<tr><td colspan="5">Belum ada data. Tambahkan jajanan pertama di atas.</td></tr>';
+$("#rum").innerHTML=[["Banyak jenis jajanan","=COUNT(C2:C100)",R.length],["Total pemilih","=SUM(C2:C100)",tot],["Rata-rata harga","=AVERAGE(B2:B100)",R.length?rp(R.reduce((a,r)=>a+r.h,0)/R.length):"-"],["Pemilih terbanyak","=MAX(C2:C100)",R.length?Math.max(...R.map(r=>r.j)):"-"],["Pemilih 'Sesekali saja'",'=SUMIF(D2:D100;"Sesekali saja";C2:C100)',per("Sesekali saja")]].map(x=>`<tr><td>${x[0]}</td><td><code>${x[1]}</code></td><td><b>${x[2]}</b></td></tr>`).join("");
+const mx=Math.max(1,...R.map(r=>r.j));
+$("#bars").innerHTML=R.map(r=>`<div class="bar"><span>${esc(r.n)}</span><span><i style="width:${r.j/mx*100}%;background:${W[kat(r)]}"></i></span><b>${r.j}</b></div>`).join("")||"Grafik muncul setelah data diisi.";
+let a=0,g=[],l="";for(const k in W){const p=tot?per(k)/tot*100:0;g.push(`${W[k]} ${a}% ${a+=p}%`);l+=`<p><b style="color:${W[k]}">■</b> ${k}: ${p.toFixed(1)}% (${per(k)} pemilih)</p>`}
+$("#pie").style.background=tot?`conic-gradient(${g})`:"#ddd";$("#leg").innerHTML=l;teks();save()}
+function teks(){const t=S.txt;$("#sub").textContent=`${t.kel||"Kelompok ..."} · ${t.kls||"Kelas VII"} · ${t.tmp||"tempat dan waktu survei"} · Total ${S.rows.reduce((a,r)=>a+r.j,0)} pemilih`;$("#o1").textContent=t.temu||"-";$("#o2").textContent=t.saran||"-"}
+function cetak(){document.body.classList.add("info");print()}
+onafterprint=()=>document.body.classList.remove("info");
+function unduh(nama,isi,tipe){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([isi],{type:tipe}));a.download=nama;a.click()}
+function csv(){unduh("data-jajanan.csv","\ufeff"+["Jajanan;Harga;Pemilih;Kategori",...S.rows.map(r=>{let n=r.n.replace(/"/g,'""');if(/^[=+\-@]/.test(n))n="'"+n;return`"${n}";${r.h};${r.j};${kat(r)}`})].join("\r\n"),"text/csv")}
+function simpan(){unduh("proyek-jajanan.json",JSON.stringify(S),"application/json")}
+function buka(el){const f=el.files[0];if(!f)return;f.text().then(x=>{try{const d=JSON.parse(x);if(!Array.isArray(d.rows))throw 0;S={rows:d.rows.map(r=>({n:String(r.n),h:+r.h||0,j:+r.j||0,f:+r.f||0})),txt:d.txt||{},rub:d.rub||{}};isi();alert("Berkas proyek dibuka.")}catch(e){alert("Berkas tidak dikenali. Pilih berkas proyek-jajanan.json.")}})}
+const Q=[["Data yang TIDAK boleh dicatat dalam survei ini adalah ...",["Nama responden","Nama jajanan","Harga jajanan"],0,"Survei dilakukan tanpa identitas."],
+["Rumus untuk menjumlahkan pemilih di C2 sampai C6 adalah ...",["=AVERAGE(C2:C6)","=SUM(C2:C6)","=COUNT(C2:C6)"],1,"SUM menjumlahkan nilai."],
+["Grafik paling tepat untuk membandingkan jumlah pemilih tiap jajanan adalah ...",["Diagram garis","Diagram batang","Tabel tanpa grafik"],1,"Batang memudahkan perbandingan antarkelompok."],
+["12 dari 30 responden memilih pempek. Persentasenya ...",["12%","30%","40%"],2,"12 ÷ 30 × 100% = 40%."],
+["Saran yang berdasarkan data adalah ...",["Semua jajanan dilarang","40% memilih gorengan, jadi kantin perlu menambah pilihan buah","Menurut saya buah paling enak"],1,"Saran harus merujuk hasil survei."]];
+$("#kuis").innerHTML=Q.map((q,i)=>`<fieldset class="q"><legend>${i+1}. ${q[0]}</legend>${q[1].map((o,k)=>`<label><input type="radio" name="q${i}" value="${k}"> ${o}</label>`).join("")}<p id="u${i}"></p></fieldset>`).join("");
+function nilaiKuis(){let b=0;Q.forEach((q,i)=>{const c=$(`[name=q${i}]:checked`),ok=c&&+c.value==q[2];if(ok)b++;$("#u"+i).textContent=c?(ok?"Benar. ":"Belum tepat. ")+q[3]:"Belum dijawab."});$("#skor").textContent=`Skor ${b*20} dari 100`}
+const A=[["Pengumpulan data","Lengkap, akurat, tanpa identitas","Ada 1 kekeliruan","Beberapa data kurang","Data belum layak"],["Pengolahan","Semua rumus benar dan dipahami","Sebagian besar benar","Perlu bantuan pada rumus","Belum memakai rumus"],["Penyajian","Grafik tepat, jelas, berjudul","Grafik tepat, kurang rapi","Grafik kurang tepat","Belum ada grafik"],["Saran","Logis dan menyebut angka","Sesuai data tanpa angka","Kurang terkait data","Belum ada saran"],["Presentasi dan kerja sama","Semua aktif dan jelas","Sebagian besar aktif","Hanya beberapa aktif","Perlu didampingi"]];
+$("#rub").innerHTML=A.map((r,i)=>`<tr>${r.map((c,k)=>k?`<td>${c}</td>`:`<th>${c}</th>`).join("")}<td><select aria-label="Skor ${r[0]}" data-r="${i}"><option value="">-</option><option>4</option><option>3</option><option>2</option><option>1</option></select></td></tr>`).join("");
+function hitung(){const v=A.map((_,i)=>+S.rub[i]||0);$("#na").textContent=v.every(x=>x)?`Nilai: ${v.reduce((a,b)=>a+b)*5} (total skor ÷ 20 × 100)`:"Nilai: lengkapi semua skor"}
+$$("[data-r]").forEach(e=>e.onchange=()=>{S.rub[e.dataset.r]=e.value;hitung();save()});
+$$("[data-s]").forEach(e=>e.oninput=()=>{S.txt[e.dataset.s]=e.value;teks();save()});
+function isi(){$$("[data-s]").forEach(e=>e.value=S.txt[e.dataset.s]||"");$$("[data-r]").forEach(e=>e.value=S.rub[e.dataset.r]||"");hitung();draw()}
+try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&d.rows)S=d}catch(e){}
+isi();
+</script></body></html>
